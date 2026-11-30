@@ -346,16 +346,17 @@ def build_index(folder,schema_path,config,root,details=None):
             if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*',str(paper.get('id',''))):raise ValueError('Unsafe imported paper id')
             if any(key in paper for key in ('content','notes','notesMeta')):raise ValueError('Imported metadata cannot supply generated HTML or notes')
             validate_paper(paper,schema,root,paper['id'])
-            reviewed=paper.get('metadataProvenance',{}).get('classificationMethod')=='human-review'
+            # Every imported row can carry sourceAi4s tags, not only the ones a
+            # reviewer classified: 1,163 rows use classificationMethod
+            # "source-ai4s-tags" and their tags were silently ignored before.
+            labels=(paper.get('metadataProvenance') or {}).get('sourceAi4sTags') or []
+            mapped=[vocabulary[1][tag_key(label)]['id'] for label in labels if tag_key(label) in vocabulary[1]]
             keyword_fallback=keyword_tags
-            if reviewed:
-                mapped=[vocabulary[1][tag_key(label)]['id']
-                        for label in paper['metadataProvenance'].get('sourceAi4sTags',[])
-                        if tag_key(label) in vocabulary[1]]
+            if mapped:
                 paper['tags']=list(dict.fromkeys(paper.get('tags',[])+mapped))
-                # Review tags win; keyword tags only fill papers that got a domain
-                # label alone, so the catalog never shows an empty topic cell.
-                keyword_fallback=None if mapped else keyword_tags
+                # Resolved tags win; keyword tags only fill papers that got a
+                # domain label alone, so the catalog never shows an empty cell.
+                keyword_fallback=None
             paper=normalize_paper_tags(paper,vocabulary,source.name,keyword_fallback)
             if title_key(paper) in authored:continue
             if paper['id'] in ids:raise ValueError('Duplicate imported paper id: '+paper['id'])

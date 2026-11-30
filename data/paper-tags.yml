@@ -75,13 +75,6 @@ tags:
   axis: evaluation
   descriptionZh: "提出或开展针对科学任务的评测，说明评价对象、方法或指标。"
   source: ai4s-review
-- id: autonomous-laboratory
-  nameEn: "Autonomous laboratory"
-  nameZh: "自主实验室"
-  aliases: []
-  axis: contribution
-  descriptionZh: "将实验决策、执行和反馈连接为可自主运行的闭环。"
-  source: ai4s-review
 - id: equivariant-learning
   nameEn: "Equivariant learning"
   nameZh: "等变学习"

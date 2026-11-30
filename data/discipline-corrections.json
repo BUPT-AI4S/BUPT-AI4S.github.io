@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "note": "按「自主实验室」研究大类重筛：站内 48,983 篇用宽规则召回 184 条候选，逐条判定后补入 46 篇。判定口径为该论文主题属于 AI 决策+自动化执行+结果回馈的自主实验闭环（含平台、闭环组件、数据集/评测、路线图/综述、真实平台上的闭环优化）。",
+  "note": "按「自主实验室」研究大类重筛：第一轮用宽版本自驱动/自主实验关键词召回 184 条，补入 46 篇；第二轮对 613 篇只含机器人/自动化/高通量线索的论文再筛，补入 26 篇。判定口径为该论文主题属于 AI 决策+自动化执行+结果回馈的自主实验闭环。",
   "discipline": "autonomous-labs",
   "added": [
     {
@@ -278,6 +278,162 @@
       "title": "Materials Acceleration Platform for Electrochemistry: a Platform for Autonomous Electrochemistry",
       "year": "2026",
       "reason": "MAP-E自主电化学平台整合机器人液体处理与多通道恒电位控制，用高斯过程不确定性采样构建腐蚀稳定图。"
+    },
+    {
+      "id": "import-2024-j-81110b91e0-445e6f6a5671",
+      "title": "Autonomous materials research and design: Characterization",
+      "year": "2024",
+      "reason": "综述自主材料研究中的自主表征环节，梳理自主表征如何嵌入设计合成表征的自主实验闭环"
+    },
+    {
+      "id": "import-2024-j-8eff360546-c121788d13fe",
+      "title": "AI-assisted autonomous manufacturing of tailored drug-loaded nanoparticles by multi-step continuous-flow platform",
+      "year": "2024",
+      "reason": "连续流平台由多目标贝叶斯优化自主调控合成纯化表征参数，实现载药纳米粒的闭环制造流程"
+    },
+    {
+      "id": "import-2024-j-d2d0663714-dce3a65e2d1b",
+      "title": "Inverse design workflow discovers hole-transport materials tailored for perovskite solar cells",
+      "year": "2024",
+      "reason": "高通量合成构建数据集并用贝叶斯优化迭代推荐分子，闭环发现钙钛矿太阳能电池空穴传输材料"
+    },
+    {
+      "id": "import-2024-natsynth-305cf44e88b4",
+      "title": "Automated synthesis of oxygen-producing catalysts from Martian meteorites by a robotic AI chemist",
+      "year": "2024",
+      "reason": "机器人AI化学家自主完成火星陨石预处理、合成、表征与配方搜索，全程无人干预形成闭环"
+    },
+    {
+      "id": "import-2024-natsynth-d640d428b2a1",
+      "title": "Intelligent synthesis of magnetic nanographenes via chemist-intuited atomic robotic probe",
+      "year": "2024",
+      "reason": "AI将探针化学转成机器可执行任务，驱动原子级机器人探针合成并以成像回馈形成完整闭环"
+    },
+    {
+      "id": "import-2024-nchem-f2b8cded2316",
+      "title": "Sequential closed-loop Bayesian optimization as a guide for organic molecular metallophotocatalyst formulation discovery",
+      "year": "2024",
+      "reason": "贝叶斯优化结合分子描述符迭代指导光催化剂合成与反应条件优化，形成序贯闭环发现机制"
+    },
+    {
+      "id": "import-2024-ncomms-967a56277c19",
+      "title": "Machine learning-guided realization of full-color high-quantum-yield carbon quantum dots",
+      "year": "2024",
+      "reason": "多目标机器学习闭环指导水热合成碳量子点，由稀疏数据迭代优化合成条件与发光性能，缩短研发周期"
+    },
+    {
+      "id": "import-2025-cikm-42705e136938",
+      "title": "Towards Fully-Automated Materials Discovery via Large-Scale Synthesis Dataset and Expert-Level LLM-as-a-Judge.",
+      "year": "2025",
+      "reason": "构建大规模专家合成配方数据集与评测基准，用于评估全自动材料合成的LLM决策能力与配方优选"
+    },
+    {
+      "id": "import-2025-j-0fe19b9e20-9bf9265c7785",
+      "title": "Automation of polymer pressing by robotic handling with in-process parameter optimization",
+      "year": "2025",
+      "reason": "机械臂操作压机，贝叶斯优化自主确定工艺参数并以图像识别反馈，形成聚合物压制闭环制造"
+    },
+    {
+      "id": "import-2025-j-18fb82c92b-b9319ed315d0",
+      "title": "Closed-loop inverse design of high entropy alloys using symbolic regression-oriented optimization",
+      "year": "2025",
+      "reason": "符号回归引导闭环逆向设计，四轮迭代制备21种高熵合金并依实测性能更新代理模型，指导下一轮设计"
+    },
+    {
+      "id": "import-2025-j-b6525f43da-d66523996ddd",
+      "title": "An AI-driven workflow for the accelerated optimization of cell-free protein synthesis",
+      "year": "2025",
+      "reason": "全自动设计-构建-测试-学习流水线，主动学习选点驱动无细胞蛋白合成条件优化，缩短优化周期"
+    },
+    {
+      "id": "import-2025-j-e85da65425-3bfc4c9b80b2",
+      "title": "Two-shot optimization of compositionally complex refractory alloys",
+      "year": "2025",
+      "reason": "计算筛选加两轮批量合成与表征迭代，实测性能反馈修正难熔高熵合金的成分设计，形成设计-测试闭环"
+    },
+    {
+      "id": "import-2025-natrevmats-d52201d6b290",
+      "title": "High-throughput platforms for machine learning-guided lipid nanoparticle design",
+      "year": "2025",
+      "reason": "综述高通量合成与测试平台同机器学习模型的数据回灌，构成LNP配方设计闭环，实现数据驱动迭代"
+    },
+    {
+      "id": "import-2026-emnlp-4018c793ccbd",
+      "title": "How Far Are AI Scientists from Changing the World? A Survey of Autonomous Scientific Discovery",
+      "year": "2026",
+      "reason": "系统梳理AI科学家与自主实验室的四项核心能力，强调可审计研究轨迹与实验执行落地，属自主实验路线图综述"
+    },
+    {
+      "id": "import-2026-j-0a94e1dd0b-49235e815fa1",
+      "title": "Autonomous control of quantum-confined CsPbBr3 nanoplatelets",
+      "year": "2026",
+      "reason": "集成微流控、在线光谱与多目标贝叶斯优化，闭环寻优CsPbBr3纳米片合成，命中用户设定的发射目标"
+    },
+    {
+      "id": "import-2026-j-2787efe2f4-660aa850e427",
+      "title": "Large language model-guided high-throughput screening for accelerated discovery of Pt-based high-entropy electrocatalysts",
+      "year": "2026",
+      "reason": "LLM抽取知识生成可行配方，高通量合成筛选后经贝叶斯迭代优化Pt高熵合金析氢催化剂，形成闭环"
+    },
+    {
+      "id": "import-2026-j-4607bc7c42-f24193ef5433",
+      "title": "LUMI-lab: A foundation model-driven autonomous platform enabling discovery of ionizable lipid designs for mRNA delivery",
+      "year": "2026",
+      "reason": "基础模型加主动学习驱动自驱动平台，自主合成筛选1700余种LNP并迭代优化mRNA递送性能"
+    },
+    {
+      "id": "import-2026-j-5a340b6bed-cf635017e747",
+      "title": "Converging quality by design, artificial intelligence, and biofoundry automation: A new paradigm for scalable circular biomanufacturing",
+      "year": "2026",
+      "reason": "综述质量源于设计、AI设计与生物铸造自动化的融合，讨论DBTL循环如何转为系统化自主实验框架"
+    },
+    {
+      "id": "import-2026-j-6d145c9546-c62b084e09ac",
+      "title": "From conventional screening to self-driving discovery: Organ-on-Chip platforms as engines for AI-guided nanomedicine",
+      "year": "2026",
+      "reason": "综述器官芯片与自动化液体处理、AI闭环的结合，提出从常规筛选走向自驱动纳米药物发现"
+    },
+    {
+      "id": "import-2026-j-9378816e2c-bc81c7f81a01",
+      "title": "Toward closed-loop engineering of nanomedicines: integrating AI-enabled design, microfluidic manufacturing, and organ-on-a-chip validation",
+      "year": "2026",
+      "reason": "提出AI设计—微流控制造—类器官验证的DMTL闭环框架，讨论工艺漂移与模型更新纠错"
+    },
+    {
+      "id": "import-2026-j-b55e43c0c4-c06d4eae6514",
+      "title": "Toward automated discovery with generative models multimodal learning and closed loop workflows in inverse materials design",
+      "year": "2026",
+      "reason": "综述生成模型、多模态学习与闭环设计流水线，讨论候选生成—验证—反馈的自主逆向材料设计"
+    },
+    {
+      "id": "import-2026-natcomputsci-0f4f3a42a362",
+      "title": "Advancing chemical reaction prediction in data-scarce drug discovery with active and geometric deep learning",
+      "year": "2026",
+      "reason": "主动学习挑选最具信息量的C–H硼化实验，实验数据回训几何图网络，构成真实的闭环工作流"
+    },
+    {
+      "id": "import-2026-natmachintell-17ed22e75a33",
+      "title": "An agentic artificially intelligent X-ray scientist",
+      "year": "2026",
+      "reason": "LLM智能体在同步辐射线站自主规划、执行对准命令并解读观测迭代，已在真实束线部署验证"
+    },
+    {
+      "id": "import-2026-nature-e6fe960c0188",
+      "title": "Autonomous closed-loop framework for reproducible perovskite solar cells",
+      "year": "2026",
+      "reason": "ML分子发现加自动制造平台，主动学习与贝叶斯优化、符号回归构成反馈闭环，器件效率27.22%"
+    },
+    {
+      "id": "import-2026-npjcompumats-194a74952b30",
+      "title": "Benchmarking model-based design of experiment approaches with a pharmaceutical crystallisation emulator",
+      "year": "2026",
+      "reason": "基于自驱动结晶平台数据构建仿真器，系统评测贝叶斯优化等实验设计策略，属自主实验评测基准"
+    },
+    {
+      "id": "import-2026-npjcompumats-8abdbb0b30de",
+      "title": "Experiment automation agents: automating materials characterization with vision language model agents",
+      "year": "2026",
+      "reason": "视觉语言模型智能体在APS线站自主完成聚焦、特征搜索与数据采集，支持全流程自主实验"
     }
   ]
 }

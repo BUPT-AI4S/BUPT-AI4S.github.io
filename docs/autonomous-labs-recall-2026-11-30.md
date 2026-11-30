@@ -26,9 +26,19 @@ autonomous laborator\w*   self-driving laborator\w*   robotic laborator\w*
 2. 184 篇分两批逐条判定（读摘要），口径是「AI 决定实验 + 自动化硬件执行 + 结果回馈形成闭环」，
    含平台与架构、闭环组件（规划/表征/异常处理/调度）、数据集与评测、路线图与综述、
    真实平台上的闭环优化；排除自动驾驶/机器人导航/纯自动化/高通量无反馈/纯算法仿真。
-3. 结果：**46 篇补入** `autonomous-labs`，44 → **90 篇**。
+3. 结果：**46 篇补入**。
 
-补标写入 `data/imported/ai4s-*.json` 的 `disciplines`，每条在
+第二轮：第一轮的宽规则只覆盖"自驱动/自主实验"的常见写法，对
+「robotic AI chemist」「automated synthesis」「closed-loop optimization」这类表述仍有盲区。
+于是对 613 篇"只含机器人/自动化/高通量线索、第一轮未召回"的论文再筛一遍，
+补入 26 篇（如 *Automated synthesis of oxygen-producing catalysts from Martian meteorites
+by a robotic AI chemist*、*LUMI-lab*、*Autonomous control of quantum-confined CsPbBr3
+nanoplatelets*）。
+
+两轮合计补 72 篇，`autonomous-labs` 44 → **116 篇**。
+
+补标写入 `data/imported/ai4s-*.json` 的 `disciplines`（`data/discipline-corrections.json`
+共 72 条），每条在
 `metadataProvenance.disciplineCorrections` 里留了理由，清单见 `data/discipline-corrections.json`，
 工具是 `tools/patch_disciplines.py`。
 
@@ -40,8 +50,8 @@ self[- ]driving lab(s)        autonomous lab(s)                  autonomous expe
 materials acceleration platform
 ```
 
-规则只是初筛：在 90 篇已知答案上，新规则召回 67 篇（74%），仍有 23 篇靠语义判定才能识别，
-所以每年新增数据仍要跑一次分类复核。
+规则只是初筛：在 116 篇已知答案上，新规则只能召回一部分，其余必须靠语义判定——两轮补充
+里有相当比例的论文标题根本不含 autonomous/self-driving，所以每年新增数据仍要跑一次分类复核。
 
 ## 收录侧的漏（待确认，未改动数据）
 
