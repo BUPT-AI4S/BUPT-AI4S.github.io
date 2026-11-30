@@ -1,7 +1,20 @@
 import json, tempfile, unittest
 from copy import deepcopy
 from pathlib import Path
-from tools.build_review_monitor import build
+from tools.build_review_monitor import build, summarize_owners
+
+
+class ZeroCandidateDeliveryTest(unittest.TestCase):
+    def test_audited_zero_candidate_source_counts_as_delivered(self):
+        source = {'owner': '王婉婷', 'decisions': None, 'official_total': 191,
+                  'reference_check': None, 'issues': [],
+                  'collection_state_resolution': {'reason': 'full_catalogue_no_candidates'}}
+        row = summarize_owners([source], {})[0]
+        self.assertEqual((row['sources'], row['delivered'], row['status']), (1, 1, 'complete'))
+
+        source['issues'] = ['尚未完成']
+        row = summarize_owners([source], {})[0]
+        self.assertEqual((row['delivered'], row['status']), (0, 'not_started'))
 
 class OfficialNoAbstractTest(unittest.TestCase):
     def test_verified_exclusion_is_not_actionable_but_raw_missingness_is_retained(self):

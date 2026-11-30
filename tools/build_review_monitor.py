@@ -62,7 +62,12 @@ def summarize_owners(sources, activity):
         if not name: continue
         row = rows.setdefault(name, {'owner': name, 'sources': 0, 'delivered': 0, 'official': 0, 'pending': 0, 'open_issues': 0})
         row['sources'] += 1
-        if s.get('decisions') is not None: row['delivered'] += 1
+        # An audited source with no candidates has no per-paper decisions to submit.
+        # Its verified resolution is the completed review delivery.
+        resolution = s.get('collection_state_resolution') or {}
+        if (s.get('decisions') is not None or
+                (resolution.get('reason') == 'full_catalogue_no_candidates' and not s.get('issues'))):
+            row['delivered'] += 1
         if s.get('official_total') is not None or s.get('reference_check'): row['official'] += 1
         decisions = s.get('decisions') or {}
         row['pending'] += number(decisions.get('pending')) or 0
