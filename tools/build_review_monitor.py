@@ -48,9 +48,10 @@ def load_owner_activity(root):
 
 def classify_owner(row):
     """未开始/进行中/已交齐 for one owner in one year (delivery, not crawl completion)."""
+    applicable = row.get('applicable', row['sources'])
     if not row['delivered']:
-        return 'not_started' if row['sources'] else 'unknown'
-    if row['delivered'] >= row['sources'] and not row['pending'] and row['official'] >= row['sources'] and not row['open_issues']:
+        return 'not_started' if applicable else 'unknown'
+    if row['delivered'] >= applicable and not row['pending'] and row['official'] >= applicable and not row['open_issues']:
         return 'complete'
     return 'in_progress'
 
@@ -60,8 +61,15 @@ def summarize_owners(sources, activity):
     for s in sources:
         name = (s.get('owner') or '').strip()
         if not name: continue
-        row = rows.setdefault(name, {'owner': name, 'sources': 0, 'delivered': 0, 'official': 0, 'pending': 0, 'open_issues': 0})
+        row = rows.setdefault(name, {'owner': name, 'sources': 0, 'applicable': 0, 'delivered': 0, 'official': 0, 'pending': 0, 'open_issues': 0})
         row['sources'] += 1
+        # A venue that did not publish in this year (biennial conferences such as
+        # ICCV/IPMI in even years) has nothing to collect, verify or review. Keep
+        # it in the roster so the assignment count matches, but never let it block
+        # the owner's completion or look like an unverified official total.
+        if s.get('state') == 'not_held':
+            continue
+        row['applicable'] += 1
         # An audited source with no candidates has no per-paper decisions to submit.
         # Its verified resolution is the completed review delivery.
         resolution = s.get('collection_state_resolution') or {}
@@ -566,6 +574,7 @@ def build(root):
                 'venue_decision':('清单保留' if assignments is not None else (info.get('是否建议纳入') or '') if year == 2024 else ''), 'state':item.get('state') or 'unknown',
                 'papers':papers, 'papers_missing_abstract':papers_missing, 'snapshot_candidates':number(item.get('ai4s')), 'candidates':candidate_counts[code] if candidate_path.exists() else number(item.get('ai4s')), 'missing_abstract':candidate_missing[code] if candidate_path.exists() else None,
                 'official_total':None, 'official_scope':'', 'reference_check':None, 'coverage_note':'', 'evidence_urls':[], 'decisions':None,
+                'not_held':(item.get('state') or 'unknown') == 'not_held',
                 'issues':[], 'actions':[], 'files':[], 'snapshot_at':snapshot.get('captured_at')}
         review_dir = root / 'reviews' / str(year)
         scope_candidates = candidate_records
@@ -824,10 +833,17 @@ def build(root):
                     if isinstance(r, dict) and r.get('year') == year], completed_reviews, root, year):
                 s['collection_state_resolution'] = resolution_row['collection_state_resolution']
             if not s['owner']: s['issues'].append('负责人尚未明确。'); s['actions'].append('确认并登记负责人。')
+            if s['state'] == 'not_held':
+                # Biennial venues (ICCV/IPMI in even years, ECCV in odd years) publish
+                # nothing in this year, so there is no official total to reconcile and
+                # no work item to show. Say it in one place instead of a phantom 0.
+                s['not_held'] = True
+                if not s['official_scope']:
+                    s['official_scope'] = '当年未举办：该年份没有会议论文集，采集与总量核验均不适用'
             if s['state'] == 'unknown': s['issues'].append('缺少该年份的采集快照，采集总数和状态未知。'); s['actions'].append('提交或更新年度采集快照，核对采集范围和状态。')
             elif s['state'] not in ('completed','not_held','abstract_incomplete') and not s.get('collection_state_resolution'): s['issues'].append('采集状态尚未完成：'+s['state']); s['actions'].append('检查采集状态与失败日志，必要时补采。')
             if s['official_total'] is None and not s['reference_check'] and s['state'] != 'not_held': s['issues'].append('官网同口径总数尚未确认。'); s['actions'].append('核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。')
-            if s['official_total'] is not None: s['actions'].append('核对已报告的官网总数与采集范围、年份和文献类型是否可比。')
+            if s['official_total'] is not None and s['state'] != 'not_held': s['actions'].append('核对已报告的官网总数与采集范围、年份和文献类型是否可比。')
             if year != 2024 and s['abstract_supplement_required'] is not None and s['abstract_supplement_required'] > 0: s['issues'].append('AI4S候选缺少摘要：'+str(s['abstract_supplement_required'])+' 篇。'); s['actions'].append('为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。')
             if year != 2024 and s['unsynced_included']:
                 s['issues'].append('个人审核已纳入但尚未同步候选总集：'+str(s['unsynced_included'])+' 篇，其中缺少原摘要：'+str(s['unsynced_missing_abstract'])+' 篇。')
@@ -837,7 +853,7 @@ def build(root):
         owner_rows = summarize_owners(source_map.values(), activity['owners'])
         for row in owner_rows:
             slot = merged.setdefault(row['owner'], {'owner': row['owner'], 'years': {}})
-            slot['years'][str(year)] = {k: row[k] for k in ('sources', 'delivered', 'official', 'pending', 'open_issues', 'status')}
+            slot['years'][str(year)] = {k: row[k] for k in ('sources', 'applicable', 'delivered', 'official', 'pending', 'open_issues', 'status')}
         years.append({'year':year,'captured_at':snapshot.get('captured_at'),'sources':list(source_map.values()),'owners':owner_rows,'snapshot_file':snapshot_path.relative_to(root).as_posix() if snapshot_path.exists() else None,'candidate_file':candidate_path.relative_to(root).as_posix() if candidate_path.exists() else None,'assignments_file':assignments_path.relative_to(root).as_posix() if assignments_path.exists() else None})
     owners = []
     for name, slot in merged.items():

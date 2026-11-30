@@ -56,6 +56,31 @@ class OfficialNoAbstractTest(unittest.TestCase):
                     self.assertEqual(any('AI4S候选缺少摘要' in x for x in s['issues']), bool(expected))
                     if name == 'verified': self.assertEqual(s['issues'], [])
 
+class NotHeldVenueTest(unittest.TestCase):
+    def test_not_held_source_is_not_a_pending_total_and_does_not_block_completion(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p/'metadata/2026').mkdir(parents=True); (p/'reviews/2026/feedback').mkdir(parents=True)
+            (p/'metadata/2026/snapshot.json').write_text(json.dumps({'year':2026,'captured_at':'now','sources':[
+                {'source':'iccv','state':'not_held','papers':0},
+                {'source':'v','state':'completed','papers':10,'with_abstract':10}]}),encoding='utf8')
+            (p/'reviews/source-assignments-2026.json').write_text(json.dumps({'year':2026,'sources':[
+                {'code':'iccv','owner':'A'},{'code':'v','owner':'A'}]}),encoding='utf8')
+            (p/'reviews/2026/feedback/a.json').write_text(json.dumps([{'year':2026,'source_code':'v',
+                'snapshot_at':'now','official_total':10,'official_scope':'all papers'}]),encoding='utf8')
+            (p/'reviews/2026/a.json').write_text(json.dumps([{'venue':'v','year':2026,'id':'1',
+                'ai4s_review':{'owner':'A','snapshot_at':'now','decision':'include'}}]),encoding='utf8')
+            year = build(p)['years'][0]
+            rows = {s['code']:s for s in year['sources']}
+            self.assertTrue(rows['iccv']['not_held'])
+            # No phantom "official total" work item for a venue that published nothing.
+            self.assertEqual(rows['iccv']['issues'], [])
+            self.assertEqual(rows['iccv']['actions'], [])
+            owner = year['owners'][0]
+            self.assertEqual((owner['sources'], owner['applicable'], owner['official'], owner['status']),
+                             (2, 1, 1, 'complete'))
+            self.assertEqual(build(p)['owners'][0]['years']['2026']['applicable'], 1)
+
 class MonitorTest(unittest.TestCase):
     def test_2024_abstract_gaps_are_not_action_items_but_later_years_are(self):
         with tempfile.TemporaryDirectory() as d:
