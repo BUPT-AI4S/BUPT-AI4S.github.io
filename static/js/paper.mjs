@@ -205,10 +205,20 @@ async function load() {
     // Read the paper detail directly; the full catalog is only needed for
     // "related papers", so it must not gate the first paint.
     const [detailResult, manifestResult] = await Promise.allSettled([
-      fetch('data/papers-built/' + id + '.json', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('Load failed'); return r.json(); }),
+      fetch('data/papers-built/' + id + '.json', {cache:'no-cache'}).then(r => {
+        if (r.status === 404) { const missing = new Error('Missing'); missing.notFound = true; throw missing; }
+        if (!r.ok) throw new Error('Load failed');
+        return r.json();
+      }),
       fetch('data/papers-index.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null),
     ]);
-    if (detailResult.status !== 'fulfilled') throw detailResult.reason;
+    if (detailResult.status !== 'fulfilled') {
+      if (detailResult.reason && detailResult.reason.notFound) {
+        message.textContent = tr('未找到这篇论文，请返回文献列表选择。', 'Paper not found. Return to the list to choose a paper.');
+        return;
+      }
+      throw detailResult.reason;
+    }
     const detail = detailResult.value;
     if (!detail || detail.id !== id || !detail.title || !Array.isArray(detail.authors)) throw new Error('Invalid paper data');
     paper = detail;
@@ -236,7 +246,7 @@ async function fetchShard(shard) {
 }
 async function loadRelatedCatalog(manifest) {
   const order = relatedShardOrder(manifest);
-  if (!order.length) return;
+  if (!order.length) { relatedLoaded = true; renderRelated(); return; }
   try {
     // Same-year papers first; only reach for other years when the section is thin.
     const first = await fetchShard(order[0]);
