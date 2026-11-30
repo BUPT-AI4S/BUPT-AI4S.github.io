@@ -219,10 +219,12 @@ class ActionFilesTest(unittest.TestCase):
     def test_owner_actions_contain_only_assigned_sources_and_source_commit(self):
         from tools.generate_review_actions import write_actions
         with tempfile.TemporaryDirectory() as d:
-            data={'repository':'https://example.test/abc/','commit':'abc','years':[{'year':2024,'captured_at':'stamp','sources':[{'code':'v','title':'Venue','owner':'A','issues':['gap'],'actions':['check'],'files':['reviews/a.json']},{'code':'z','title':'Other','owner':'B','issues':['other'],'actions':['other action'],'files':[]}]}]}
+            data={'repository':'https://example.test/abc/','commit':'abc','years':[{'year':2024,'captured_at':'stamp','sources':[{'code':'v','title':'Venue','owner':'A','issues':['gap'],'actions':['check'],'files':['reviews/a.json']},{'code':'biennial','title':'Biennial','owner':'A','issues':[],'actions':[],'files':[],'not_held':True},{'code':'z','title':'Other','owner':'B','issues':['other'],'actions':['other action'],'files':[]}]}]}
             out=Path(d); write_actions(data,out)
             text=(out/'2024/actions/A.md').read_text(encoding='utf8')
             self.assertIn('Venue',text); self.assertIn('gap',text); self.assertIn('abc',text); self.assertNotIn('Other',text)
+            self.assertIn('该刊会当年未举办',text); self.assertIn('无需处理。',text)
+            self.assertNotIn('核对原始材料并按需反馈。',text)
 
 class CurrentScopeAndCandidateTest(unittest.TestCase):
     def test_current_scope_overrides_old_assignment_and_counts_candidate_abstracts(self):

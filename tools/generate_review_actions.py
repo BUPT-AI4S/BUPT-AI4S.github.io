@@ -49,9 +49,17 @@ def write_actions(data, review_root):
                 '- 反馈格式：[阶段反馈说明](../../../monitor-feedback-format.md)',
                 '- 先拉取最新仓库和词表，确认分工及快照；完成后提交逐篇审核和阶段反馈。', '']
             for s in sources:
+                if s.get('not_held'):
+                    # Biennial venue with no edition this year: nothing to check,
+                    # and saying "still need to check the source" sends the owner
+                    # looking for a catalogue that does not exist.
+                    problem, action = '该刊会当年未举办，没有论文集可审。', '无需处理。'
+                else:
+                    problem = '；'.join(s['issues']) if s['issues'] else '暂无自动提示，仍需检查原始报告。'
+                    action = '；'.join(s['actions']) if s['actions'] else '核对原始材料并按需反馈。'
                 lines += [f"## {s['title']}（{s['code']}）", '',
-                    '问题：' + ('；'.join(s['issues']) if s['issues'] else '暂无自动提示，仍需检查原始报告。'), '',
-                    '下一步：' + ('；'.join(s['actions']) if s['actions'] else '核对原始材料并按需反馈。'), '']
+                    '问题：' + problem, '',
+                    '下一步：' + action, '']
                 if s['files']:
                     lines.append('原始交付：' + '；'.join('[文件](' + data['repository'] + '/'.join(quote(part) for part in f.split('/')) + ')' for f in s['files']))
                     lines.append('')
