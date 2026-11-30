@@ -34,7 +34,7 @@ class ImportedCatalogTests(unittest.TestCase):
             self.assertTrue(entry['hasAbstract'])
             abstracts=json.loads((root/data['abstractsByYear']['2026']).read_text(encoding='utf-8'))
             self.assertEqual(abstracts[entry['id']],['Original abstract',''])
-            detail=json.loads((root/entry['dataUrl']).read_text(encoding='utf-8'))
+            detail=json.loads((root/'data/papers-built'/f"{entry['id']}.json").read_text(encoding='utf-8'))
             self.assertEqual(detail['metadataProvenance']['originalIds'],['one'])
             self.assertEqual(detail['pdfAvailability'],'unresolved')
             self.assertNotIn('pdfAvailability',entry)

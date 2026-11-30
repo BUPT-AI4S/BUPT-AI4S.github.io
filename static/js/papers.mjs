@@ -12,6 +12,7 @@ function getJson(path){
     return response.json();
   });
 }
+function detailUrl(p){return p.dataUrl||('data/papers-built/'+p.id+'.json');}
 function loadAbstractYear(path){
   if(!abstractRequests.has(path))abstractRequests.set(path,getJson(path).then(data=>{
     for(const [id,pair] of Object.entries(data))abstracts.set(id,pair);
@@ -21,7 +22,7 @@ function loadAbstractYear(path){
 }
 function loadCardAbstract(p){
   if(abstracts.has(p.id))return Promise.resolve(abstracts.get(p.id));
-  if(!detailRequests.has(p.id))detailRequests.set(p.id,getJson(p.dataUrl).then(detail=>{
+  if(!detailRequests.has(p.id))detailRequests.set(p.id,getJson(detailUrl(p)).then(detail=>{
     if(detail.id!==p.id)throw new Error('Invalid paper details');
     const pair=[detail.abstract||'',detail.abstractZh||''];
     abstracts.set(p.id,pair);return pair;
@@ -237,9 +238,9 @@ function render(ready){
     }
     message.hidden=false;message.textContent=tr('正在加载完整目录…','Loading the full catalog…');
     loadFullCatalog().then(data=>{
-      if(revision===renderRevision){applyFullCatalog(data);render(done);}
+      applyFullCatalog(data);render(done);
     }).catch(()=>{
-      if(revision===renderRevision)loadError(render);
+      loadError(render);
     });
     return;
   }
@@ -248,12 +249,22 @@ function render(ready){
   done();
   if(fields.q.value.trim()&&['all','abstract'].includes(searchField.value)&&paths.length){
     message.hidden=false;message.textContent=tr('当前仅显示已加载的匹配，正在补查完整摘要…','Showing loaded matches while the full abstracts are searched…');
-    Promise.all(paths.map(loadAbstractYear)).then(()=>{
-      if(revision===renderRevision)renderResults();
-    }).catch(()=>{
-      if(revision!==renderRevision)return;
-      message.hidden=false;message.replaceChildren(node('p',tr('部分摘要未能加载，当前结果可能不完整。','Some abstracts could not be loaded; results may be incomplete.')),button(tr('重试','Retry'),'',render));
-    });
+    const revision=renderRevision;
+    (async()=>{
+      // Year by year, newest first, so matches from the current year appear
+      // before the older abstract shards finish downloading.
+      const ordered=[...paths].sort((a,b)=>b.localeCompare(a));
+      let failed=false;
+      for(const path of ordered){
+        try{await loadAbstractYear(path);}
+        catch{failed=true;}
+        if(revision!==renderRevision)return;
+        renderResults();
+      }
+      if(failed){
+        message.hidden=false;message.replaceChildren(node('p',tr('部分摘要未能加载，当前结果可能不完整。','Some abstracts could not be loaded; results may be incomplete.')),button(tr('重试','Retry'),'',render));
+      }
+    })();
   }
 }
 function renderResults(snapshot){
@@ -304,11 +315,29 @@ function setLabels(data){
   translations=data.tagTranslations||{};englishLabels=data.tagLabelsEn||{};
   $('data-updated').textContent=data.updated||'—';if(data.updated)$('data-updated').dateTime=data.updated;
 }
+function validCatalogRows(rows){
+  return Array.isArray(rows)&&rows.every(p=>p&&p.id&&p.title&&Array.isArray(p.authors)&&(!p.disciplines||Array.isArray(p.disciplines)));
+}
+async function loadCatalog(){
+  const manifest=await getJson('data/papers-index.json');
+  if(!manifest||!Array.isArray(manifest.shards)||!manifest.shards.length)throw new Error('Invalid catalog');
+  const year=String(fields.year.value||'');
+  const shards=manifest.shards.filter(s=>s&&s.path);
+  const ordered=[...shards.filter(s=>String(s.year)===year),...shards.filter(s=>String(s.year)!==year)];
+  const rows=[],seen=new Set(),state={...manifest,papers:rows};
+  let applied=false;
+  for(const shard of ordered){
+    const part=await getJson(shard.path);
+    if(!validCatalogRows(part))throw new Error('Invalid catalog shard');
+    let added=0;
+    for(const p of part){if(seen.has(p.id))continue;seen.add(p.id);rows.push(p);added++;}
+    if(!applied){applied=true;applyFullCatalog(state);if(loaded)render();}
+    else if(fullCatalogLoaded&&added)render();
+  }
+  return state;
+}
 function loadFullCatalog(){
-  if(!fullCatalog)fullCatalog=getJson('data/papers-index.json').then(data=>{
-    if(!Array.isArray(data.papers)||data.papers.some(p=>!p.id||!p.title||!Array.isArray(p.authors)||(p.disciplines&&!Array.isArray(p.disciplines)))||new Set(data.papers.map(p=>p.id)).size!==data.papers.length)throw new Error('Invalid catalog');
-    return data;
-  }).catch(error=>{fullCatalog=null;throw error;});
+  if(!fullCatalog)fullCatalog=loadCatalog().catch(error=>{fullCatalog=null;throw error;});
   return fullCatalog;
 }
 function applyFullCatalog(data){

@@ -92,9 +92,10 @@ function node(tag, text, cls) {
 function renderBack() {
   $('back-to-papers').href = detailReturnUrl(location.search);
 }
-let relatedLimit=6;
+let relatedLimit=6, relatedLoaded=false;
 function renderRelated() {
   const box=$('related-papers');box.replaceChildren();
+  if(!relatedLoaded){box.append(node('p',tr('正在加载相关论文…','Loading related papers…')));return;}
   const related=relatedPapers(paper,catalog);
   const list=node('div',undefined,'related-list');
   for(const entry of related.slice(0,relatedLimit)) {
@@ -195,27 +196,76 @@ async function load() {
   const message = $('reading-message'); message.hidden = false;
   message.textContent = tr('正在加载论文解读…', 'Loading paper summary…');
   renderBack();
+  const id = new URLSearchParams(location.search).get('id') || '';
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id)) {
+    message.textContent = tr('未找到这篇论文，请返回文献列表选择。', 'Paper not found. Return to the list to choose a paper.');
+    return;
+  }
   try {
-    const response = await fetch('data/papers-index.json', {cache:'no-cache'});
-    if (!response.ok) throw new Error('Load failed');
-    const data = await response.json();
-    tagTranslations = data.tagTranslations || {};
-    tagLabelsEn = data.tagLabelsEn || {};
-    if (!Array.isArray(data.papers)) throw new Error('Invalid data');
-    catalog=data.papers;
-    const id = new URLSearchParams(location.search).get('id');
-    const entry = data.papers.find(p => p.id === id);
-    if (!entry) { message.textContent = tr('未找到这篇论文，请返回文献列表选择。', 'Paper not found. Return to the list to choose a paper.'); return; }
-    if (!/^data\/(papers|papers-built)\/[A-Za-z0-9][A-Za-z0-9._-]*\.json$/.test(entry.dataUrl)) throw new Error('Invalid paper path');
-    const detail = await fetch(entry.dataUrl, {cache:'no-cache'});
-    if (!detail.ok) throw new Error('Paper load failed');
-    paper = await detail.json();
-    if (paper.id !== id || !paper.title || !Array.isArray(paper.authors)) {paper=null;throw new Error('Invalid paper data');}
+    // Read the paper detail directly; the full catalog is only needed for
+    // "related papers", so it must not gate the first paint.
+    const [detailResult, manifestResult] = await Promise.allSettled([
+      fetch('data/papers-built/' + id + '.json', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('Load failed'); return r.json(); }),
+      fetch('data/papers-index.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null),
+    ]);
+    if (detailResult.status !== 'fulfilled') throw detailResult.reason;
+    const detail = detailResult.value;
+    if (!detail || detail.id !== id || !detail.title || !Array.isArray(detail.authors)) throw new Error('Invalid paper data');
+    paper = detail;
+    const manifest = manifestResult.status === 'fulfilled' ? manifestResult.value : null;
+    tagTranslations = (manifest && manifest.tagTranslations) || {};
+    tagLabelsEn = (manifest && manifest.tagLabelsEn) || {};
     render();
+    observeRelated(manifest);
   } catch {
     message.replaceChildren(node('p', tr('论文解读暂时无法加载，请重试。', 'Could not load this paper. Please retry.')));
     const retry = node('button', tr('重试', 'Retry')); retry.type = 'button'; retry.addEventListener('click', load); message.append(retry);
   }
+}
+function relatedShardOrder(manifest) {
+  const shards = (manifest && Array.isArray(manifest.shards)) ? manifest.shards.filter(s => s && s.path) : [];
+  const year = String(paper?.year || '');
+  const own = shards.filter(s => String(s.year) === year);
+  return own.concat(shards.filter(s => String(s.year) !== year));
+}
+async function fetchShard(shard) {
+  const response = await fetch(shard.path, {cache:'no-cache'});
+  if (!response.ok) throw new Error('Shard load failed');
+  const rows = await response.json();
+  return Array.isArray(rows) ? rows : null;
+}
+async function loadRelatedCatalog(manifest) {
+  const order = relatedShardOrder(manifest);
+  if (!order.length) return;
+  try {
+    // Same-year papers first; only reach for other years when the section is thin.
+    const first = await fetchShard(order[0]);
+    if (!paper) return;
+    if (first) { catalog = first; }
+    relatedLoaded = true;
+    renderRelated();
+    if (relatedPapers(paper, catalog).length >= 3) return;
+    const rest = [];
+    for (const shard of order.slice(1)) {
+      const rows = await fetchShard(shard);
+      if (!rows) continue;
+      rest.push(...rows);
+      catalog = first ? first.concat(rest) : rest;
+      if (relatedPapers(paper, catalog).length >= 3) break;
+    }
+    if (paper) renderRelated();
+  } catch { relatedLoaded = true; renderRelated(); }
+}
+function observeRelated(manifest) {
+  const box = $('related-papers');
+  if (!box || !('IntersectionObserver' in window)) { loadRelatedCatalog(manifest); return; }
+  // Only the readers who scroll to the section pay for the year catalog.
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadRelatedCatalog(manifest);
+  }, {rootMargin: '800px'});
+  observer.observe(box);
 }
 new MutationObserver(() => { if (paper) render(); else load(); }).observe(root, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
 load();

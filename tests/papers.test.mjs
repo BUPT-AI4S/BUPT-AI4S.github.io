@@ -123,10 +123,18 @@ test('returning from a paper retains date browsing and pagination', async () => 
 });
 
 test('published catalog excludes retired test entries', async () => {
-  const data=JSON.parse(await readFile(new URL('../data/papers-index.json',import.meta.url),'utf8'));
-  assert.equal(data.schemaVersion,1);
-  assert.ok(data.papers.length>0);
-  for(const id of ['2303.11366','5CZyPMgjUu','Vbj1jSaqTo']) assert.equal(data.papers.some(p=>p.id===id),false);
+  const manifest=JSON.parse(await readFile(new URL('../data/papers-index.json',import.meta.url),'utf8'));
+  assert.equal(manifest.schemaVersion,1);
+  assert.ok(Array.isArray(manifest.shards)&&manifest.shards.length>0);
+  const papers=[];
+  for(const shard of manifest.shards){
+    const rows=JSON.parse(await readFile(new URL('../'+shard.path,import.meta.url),'utf8'));
+    assert.ok(Array.isArray(rows));
+    assert.equal(rows.length,shard.count);
+    papers.push(...rows);
+  }
+  assert.equal(papers.length,manifest.totals.papers);
+  for(const id of ['2303.11366','5CZyPMgjUu','Vbj1jSaqTo']) assert.equal(papers.some(p=>p.id===id),false);
 });
 
 test('detail return restores a search explicitly without persisting it on other links', async () => {

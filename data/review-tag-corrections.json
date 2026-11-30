@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-30",
+  "note": "补标自主实验室：这些论文正文明确描述了实验执行与反馈闭环的自驱动实验室系统，但精筛时只给了领域或方法标签。判定依据是摘要中的闭环描述（设计→执行→表征→反馈）。综述不在此列，因为综述本身没有实验闭环。",
+  "corrections": [
+    {
+      "title": "Self-driving laboratories to autonomously navigate the protein fitness landscape",
+      "add": ["自主实验室"],
+      "reason": "SAMPLE 平台：智能体设计蛋白序列并驱动全自动机器人系统实验测试，结果回灌改进模型，构成完整闭环。"
+    },
+    {
+      "title": "Evolution-guided Bayesian optimization for constrained multi-objective optimization in self-driving labs",
+      "add": ["自主实验室"],
+      "reason": "EGBO 算法直接部署在自驱动实验室平台上，承担闭环实验设计。"
+    },
+    {
+      "title": "Human-in-the-loop for Bayesian autonomous materials phase mapping",
+      "add": ["自主实验室"],
+      "reason": "自主实验（AE）闭环：机器学习指导后续测量，硬件自动化执行，专家知识注入闭环。"
+    },
+    {
+      "title": "AutoSciLab: A Self-Driving Laboratory for Interpretable Scientific Discovery",
+      "add": ["自主实验室"],
+      "reason": "标题即自驱动实验室，四步循环（生成实验—选择—执行—解释）由模型驱动自动化平台完成。"
+    },
+    {
+      "title": "Localization, inspection, and reasoning (LIRA) module for autonomous workflows in self-driving laboratories",
+      "add": ["自主实验室"],
+      "reason": "面向自驱动实验室工作流的闭环纠错模块，让机器人根据实时状态调整实验步骤。"
+    },
+    {
+      "title": "Knowledge-driven autonomous materials research via collaborative multi-agent and robotic system",
+      "add": ["自主实验室"],
+      "reason": "MARS：19 个 LLM 智能体协调机器人完成闭环自主材料发现，10 轮迭代优化钙钛矿合成。"
+    },
+    {
+      "title": "A flexible and affordable self-driving laboratory for automated reaction optimization",
+      "add": ["自主实验室"],
+      "reason": "RoboChem-Flex 低成本自驱动实验室平台，支持全自主闭环与人机协同两种模式。"
+    },
+    {
+      "title": "Multi-robot coordination for effective anomaly handling in self-driving laboratories",
+      "add": ["自主实验室"],
+      "reason": "面向自驱动实验室的多机器人异常处置闭环，含物理多机器人实验验证。"
+    }
+  ]
+}

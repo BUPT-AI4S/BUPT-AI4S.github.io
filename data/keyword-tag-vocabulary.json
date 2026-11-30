@@ -530,7 +530,9 @@
       "id": "keyword-040cf06807e8942a",
       "nameEn": "Deep Ritz Method",
       "nameZh": "深度Ritz方法",
-      "aliases": [],
+      "aliases": [
+        "深度 Ritz 方法"
+      ],
       "source": "metadata-keywords"
     },
     {
@@ -1706,7 +1708,8 @@
       "nameEn": "Preconditioning",
       "nameZh": "预条件化",
       "aliases": [
-        "preconditioning"
+        "preconditioning",
+        "预条件方法"
       ],
       "source": "metadata-keywords"
     },
@@ -5370,7 +5373,8 @@
         "keyword-ad9b0702bc418499",
         "trans former",
         "transformer",
-        "transformers"
+        "transformers",
+        "Transformer 架构"
       ],
       "source": "metadata-keywords"
     },
@@ -7383,7 +7387,8 @@
         "Mixture-of-Expert",
         "Mixture-of-Experts",
         "keyword-4affd50faa427d2e",
-        "mixture of experts"
+        "mixture of experts",
+        "混合专家"
       ],
       "source": "metadata-keywords"
     },
@@ -7636,7 +7641,8 @@
         "Few-Shot Learning",
         "few-shot learning",
         "keyword-5447497eb47fea90",
-        "low-shot learning"
+        "low-shot learning",
+        "小样本学习"
       ],
       "source": "metadata-keywords"
     },
@@ -9494,7 +9500,9 @@
       "id": "keyword-5eb66c22f9dd94cf",
       "nameEn": "Domain Generalization",
       "nameZh": "领域泛化",
-      "aliases": [],
+      "aliases": [
+        "域泛化"
+      ],
       "source": "metadata-keywords"
     },
     {
@@ -11825,7 +11833,9 @@
       "id": "keyword-775e8cb4993bd31c",
       "nameEn": "differentiable simulation",
       "nameZh": "可微模拟",
-      "aliases": [],
+      "aliases": [
+        "可微分模拟"
+      ],
       "source": "metadata-keywords"
     },
     {
@@ -12118,7 +12128,9 @@
       "id": "keyword-7ae4bfdf3daa2200",
       "nameEn": "Neural Representation Learning",
       "nameZh": "神经表示学习",
-      "aliases": [],
+      "aliases": [
+        "神经表征学习"
+      ],
       "source": "metadata-keywords"
     },
     {
@@ -12551,7 +12563,8 @@
         "dynamical system modeling",
         "dynamical systems modeling",
         "keyword-e18b1ec3b6bddc0d",
-        "keyword-e43a8810fc6db932"
+        "keyword-e43a8810fc6db932",
+        "动力系统建模"
       ],
       "source": "metadata-keywords"
     },
@@ -12875,7 +12888,8 @@
       "nameEn": "MRI Reconstruction",
       "nameZh": "磁共振图像重建",
       "aliases": [
-        "MRI reconstruction"
+        "MRI reconstruction",
+        "MRI重建"
       ],
       "source": "metadata-keywords"
     },
@@ -13447,7 +13461,9 @@
       "id": "keyword-8a2baa76231be205",
       "nameEn": "gradient-based optimization",
       "nameZh": "基于梯度的优化",
-      "aliases": [],
+      "aliases": [
+        "梯度优化"
+      ],
       "source": "metadata-keywords"
     },
     {
@@ -15678,7 +15694,8 @@
       "nameEn": "Formal Theorem Proving",
       "nameZh": "形式化定理证明",
       "aliases": [
-        "formal theorem proving"
+        "formal theorem proving",
+        "形式定理证明"
       ],
       "source": "metadata-keywords"
     },
@@ -17083,7 +17100,8 @@
       "nameEn": "Domain Decomposition",
       "nameZh": "领域分解",
       "aliases": [
-        "domain decomposition"
+        "domain decomposition",
+        "区域分解"
       ],
       "source": "metadata-keywords"
     },
@@ -17165,7 +17183,9 @@
       "id": "keyword-b3052ff32388846b",
       "nameEn": "low-rank approximation",
       "nameZh": "低秩近似",
-      "aliases": [],
+      "aliases": [
+        "低秩逼近"
+      ],
       "source": "metadata-keywords"
     },
     {
@@ -18217,7 +18237,8 @@
       "nameEn": "Peptide Design",
       "nameZh": "肽设计",
       "aliases": [
-        "peptide design"
+        "peptide design",
+        "多肽设计"
       ],
       "source": "metadata-keywords"
     },
@@ -20276,7 +20297,8 @@
       "nameEn": "Protein Representation Learning",
       "nameZh": "蛋白质表示学习",
       "aliases": [
-        "protein representation learning"
+        "protein representation learning",
+        "蛋白质表征学习"
       ],
       "source": "metadata-keywords"
     },
@@ -22131,7 +22153,8 @@
         "Molecule Representation Learning",
         "keyword-e3a11430f1a72827",
         "molecular representation learning",
-        "molecule representation learning"
+        "molecule representation learning",
+        "分子表征学习"
       ],
       "source": "metadata-keywords"
     },
@@ -22168,7 +22191,8 @@
       "nameEn": "Spectral Analysis",
       "nameZh": "谱分析",
       "aliases": [
-        "spectral analysis"
+        "spectral analysis",
+        "光谱分析"
       ],
       "source": "metadata-keywords"
     },

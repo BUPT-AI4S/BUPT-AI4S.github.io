@@ -39,9 +39,12 @@ async function load(){
   for(const id of ['pdf-download','pdf-paper-page']){$(id).hidden=true;$(id).removeAttribute('href');}
   try{
     await task?.destroy();if(version!==loadVersion)return;
-    const response=await fetch('data/papers-index.json',{cache:'no-cache'});if(!response.ok)throw new Error('catalog');const data=await response.json();
+    const paperId=params.get('id')||'';
+    if(!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(paperId))throw new Error('catalog');
+    const response=await fetch('data/papers-built/'+paperId+'.json',{cache:'no-cache'});if(!response.ok)throw new Error('catalog');const paper=await response.json();
     if(version!==loadVersion)return;
-    const paper=data.papers.find(p=>p.id===params.get('id'));sources=pdfSourceLinks(paper);
+    if(!paper||paper.id!==paperId)throw new Error('catalog');
+    sources=pdfSourceLinks(paper);
     for(const [id,url] of [['pdf-download',sources.pdf],['pdf-paper-page',sources.paper]]){if(url){$(id).href=url;$(id).hidden=false;}}
     if(!sources.pdf)throw new Error('No valid PDF URL');
     document.title=paper.title+' · PDF';

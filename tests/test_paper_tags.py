@@ -86,7 +86,7 @@ class PaperTagTests(unittest.TestCase):
             self.assertIn('climate',first['tags'])
             self.assertEqual(set(first['tags'])-{'climate'},set(second['tags']))
             self.assertEqual(empty.get('tags',[]),[])
-            detail=json.loads((root/first['dataUrl']).read_text(encoding='utf-8'))
+            detail=json.loads((root/'data/papers-built'/f"{first['id']}.json").read_text(encoding='utf-8'))
             self.assertEqual(detail['tagIds'],first['tags'])
             self.assertEqual(detail['tags'],first['tags'])
             self.assertEqual(detail['keywords'],rows[0]['keywords'])

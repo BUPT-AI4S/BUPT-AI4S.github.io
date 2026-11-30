@@ -113,8 +113,11 @@ def normalize_paper_tags(paper,vocabulary,label,keyword_tags=None):
     if vocabulary is None:raise ValueError('Missing tag vocabulary')
     _,lookup=vocabulary;paper=dict(paper);ids=[]
     if keyword_tags is not None:
+        # Keywords are registered from the bulk metadata only, so a keyword that
+        # appears solely in reviewed rows has no tag; skip instead of failing.
         paper['tags']=list(dict.fromkeys(paper.get('tags',[])+[
-            keyword_tags[keyword_key(value)] for value in keyword_values(paper)]))
+            keyword_tags[keyword_key(value)] for value in keyword_values(paper)
+            if keyword_key(value) in keyword_tags]))
     for field in ('tags','topics'):
         if field not in paper:continue
         names=[]
@@ -344,12 +347,16 @@ def build_index(folder,schema_path,config,root,details=None):
             if any(key in paper for key in ('content','notes','notesMeta')):raise ValueError('Imported metadata cannot supply generated HTML or notes')
             validate_paper(paper,schema,root,paper['id'])
             reviewed=paper.get('metadataProvenance',{}).get('classificationMethod')=='human-review'
+            keyword_fallback=keyword_tags
             if reviewed:
-                paper['tags']=list(dict.fromkeys(paper.get('tags',[])+[
-                    vocabulary[1][tag_key(label)]['id']
-                    for label in paper['metadataProvenance'].get('sourceAi4sTags',[])
-                    if tag_key(label) in vocabulary[1]]))
-            paper=normalize_paper_tags(paper,vocabulary,source.name,None if reviewed else keyword_tags)
+                mapped=[vocabulary[1][tag_key(label)]['id']
+                        for label in paper['metadataProvenance'].get('sourceAi4sTags',[])
+                        if tag_key(label) in vocabulary[1]]
+                paper['tags']=list(dict.fromkeys(paper.get('tags',[])+mapped))
+                # Review tags win; keyword tags only fill papers that got a domain
+                # label alone, so the catalog never shows an empty topic cell.
+                keyword_fallback=None if mapped else keyword_tags
+            paper=normalize_paper_tags(paper,vocabulary,source.name,keyword_fallback)
             if title_key(paper) in authored:continue
             if paper['id'] in ids:raise ValueError('Duplicate imported paper id: '+paper['id'])
             if paper['id'].casefold() in filenames:raise ValueError('Duplicate imported detail filename: '+paper['id'])
@@ -360,14 +367,19 @@ def build_index(folder,schema_path,config,root,details=None):
             paper['content']={lang:{'html':'','toc':[]} for lang in ('zh','en')}
             item={key:paper[key] for key in INDEX_FIELDS if key in paper}
             filename=paper['id']+'.json'
-            item.update(dataUrl='data/papers-built/'+filename,hasNotes=False,sourceUrl=source.relative_to(root).as_posix())
+            # dataUrl equals data/papers-built/<id>.json for imported rows, so the
+            # client derives it instead of repeating the string 20k times.
+            item.update(hasNotes=False,sourceUrl=source.relative_to(root).as_posix())
             if details is not None:details[filename]=paper
             papers.append(item)
     if not papers: raise ValueError('No paper Markdown files found')
     return {'schemaVersion':1,'updated':datetime.now(timezone(timedelta(hours=8))).date().isoformat(),
             'tagTranslations':{t['id']:t['nameZh'] for t in vocabulary[0]['tags']} if vocabulary else config.get('tagTranslations',{}),
             'tagLabelsEn':{t['id']:t['nameEn'] for t in vocabulary[0]['tags']} if vocabulary else {},
-            'tagVocabulary':vocabulary[0]['tags'] if vocabulary else [],'papers':papers}
+            # The catalog only needs identifiers and display names; definitions stay
+            # in data/paper-tags.yml instead of riding along in every page load.
+            'tagVocabulary':[{key:tag[key] for key in ('id','nameEn','nameZh','aliases') if key in tag}
+                             for tag in vocabulary[0]['tags']] if vocabulary else [],'papers':papers}
 
 def write_index(root=ROOT,schema_path=None):
     root=Path(root)
@@ -404,9 +416,27 @@ def write_index(root=ROOT,schema_path=None):
         output=root/relative;temp=output.with_suffix('.json.tmp')
         temp.write_text(json.dumps(entries,ensure_ascii=False,separators=(',',':')),encoding='utf-8');temp.replace(output)
         data['abstractsByYear'][year]=relative
+    write_catalog_preview(root,data)
+    # The catalog is split by year so the list page can render the newest year
+    # before the other shards finish downloading.
+    shards=defaultdict(list)
+    for entry in data['papers']:
+        year=entry.get('year','')
+        shards[year if re.fullmatch(r'[0-9]{4}',year) else 'unknown'].append(entry)
+    metadata=[]
+    for year in sorted(shards,reverse=True):
+        relative=f'data/papers-catalog-{year}.json'
+        output=root/relative;temp=output.with_suffix('.json.tmp')
+        temp.write_text(json.dumps(shards[year],ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8');temp.replace(output)
+        metadata.append({'year':year,'path':relative,'count':len(shards[year])})
+    for stale in (root/'data').glob('papers-catalog-*.json'):
+        if f'data/{stale.name}' not in {item['path'] for item in metadata}:stale.unlink()
+    data['shards']=metadata
+    data['totals']={'papers':len(data['papers'])}
+    papers=data.pop('papers')
     output=root/'data/papers-index.json';temp=output.with_suffix('.json.tmp')
     temp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8');temp.replace(output)
-    write_catalog_preview(root,data)
+    data['papers']=papers
     return data
 
 def write_catalog_preview(root,data):
