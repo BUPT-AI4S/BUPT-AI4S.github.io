@@ -1,0 +1,389 @@
+{
+  "id": "autonomous-labs-4",
+  "title": "自主实验室（四）｜生命科学中的干湿闭环",
+  "subtitle": "",
+  "byline": "BUPT Reasoning · AI4S 专栏",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "AI4S 专栏 · 自主实验室系列 04"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "先看全貌"
+    },
+    {
+      "type": "paragraph",
+      "text": "计算提出一个蛋白质序列之后，还需要经历构建、表达和功能检测，才能知道设计是否有效。下图以 SAMPLE 为例：左侧模型选择序列，右侧实验系统完成构建与测量，实测结果经过质量检查后回到模型，成为下一轮设计的依据。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/autonomous-labs-4/image1.png",
+      "caption": "图 1｜SAMPLE 中计算设计与实验反馈的连接。图源：Rapp 等，Nature Chemical Engineering（2024），文献 [1]，原文图 1a。实测结果经质量检查进入序列—功能数据库，再用于下一轮设计。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "本篇论文"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文全名：[1] Self-driving laboratories to autonomously navigate the protein fitness landscape"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Jacob T. Rapp、Bennett J. Bremer、Philip A. Romero"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：威斯康星大学麦迪逊分校 Philip A. Romero 团队。"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：Nature Chemical Engineering 1，97–107，2024 年 1 月 11 日在线发表。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://doi.org/10.1038/s44286-023-00002-4"
+    },
+    {
+      "type": "paragraph",
+      "text": "仓库地址：代码与数据归档：https://doi.org/10.5281/zenodo.10048592"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文全名：[2] Learning protein function through autonomous experimental interaction"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Coban Brooks、Pascal Notin、Philip A. Romero"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：杜克大学 Philip A. Romero 团队与哈佛医学院 Pascal Notin 合作。"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：bioRxiv 预印本，2026.08.14.744985，v1 于 2026 年 8 月 17 日发布；本文按该版本介绍。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://www.biorxiv.org/content/10.64898/2026.08.14.744985v1"
+    },
+    {
+      "type": "paragraph",
+      "text": "仓库地址：https://github.com/RomeroLab/PRAXIS"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文全名：[3] Towards a fully automated algorithm driven platform for biosystems design"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Mohammad HamediRad、Ran Chao、Scott Weisberg、Jiazhang Lian 等"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：伊利诺伊大学厄巴纳—香槟分校 Huimin Zhao、Saurabh Sinha 等合作团队，使用 iBioFAB 自动实验设施。"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：Nature Communications 10，文章号 5150，2019 年 11 月 13 日在线发表。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://doi.org/10.1038/s41467-019-13189-z"
+    },
+    {
+      "type": "paragraph",
+      "text": "仓库地址：https://github.com/hamedir2/BayesianOptimization"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文全名：[4] The convergence of AI-driven engineering biology and emerging technologies advancing globally networked autonomous biofoundries"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Ryan R Cochrane、Leandro V dos Santos、Yizhi Cai"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：曼彻斯特大学生物技术研究所 Ryan R. Cochrane、Yizhi Cai 等团队。"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：Current Opinion in Biotechnology 99，文章号 103503，2026 年 5 月 1 日在线发表，综述。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://doi.org/10.1016/j.copbio.2026.103503"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文全名：[5] An AI-powered cloud biofoundry for autonomous biological research"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Junyu Chen、Michael Volk、Saman Shafaei、Shih-I Tan 等"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：伊利诺伊大学厄巴纳—香槟分校 Huimin Zhao 团队，连接 NSF iBioFoundry、iBioFAB 等自动化设施。"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：bioRxiv 预印本，2026.09.30.750244，v1 于 2026 年 10 月 1 日发布；本文按该版本介绍。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://www.biorxiv.org/content/10.64898/2026.09.30.750244v1"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文全名：[6] Robotic search for optimal cell culture in regenerative medicine"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Genki N Kanda、Taku Tsuzuki、Motoki Terada、Noriko Sakai 等"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：理化学研究所 RIKEN、Epistra、Robotic Biology Institute、VCCT 等合作团队。"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：eLife 11，文章号 e77007，2022 年 6 月 28 日发表。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://doi.org/10.7554/eLife.77007"
+    },
+    {
+      "type": "paragraph",
+      "text": "仓库地址：贝叶斯优化模块：https://github.com/labauto/LabDroid_optimizer"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文全名：[7] A Closed-Loop Robot Scientist for Autonomous Biological Discovery"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Kameron Bielawski、Krishna Srinivasan、Nate Gaylinn、Shawn Beaulieu 等"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：佛蒙特大学、塔夫茨大学与哈佛大学相关团队合作。"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：bioRxiv 预印本，2026.09.11.751076，v1 于 2026 年 9 月 18 日发布；本文按该版本介绍。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://www.biorxiv.org/content/10.64898/2026.09.11.751076v1"
+    },
+    {
+      "type": "paragraph",
+      "text": "仓库地址：实验控制与主动学习软件：https://github.com/kambielawski/mombot_software/"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文全名：[8] Self-driving bioprinting laboratories"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Suihong Liu、Navneet Kaur、Dae-Hyeon Song、Joseph Christakiran Moses 等"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：宾夕法尼亚州立大学 Ibrahim T. Ozbolat 团队。"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：Biofabrication 18(1)，文章号 013001，2026 年 1 月 22 日在线发表，前瞻文章。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://doi.org/10.1088/1758-5090/ae3645"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "研究要点"
+    },
+    {
+      "type": "paragraph",
+      "text": "生命科学中的干湿闭环，需要把计算设计与生物功能测量连接起来。从蛋白质到细胞和组织，反馈逐渐从耐热性、产物数量扩展到细胞状态与功能。关键在于测量是否支持当前研究目标、结果怎样改变后续实验，以及研究者如何设定评价与完成验证。"
+    },
+    {
+      "type": "paragraph",
+      "text": "生命科学进一步涉及蛋白质的表达、细胞的生长和组织的形成。计算提出一个序列或培养方案之后，还需要观察它在真实生物系统中的表现，才能判断设计是否有效。"
+    },
+    {
+      "type": "paragraph",
+      "text": "因此，生命科学中的干湿闭环需要把计算设计与生物功能测量连接起来。随着研究对象从单个蛋白质扩展到细胞和组织，实验返回的信息会更加复杂，验证所需的时间也往往更长。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "01蛋白质与酶工程"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "1.1耐热性测量怎样更新下一批序列"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rapp 等人的 SAMPLE 平台（Nature Chemical Engineering，2024）以提高酶的耐热性为目标，展示了完整的干湿实验反馈过程。计算端学习已有的序列与功能数据，选择下一批需要测试的蛋白质；实验端随后完成基因组装、无细胞蛋白质表达和生化检测，得到这些候选的实际功能数据[1]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "实测结果返回后，系统更新对序列与耐热性关系的判断，再选择新的序列进行构建和测试。因此，下一轮实验对象会受到上一轮测量结果的影响。论文中四个独立运行的智能体最终都找到了耐热性更好的酶；在论文的热处理与活性测定条件下，T₅₀ 指标比起始序列至少提高了 12℃。T₅₀ 是按论文条件热处理 10 分钟后，酶不可逆失活达到一半时所对应的温度，不应直接当作熔解温度或所有使用条件下的耐热上限[1]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "开篇图 1 可以沿左右两侧来读。模型提出的是待测序列，实验返回的是表达、活性和稳定性等数据；底部的质量检查决定哪些结果可以加入序列—功能数据库。对这一系统而言，测量完成之后还要判断结果是否可用，数据才能继续影响下一轮选择。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "1.2持续实验怎样改变酶的底物偏好"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAMPLE 选择了比较明确的优化目标。对于更复杂的功能，系统需要持续获得与当前任务直接相关的数据。Brooks 等人的 PRAXIS 研究《Learning protein function through autonomous experimental interaction》（bioRxiv 预印本，2026）进一步将蛋白质语言模型与机器人实验结合。模型提出蛋白质变体，实验室完成构建和功能检测，新的测量再参与后续序列设计[2]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "这项研究让多个智能体针对不同糖底物的酶活性进行探索，并通过共享的学习模型利用彼此产生的数据。作者报告系统连续运行约一个月，获得了底物偏好明显改变的酶。这里，预训练模型提供序列设计的起点，持续开展的湿实验则帮助模型适应具体功能目标[2]。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "02合成生物学与代谢工程"
+    },
+    {
+      "type": "paragraph",
+      "text": "细胞生产某种物质，通常需要多个反应共同完成。不同基因的表达水平也会影响细胞生长和产物积累。因此，这一方向的计算端常常选择多个基因的组合，实验端则测量构建后的细胞实际表现。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2.1用产量反馈选择基因表达组合"
+    },
+    {
+      "type": "paragraph",
+      "text": "HamediRad 等人的 BioAutomata（Nature Communications，2019）以提高番茄红素生产表现为例，将计算选择与自动实验结合。计算端选择控制通路基因表达的组合，iBioFAB 自动实验设施随后完成 DNA 组装、导入细胞、培养和产物检测，返回计算端的是实际培养得到的番茄红素生产数据[3]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "这些产量数据用于更新模型对基因组合的判断，再由算法选择下一批组合，交给实验平台继续构建和培养。后续实验因此可以集中到更有希望的方案，也可以测试模型尚不确定的组合。BioAutomata 展示了在预先规定的设计范围内，利用多轮实验逐步改进细胞生产表现的方法[3]。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2.2生物铸造厂怎样衔接设计与实验"
+    },
+    {
+      "type": "paragraph",
+      "text": "当多个研究项目需要重复使用构建、培养和检测设备时，可以由生物铸造厂集中提供这些能力。Cochrane 等人的综述《The convergence of AI-driven engineering biology and emerging technologies advancing globally networked autonomous biofoundries》（Current Opinion in Biotechnology，2026）讨论了这些设施怎样进一步支持自主实验。文章将 AI 设计、细胞模拟、自动操作和小体积实验放在同一研究流程中[4]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "从干湿闭环来看，这些技术分别解决不同问题。计算设计和模拟帮助选择值得测试的方案，自动化设备负责把方案转成真实样品，小体积实验减少测试消耗，实验数据再支持后续学习。综述还强调数据标准、设备协作和结果比较的重要性；其中讨论的许多 AI 方法仍处于概念验证阶段，不能将这种技术组合直接理解为已在大规模生物铸造厂普遍运行的能力[4]。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2.3将研究目标转成云端实验工作流"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026 年的 iCloudBiofoundry 研究《An AI-powered cloud biofoundry for autonomous biological research》（bioRxiv 预印本，2026）提供了一个近期平台案例。其中，iBioGenie 组织研究设计与实验方案，BiofoundryAI 再将方案转成机器人可以执行的工作流，自动化设施完成实验并收集数据供后续设计使用。它将计算设计和实验执行组织为可通过云端访问的服务[5]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文的植酸酶案例使用前一轮实验活性数据作为进一步优化的起点，再设计新的变体并交给实验平台构建与筛选。这样的实际往返，说明实验数据怎样进入后续设计。评价这类平台时，仍需结合具体任务，检查返回的数据是否改变了后续实验，以及能够持续完成多少轮研究[5]。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "03细胞培养与组织制造"
+    },
+    {
+      "type": "paragraph",
+      "text": "代谢工程可以通过目标产物的数量评价菌株。细胞培养则可能希望获得特定的细胞类型或状态，需要通过成像、分子标志和功能实验进行判断。因此，这一方向的干湿闭环不仅要安排实验，还需要把复杂的生物表现转成可用于选择培养条件的反馈。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "3.1把细胞图像转成培养条件的反馈"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kanda 等人的研究《Robotic search for optimal cell culture in regenerative medicine》（eLife，2022）使用机器人优化诱导多能干细胞向视网膜色素上皮细胞分化的条件。计算端通过贝叶斯优化选择培养参数，实验端由机器人执行培养和分化，再利用图像中的色素区域形成评分[6]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "培养条件与实测评分返回计算端之后，模型更新对不同条件的预测，并选择下一批培养方案。研究在 111 天内测试了 143 种条件，按色素评分衡量的表现比原有优化条件提高了 88%。作者随后还进行了 RT-PCR、ELISA 和免疫组织化学等生物学验证；色素评分是闭环选择所用的指标，相关验证则进一步检查所得细胞的特征，两者各有作用[6]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "图 2 左侧把每一组培养参数与相应图像评分连接起来，评分再返回实验设计；右侧明确区分基线、三轮优化与后续验证。图中的反馈箭头说明条件怎样更新，而验证步骤用于检查优化后获得的细胞，不能只凭评分上升概括细胞的全部质量。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/autonomous-labs-4/image2.png",
+      "caption": "图 2｜机器人细胞培养与条件优化。图源：Kanda 等，eLife（2022），文献 [6]，原文图 1。图像评分用于选择后续培养条件，统计与生物学验证用于进一步评价优化结果。"
+    },
+    {
+      "type": "paragraph",
+      "text": "这一案例也体现了细胞实验的时间限制。每次修改培养条件之后，都需要等待细胞产生可观察的变化。因此，计算端不能只追求单次预测准确，还需要考虑一轮实验能够测试多少条件，以及什么时间能够获得足够可靠的结果。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "3.2根据类器官反应选择干预条件"
+    },
+    {
+      "type": "paragraph",
+      "text": "除了选择培养方案，干湿闭环还可以用于研究生物样品对外部干预的反应。MOMbot 的研究《A Closed-Loop Robot Scientist for Autonomous Biological Discovery》（bioRxiv 预印本，2026）将刺激装置、成像系统与主动学习算法结合。在其电刺激实验中，研究人员先装载生物样品，计算端再选择刺激持续时间；实验平台施加刺激并记录可运动的黏液纤毛类器官的反应，算法根据观察结果选择后续条件[7]。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "3.3组织制造还要纳入打印后的成熟过程"
+    },
+    {
+      "type": "paragraph",
+      "text": "从细胞培养进一步走向组织制造，需要增加空间结构和组织成熟过程。Liu 等人的前瞻文章《Self-driving bioprinting laboratories》（Biofabrication，2026）讨论了这一扩展。作者提出，将细胞培养、生物墨水配制、打印、后续培养和功能评价组织成能够持续反馈的平台。生物墨水是用于打印的含细胞和支撑材料的制剂[8]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "在这一设想中，计算端选择配方、打印参数和培养条件，实验端制备组织结构，并测量形状、细胞状态和功能。测量结果再帮助计算端调整后续打印或培养方案。与单次打印相比，这种设计将打印后的成熟过程也纳入反馈。文章讨论的是实现这一目标所需的技术和困难，并未报告已经完成全程自主组织制造的平台[8]。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "04从功能测量到下一次实验"
+    },
+    {
+      "type": "paragraph",
+      "text": "从酶的耐热性到细胞培养，干湿闭环需要先回答：实验返回的究竟是哪一种生物表现？SAMPLE 用耐热性测量更新序列选择，BioAutomata 用产量调整基因组合，细胞培养则需要把图像评分与后续生物学验证结合起来。不同任务可以共享“设计—实验—反馈”的过程，评价依据仍要与各自的功能目标对应。"
+    },
+    {
+      "type": "paragraph",
+      "text": "实验数据的价值，体现在它能否支持下一次选择，以及这种选择是否仍围绕原来的生物学问题。 研究者需要设定目标、构建设计空间、确认样品与测量质量，并完成必要的功能验证。当研究对象进一步扩展到组织，如何记录培养历史、处理漫长的成熟过程并获得可靠的功能反馈，仍是自主实验室需要解决的具体问题。"
+    },
+    {
+      "type": "paragraph",
+      "text": "本文依据相关研究进行解读与整理，图表版权归原作者所有，如需引用请以原论文为准。"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI4S 专栏 · 自主实验室系列 04"
+    }
+  ]
+}

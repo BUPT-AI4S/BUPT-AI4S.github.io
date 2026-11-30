@@ -732,6 +732,34 @@
       "titleEn": "Autonomous Laboratories (III): Dry–Wet Loops in Materials Research (Part 2)",
       "summaryEn": "Explore asynchronous organic laser discovery, device validation, battery fast charging and electrolyte search, examining how experimental measurements, lifetime predictions and candidate diversity inform the next round of decisions.",
       "collection": "labs"
+    },
+    {
+      "id": "autonomous-labs-4-editorial",
+      "articleId": "autonomous-labs-4",
+      "dataUrl": "data/blog/articles/autonomous-labs-4.json",
+      "title": "自主实验室（四）｜生命科学中的干湿闭环",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "从蛋白质与酶工程、代谢工程到细胞培养与组织制造，讨论自主实验室如何利用功能测量更新计算设计，以及如何验证实验结果。",
+      "categories": [
+        "labs"
+      ],
+      "keywords": [
+        "自主实验室",
+        "生命科学",
+        "干湿闭环",
+        "酶工程",
+        "代谢工程",
+        "细胞培养",
+        "组织制造"
+      ],
+      "order": 19,
+      "titleEn": "Autonomous Laboratories (IV): Dry–Wet Loops in the Life Sciences",
+      "summaryEn": "Explore how autonomous laboratories use functional measurements to update computational designs and validate experimental results in enzyme engineering, metabolic engineering, cell culture and tissue fabrication.",
+      "collection": "labs"
     }
   ]
 }
