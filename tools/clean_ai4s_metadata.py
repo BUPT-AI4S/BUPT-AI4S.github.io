@@ -149,7 +149,12 @@ def classify(record):
     meta("scientific-foundation-models", [r"\bfoundation model\w*\b", r"\bpretrained (?:scientific|science|weather|protein|molecular)\b", r"\bpre-training (?:on|for) (?:scientific|science|molecular|protein)\b"], "foundation-models")
     meta("scientific-agents", [r"\bscientific agent\w*\b", r"\btool-using scientific agent\w*\b", r"\b(?:research|discovery) agent\w* for scientific (?:research|discovery)\b", r"\bagents? for (?:science|scientific discovery)\b"], "agents")
     meta("scientific-evaluation", [r"\bscientific benchmark\w*\b", r"\bevaluation of (?:scientific|science|research|discovery)\b", r"\bbenchmark\w* for (?:science|scientific|biology|chemistry|weather|climate)\b"])
-    meta("autonomous-labs", [r"\bautonomous laborator\w*\b", r"\bself-driving laborator\w*\b", r"\brobotic laborator\w*\b"])
+    # Singular/plural and "lab" spellings matter: "self-driving labs" was missed
+    # by the singular-only pattern, which is how the category stalled at 44 papers.
+    meta("autonomous-labs", [r"\bautonomous laborator(?:y|ies)\b", r"\bself[-\s]?driving laborator(?:y|ies)\b",
+                             r"\brobotic laborator(?:y|ies)\b", r"\bself[-\s]?driving labs?\b",
+                             r"\bautonomous labs?\b", r"\bautonomous experiment(?:ation|s)?\b",
+                             r"\bmaterials acceleration platform\b"])
     meta("scientific-agents", [r"\bmulti-agent (?:scientific|science|research|discovery)\b"], "agents")
     for pattern, tag in [
         (r"\breasoning\b", "reasoning"), (r"\bpretraining\b|\bpre-training\b", "pretraining"),

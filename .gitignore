@@ -17,3 +17,4 @@ data/papers-built/
 data/papers-abstracts-*.json
 data/papers-preview.json
 data/papers-catalog-*.json
+outputs/

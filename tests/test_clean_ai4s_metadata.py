@@ -200,12 +200,19 @@ class CleanAi4sMetadataTests(unittest.TestCase):
         records = [
             record(title="6G wireless circuit design", abstract="A new 6G circuit design method.", primary_area=None),
             record(id="2", title="An autonomous laboratory for materials discovery", abstract="A robotic laboratory conducts experiments.", primary_area=None),
+            # Plural and "lab" spellings used to fall through to a neighbouring category.
+            record(id="3", title="Bayesian optimization in self-driving labs", abstract="A closed-loop experimental campaign.", primary_area=None),
+            record(id="4", title="An autonomous lab for homogeneous catalysis", abstract="Data-driven experiment selection on a robotic platform.", primary_area=None),
+            record(id="5", title="Towards autonomous experimentation", abstract="Active learning over a materials acceleration platform.", primary_area=None),
         ]
         papers = cleaner.clean_records(records)
         by_title = {paper["title"]: paper for paper in papers}
 
         self.assertIn("information-sciences", by_title["6G wireless circuit design"]["disciplines"])
-        self.assertIn("autonomous-labs", by_title["An autonomous laboratory for materials discovery"]["disciplines"])
+        for title in ("An autonomous laboratory for materials discovery", "Bayesian optimization in self-driving labs",
+                      "An autonomous lab for homogeneous catalysis", "Towards autonomous experimentation"):
+            with self.subTest(title=title):
+                self.assertIn("autonomous-labs", by_title[title]["disciplines"])
 
     def test_explicit_mathematical_research_targets_are_classified(self):
         for title in ("Formal mathematics with proof assistants", "Theorem proving for mathematical problem solving"):

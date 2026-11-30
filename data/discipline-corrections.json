@@ -1,0 +1,283 @@
+{
+  "date": "2026-11-30",
+  "note": "按「自主实验室」研究大类重筛：站内 48,983 篇用宽规则召回 184 条候选，逐条判定后补入 46 篇。判定口径为该论文主题属于 AI 决策+自动化执行+结果回馈的自主实验闭环（含平台、闭环组件、数据集/评测、路线图/综述、真实平台上的闭环优化）。",
+  "discipline": "autonomous-labs",
+  "added": [
+    {
+      "id": "import-2024-j-0a94e1dd0b-b72886c79e90",
+      "title": "Human-in-the-loop for Bayesian autonomous materials phase mapping",
+      "year": "2024",
+      "reason": "在真实材料表征平台上构建贝叶斯自主实验闭环，并把领域专家知识接入选点决策，闭环推进相图测绘"
+    },
+    {
+      "id": "import-2024-j-0a94e1dd0b-e30bb5f76f12",
+      "title": "Autonomous chemistry: Navigating self-driving labs in chemical and material sciences",
+      "year": "2024",
+      "reason": "系统梳理自驱动实验室的硬件、编排软件与AI智能体三层架构，并讨论其应用边界与可及性"
+    },
+    {
+      "id": "import-2024-j-b55e43c0c4-34d8bfc54ef5",
+      "title": "A printing-inspired digital twin for the self-driving, high-throughput, closed-loop optimization of roll-to-roll printed photovoltaics",
+      "year": "2024",
+      "reason": "数字孪生驱动的卷对卷光伏自主平台，24小时完成1.18万器件制备-表征-AI选参的闭环优化"
+    },
+    {
+      "id": "import-2024-natchemeng-79d853e2193c",
+      "title": "Self-driving laboratories to autonomously navigate the protein fitness landscape",
+      "year": "2024",
+      "reason": "SAMPLE平台让智能体学习序列-功能映射并设计蛋白，交机器人测试后回传结果迭代，实现全自主蛋白工程"
+    },
+    {
+      "id": "import-2024-ncomms-ddaa14911173",
+      "title": "Accelerated discovery of perovskite solid solutions through automated materials synthesis and characterization",
+      "year": "2024",
+      "reason": "ML筛选结合机器人合成与高通量表征，在真实自动化平台上完成钙钛矿固溶体的闭环发现"
+    },
+    {
+      "id": "import-2024-npjcompumats-63d92bc66dc4",
+      "title": "A dynamic Bayesian optimized active recommender system for curiosity-driven partially Human-in-the-loop automated experiments",
+      "year": "2024",
+      "reason": "构建人在环的主动推荐贝叶斯优化框架，在真实材料合成与表征实验中动态调整下一轮实验"
+    },
+    {
+      "id": "import-2024-npjcompumats-989d3bcee517",
+      "title": "Deep learning with plasma plume image sequences for anomaly detection and prediction of growth kinetics during pulsed laser deposition",
+      "year": "2024",
+      "reason": "为自主脉冲激光沉积平台提供等离子体羽辉图像异常检测与生长动力学预测，服务闭环反馈"
+    },
+    {
+      "id": "import-2024-npjcompumats-d9d781cb83fc",
+      "title": "Evolution-guided Bayesian optimization for constrained multi-objective optimization in self-driving labs",
+      "year": "2024",
+      "reason": "为自驱动银纳米颗粒合成平台设计进化引导贝叶斯优化，在多目标约束下完成闭环实验选点"
+    },
+    {
+      "id": "import-2025-aaai-b9c17afa2338",
+      "title": "AutoSciLab: A Self-Driving Laboratory for Interpretable Scientific Discovery",
+      "year": "2025",
+      "reason": "AutoSciLab用变分自编码器生成高维实验、主动选择并解释结果，形成可解释的自主实验发现闭环"
+    },
+    {
+      "id": "import-2025-commschem-bf8d96d5b7d6",
+      "title": "Localization, inspection, and reasoning (LIRA) module for autonomous workflows in self-driving laboratories",
+      "year": "2025",
+      "reason": "LIRA以视觉语言模型为自驱动实验室做定位、巡检与推理纠错，弥补开环机器人操作的可靠性缺口"
+    },
+    {
+      "id": "import-2025-icra-14c641158a0e",
+      "title": "The Experiment Orchestration System (EOS): Comprehensive Foundation for Laboratory Automation.",
+      "year": "2025",
+      "reason": "EOS提供实验室编排框架与分布式运行时，统一调度设备、任务与优化准则，支撑自动化实验执行"
+    },
+    {
+      "id": "import-2025-j-a6cfe198b1-fb938aac6990",
+      "title": "Deep video anomaly detection in automated laboratory setting",
+      "year": "2025",
+      "reason": "面向全自动移液实验流程的视频异常检测组件，在真实自动化实验平台上验证以保障可靠执行"
+    },
+    {
+      "id": "import-2025-natbiomedeng-db04c13aef0b",
+      "title": "Accelerating primer design for amplicon sequencing using large language model-powered agents",
+      "year": "2025",
+      "reason": "PrimeGen以LLM多智能体规划引物设计并生成移液机器人脚本，含视觉异常检测，实机闭环执行"
+    },
+    {
+      "id": "import-2025-natcatal-0d830a81b1a6",
+      "title": "Role of the human-in-the-loop in emerging self-driving laboratories for heterogeneous catalysis",
+      "year": "2025",
+      "reason": "讨论多相催化自驱动实验室中人在环的角色，主张用快速代理实验重构自动化测量与决策闭环"
+    },
+    {
+      "id": "import-2025-natcatal-38abe0fd45d8",
+      "title": "Autonomous catalysis research with human–AI–robot collaboration",
+      "year": "2025",
+      "reason": "阐述人-AI-机器人协同的自主催化研究范式，整合自动合成测试平台、数据设施与AI决策闭环"
+    },
+    {
+      "id": "import-2025-natrevchem-1ace2f60deb8",
+      "title": "Steering towards safe self-driving laboratories",
+      "year": "2025",
+      "reason": "聚焦自驱动实验室安全，梳理自主化学实验流程的风险来源与防护设计，提出安全推进路线"
+    },
+    {
+      "id": "import-2025-nature-a9b8914f3271",
+      "title": "A multimodal robotic platform for multi-element electrocatalyst discovery",
+      "year": "2025",
+      "reason": "CRESt多模态机器人平台闭环发现多元素电催化剂，用成分、文本与显微图像共同指导下一轮实验"
+    },
+    {
+      "id": "import-2025-sdata-b3dbc2684323",
+      "title": "A Visual Dataset for Anomaly Detection in Self-Driving Laboratories",
+      "year": "2025",
+      "reason": "构建面向自驱动实验室流程的异常检测视觉数据集，采集自全自动PDMS合成与协作机器人工作流"
+    },
+    {
+      "id": "import-2026-commschem-74fe77f9d74c",
+      "title": "Verification and execution of the scientific literature via chemputation augmented by large language models",
+      "year": "2026",
+      "reason": "LLM智能体把文献合成流程译为XDL代码并在化学机器人上实机执行，完成自主复现与验证"
+    },
+    {
+      "id": "import-2026-icml-3909563c9f90",
+      "title": "MADE: Benchmark Environments for Closed-Loop Materials Discovery",
+      "year": "2026",
+      "reason": "MADE提供闭环材料发现的评测环境，模拟提议-评估-修正的自主实验流程以比较发现策略"
+    },
+    {
+      "id": "import-2026-j-0a94e1dd0b-c4dcb7115e9d",
+      "title": "Knowledge-driven autonomous materials research via collaborative multi-agent and robotic system",
+      "year": "2026",
+      "reason": "MARS以19个LLM智能体协同16类工具与机器人，在钙钛矿纳米晶合成中经10轮迭代闭环优化"
+    },
+    {
+      "id": "import-2026-j-2787efe2f4-0d55aba96ff1",
+      "title": "Closing the loop with generative AI and automated experimentation in electrochemical energy innovation",
+      "year": "2026",
+      "reason": "综述生成式AI与自动化实验结合的电化学能源研发闭环，讨论分子到器件尺度的闭环设计"
+    },
+    {
+      "id": "import-2026-j-2787efe2f4-6c4125412946",
+      "title": "Spatial-adaptive active learning identifies ultra-durable and highly active catalysts for acidic oxygen evolution reaction",
+      "year": "2026",
+      "reason": "空间自适应主动学习结合闭环实验，在酸性OER催化剂上分两阶段迭代优化活性与稳定性"
+    },
+    {
+      "id": "import-2026-j-4143d04801-7fdf5cc9e3f1",
+      "title": "Agentic Robotic Boxes for Perovskite Solar Cell Fabrication with Recipe Language Model",
+      "year": "2026",
+      "reason": "搭建十一台互联机器人箱与配方语言模型智能体，闭环合成表征五万余块钙钛矿电池并迭代优化配方至27.0%。"
+    },
+    {
+      "id": "import-2026-j-4fc3d65983-6f5c7f64e307",
+      "title": "Closed-Loop Machine Learning in Materials Discovery: From Predict-Validate-Update Paradigms to Autonomous Ecosystems",
+      "year": "2026",
+      "reason": "综述闭环材料发现的预测—验证—更新架构、采集策略与批量化执行，勾勒自主发现生态。"
+    },
+    {
+      "id": "import-2026-j-5d396d92fa-a84fa94daba3",
+      "title": "Multi-robot coordination for effective anomaly handling in self-driving laboratories",
+      "year": "2026",
+      "reason": "面向自驱动实验室的多机器人异常处理，设计分层LLM任务规划与异常触发行为树扩展，并在真实多机器人系统验证。"
+    },
+    {
+      "id": "import-2026-j-6a2242b280-960527b276f7",
+      "title": "The AI-driven paradigm shift in metabolomics: Large language models, autonomous agents, and self-driving laboratories",
+      "year": "2026",
+      "reason": "综述LLM与自主智能体把代谢组学从被动识别推进到假设生成、实验设计与自驱动实验室闭环。"
+    },
+    {
+      "id": "import-2026-j-73ae0ea805-20b5168b0703",
+      "title": "Reimagining metal-organic framework discovery: Integrating experiment, computation, and artificial intelligence",
+      "year": "2026",
+      "reason": "展望自动化合成表征与计算筛选、AI编排融合为自主MOF实验室工作流，属领域路线图。"
+    },
+    {
+      "id": "import-2026-j-73ae0ea805-5abeb1dc2203",
+      "title": "Swarm intelligence for chemical reaction optimization",
+      "year": "2026",
+      "reason": "α粒子群优化耦合机器学习做并行反应优化，在前瞻性高通量实验批次中闭环迭代优于贝叶斯优化。"
+    },
+    {
+      "id": "import-2026-j-8eff360546-e86f1504b526",
+      "title": "NanoChef: AI framework for simultaneous optimization of synthesis sequences and reaction conditions at autonomous laboratories",
+      "year": "2026",
+      "reason": "NanoChef联合优化合成顺序与反应条件，在自主实验室数百次实验中闭环搜索到最优纳米颗粒配方。"
+    },
+    {
+      "id": "import-2026-j-9c7c2ba906-799acc0b2a68",
+      "title": "Accelerated development of energy materials through automation and artificial intelligence",
+      "year": "2026",
+      "reason": "展望自驱动实验室以计算、高通量自动化与AI加速固态能源材料发现，属SDL领域视角。"
+    },
+    {
+      "id": "import-2026-j-b55e43c0c4-c04a178d01ed",
+      "title": "Hierarchical optimization of perovskite solar cell fabrication via step-by-step machine learning",
+      "year": "2026",
+      "reason": "多目标贝叶斯优化结合自适应约束，逐级闭环指导钙钛矿电池多步制备参数并实测提升效率。"
+    },
+    {
+      "id": "import-2026-natcatal-effa31c3883c",
+      "title": "Stable acidic oxygen-evolving catalyst discovery through mixed accelerations",
+      "year": "2026",
+      "reason": "混合加速工作流以理论与实验描述符迭代指导379次实验，闭环发现高稳定酸性析氧催化剂。"
+    },
+    {
+      "id": "import-2026-natrevchem-1db824e9413d",
+      "title": "The past, present and future of self-driving laboratories",
+      "year": "2026",
+      "reason": "系统综述自驱动实验室的演进与规模化、通用化、全流程溯源三大下一阶段要求，属领域路线图。"
+    },
+    {
+      "id": "import-2026-natsynth-03156f7b0d7d",
+      "title": "Towards self-driving laboratories in the biopharmaceutical industry",
+      "year": "2026",
+      "reason": "面向生物制药的自驱动实验室视角，梳理闭环实验软硬件流程及溶解度、固形、LNP配方等工业案例。"
+    },
+    {
+      "id": "import-2026-natsynth-60a17fbd0c2f",
+      "title": "A flexible and affordable self-driving laboratory for automated reaction optimization",
+      "year": "2026",
+      "reason": "RoboChem-Flex低成本模块化自驱动实验室，集成贝叶斯优化在六类反应中全自主闭环优化。"
+    },
+    {
+      "id": "import-2026-natsynth-df85ef1bc1f7",
+      "title": "A practical inverse design approach for high-entropy catalysts using generative AI",
+      "year": "2026",
+      "reason": "生成式模型结合机器人实验平台，自动完成合成、表征与性能测试，并闭环迭代优化高熵析氧催化剂。"
+    },
+    {
+      "id": "import-2026-nature-576431048339",
+      "title": "An AI-native experimental laboratory for autonomous biomolecular operations",
+      "year": "2026",
+      "reason": "AutoDNA以AI原生架构编排二十余类仪器、逾万步操作，实现核酸合成扩增测序的自主多目标实验。"
+    },
+    {
+      "id": "import-2026-nbt-f2998e7dbd90",
+      "title": "Accelerated discovery of thermostable mRNA–lipid nanoparticle vaccines using data-efficient AI",
+      "year": "2026",
+      "reason": "AGENT将高通量实验与贝叶斯优化耦合，六轮迭代闭环筛选耐热mRNA-LNP固体制剂并做动物验证。"
+    },
+    {
+      "id": "import-2026-ncomms-58ce56e548eb",
+      "title": "Iterative discovery of potent polymeric antibiotics via multi-stage and multi-task learning against antimicrobial resistance",
+      "year": "2026",
+      "reason": "PolyCLOVER以主动学习与高通量实验迭代发现聚β-氨基酯抗菌聚合物，并做体内验证。"
+    },
+    {
+      "id": "import-2026-ncomms-aac670d77622",
+      "title": "Data-driven catalyst design for direct catalytic N2O decomposition",
+      "year": "2026",
+      "reason": "机器学习预测与实验构成闭环发现系统，37轮633次实验迭代筛出高效N2O分解催化剂。"
+    },
+    {
+      "id": "import-2026-ncomms-af6ad8a3a360",
+      "title": "Active learning in latent spaces enables rapid inverse design of ferroelectric ceramics for energy storage",
+      "year": "2026",
+      "reason": "变分生成模型结合隐空间主动学习，经四轮闭环合成实验优化铁电陶瓷的储能密度与效率。"
+    },
+    {
+      "id": "import-2026-npjcompumats-58435d9a87d9",
+      "title": "Quality-controlled active learning via Gaussian processes for robust structure–property learning in autonomous microscopy",
+      "year": "2026",
+      "reason": "门控主动学习结合物理质量控制，在自主显微平台上实时剔除低质量数据完成结构-性能学习。"
+    },
+    {
+      "id": "import-2026-npjcompumats-ee02faa3a5ce",
+      "title": "Operating advanced scientific instruments with AI agents that learn on the job",
+      "year": "2026",
+      "reason": "以大模型智能体构建人在环流程，编排同步辐射光束线与自主机器人实验站的多任务材料实验。"
+    },
+    {
+      "id": "import-2026-npjcompumats-f54b323b76b4",
+      "title": "PhaseTransfer: A transfer learning framework for efficient phase diagram mapping",
+      "year": "2026",
+      "reason": "PhaseTransfer以迁移学习复用已有相图加速新体系测绘，在自主微流控平台上验证采样需求减半。"
+    },
+    {
+      "id": "import-2026-npjmatdeg-1e380dbfa1aa",
+      "title": "Materials Acceleration Platform for Electrochemistry: a Platform for Autonomous Electrochemistry",
+      "year": "2026",
+      "reason": "MAP-E自主电化学平台整合机器人液体处理与多通道恒电位控制，用高斯过程不确定性采样构建腐蚀稳定图。"
+    }
+  ]
+}
