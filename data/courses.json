@@ -52,5 +52,11 @@
     "title": "专家报告3 人工智能在安全领域的应用与挑战-陈恺",
     "date": "2026-11-17",
     "data": "data/expert-03.json"
+  },
+  {
+    "id": "expert-04",
+    "title": "专家报告4 AI赋能安全协议分析：从设计到实现-李晖",
+    "date": "2026-11-24",
+    "data": "data/expert-04.json"
   }
 ]
