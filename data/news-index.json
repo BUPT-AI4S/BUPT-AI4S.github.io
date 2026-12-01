@@ -21,7 +21,7 @@
       "source": "BUPT Reasoning · 专家报告",
       "sourceEn": "BUPT Reasoning · Expert talks",
       "date": "2026-11-21",
-      "cover": "data/news/assets/lecture-preview-hui-li/cover.jpg"
+      "cover": "data/news/assets/lecture-preview-hui-li/cover-top.jpg"
     },
     {
       "id": "caet-2026-haihong-e",
@@ -32,7 +32,7 @@
       "source": "BUPT Reasoning · 学术现场",
       "sourceEn": "BUPT Reasoning · Research events",
       "date": "2026-11-14",
-      "cover": "data/news/assets/caet-2026-haihong-e/cover.webp"
+      "cover": "data/news/assets/caet-2026-haihong-e/cover-top.jpg"
     },
     {
       "id": "lecture-preview-kai-chen",
@@ -43,7 +43,7 @@
       "source": "BUPT Reasoning · 专家报告",
       "sourceEn": "BUPT Reasoning · Expert talks",
       "date": "2026-11-13",
-      "cover": "data/news/assets/lecture-preview-kai-chen/cover.jpg"
+      "cover": "data/news/assets/lecture-preview-kai-chen/cover-top.jpg"
     },
     {
       "id": "lecture-preview-zaiwen-wen",
@@ -54,7 +54,7 @@
       "source": "BUPT Reasoning · 大师讲堂",
       "sourceEn": "BUPT Reasoning · Distinguished lectures",
       "date": "2026-11-04",
-      "cover": "data/news/assets/lecture-preview-zaiwen-wen/cover-master.webp"
+      "cover": "data/news/assets/lecture-preview-zaiwen-wen/cover-top.jpg"
     },
     {
       "id": "lecture-preview-haochen-li",
@@ -65,7 +65,7 @@
       "source": "BUPT Reasoning · 课程预告",
       "sourceEn": "BUPT Reasoning · Lecture previews",
       "date": "2026-10-29",
-      "cover": "data/news/assets/lecture-preview-haochen-li/cover.webp"
+      "cover": "data/news/assets/lecture-preview-haochen-li/cover-top.jpg"
     },
     {
       "id": "emnlp-2026-cognition-on-graph",
@@ -76,7 +76,7 @@
       "source": "BUPT Reasoning · 学术现场",
       "sourceEn": "BUPT Reasoning · Research events",
       "date": "2026-10-28",
-      "cover": "data/news/assets/emnlp-2026-cognition-on-graph/cognition-on-graph-cover.webp"
+      "cover": "data/news/assets/emnlp-2026-cognition-on-graph/cover-top.jpg"
     },
     {
       "id": "emnlp-2026-jiayu-huang",
@@ -87,7 +87,7 @@
       "source": "BUPT Reasoning · 学术现场",
       "sourceEn": "BUPT Reasoning · Research events",
       "date": "2026-10-27",
-      "cover": "data/news/assets/emnlp-2026-jiayu-huang/emnlp-report-cover-hd.webp"
+      "cover": "data/news/assets/emnlp-2026-jiayu-huang/cover-top.jpg"
     },
     {
       "id": "besc-2026-haihong-e",
@@ -98,7 +98,7 @@
       "source": "BUPT Reasoning · 学术现场",
       "sourceEn": "BUPT Reasoning · Research events",
       "date": "2026-10-26",
-      "cover": "data/news/assets/besc-2026-haihong-e/besc-scene-cover.webp"
+      "cover": "data/news/assets/besc-2026-haihong-e/cover-top.jpg"
     },
     {
       "id": "wyss-2026-haihong-e",
@@ -109,7 +109,7 @@
       "source": "BUPT Reasoning · 学术现场",
       "sourceEn": "BUPT Reasoning · Research events",
       "date": "2026-10-25",
-      "cover": "data/news/assets/wyss-2026-haihong-e/wyss-report-cover-original.webp"
+      "cover": "data/news/assets/wyss-2026-haihong-e/cover-top.jpg"
     },
     {
       "id": "lecture-preview-guangyi-liu",
@@ -120,7 +120,7 @@
       "source": "BUPT Reasoning · 课程预告",
       "sourceEn": "BUPT Reasoning · Lecture previews",
       "date": "2026-10-25",
-      "cover": "data/news/assets/lecture-preview-guangyi-liu/cover.webp"
+      "cover": "data/news/assets/lecture-preview-guangyi-liu/cover-top.jpg"
     },
     {
       "id": "cncc-2026-haihong-e",
@@ -131,7 +131,7 @@
       "source": "BUPT Reasoning · 学术现场",
       "sourceEn": "BUPT Reasoning · Research events",
       "date": "2026-10-23",
-      "cover": "data/news/assets/cncc-2026-haihong-e/cncc-report-cover.webp"
+      "cover": "data/news/assets/cncc-2026-haihong-e/cover-top.jpg"
     },
     {
       "id": "lecture-preview-yuxiang-zhang",
@@ -142,7 +142,7 @@
       "source": "BUPT Reasoning · 课程预告",
       "sourceEn": "BUPT Reasoning · Lecture previews",
       "date": "2026-10-18",
-      "cover": "data/news/assets/lecture-preview-yuxiang-zhang/cover.webp"
+      "cover": "data/news/assets/lecture-preview-yuxiang-zhang/cover-top.jpg"
     },
     {
       "id": "dialogue-with-researchers",
@@ -153,7 +153,7 @@
       "source": "BUPT Reasoning · 课程动态",
       "sourceEn": "BUPT Reasoning · Course news",
       "date": "2026-10-16",
-      "cover": "data/news/assets/dialogue-with-researchers/image1.jpeg"
+      "cover": "data/news/assets/dialogue-with-researchers/cover-top.jpg"
     },
     {
       "id": "lecture-preview-bo-wen-zhou",
@@ -164,7 +164,7 @@
       "source": "BUPT Reasoning · 课程预告",
       "sourceEn": "BUPT Reasoning · Lecture previews",
       "date": "2026-09-22",
-      "cover": "data/news/assets/lecture-preview-bo-wen-zhou/cover.webp"
+      "cover": "data/news/assets/lecture-preview-bo-wen-zhou/cover-top.jpg"
     }
   ]
 }
