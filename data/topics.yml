@@ -1,0 +1,393 @@
+# 主题词表（草案 v0.1，2026-12-01，待组会确认）
+#
+# 用于计划书工作线 B「分主题」：主题 → 细分方向 → 年度热点。
+# 每个细分方向写清定义、纳入/排除标准和召回关键词：
+# - recall：只用来从全量目录召回候选（标题或摘要命中任一模式即可），不是最终分类；
+#   模式按不区分大小写的正则匹配，英文词两端自动加单词边界。
+# - disciplines：召回时优先的学科（docs/papers.md 的 12 个大类），只用于排序和抽检，不做硬过滤。
+# - launch：首期是否上线（药物发现首期只上 6 个，见计划书 3.1）。
+# 最终归类以 AI 判别加人工复核的结果为准，写入 data/topic-assignments.json。
+schemaVersion: 1
+status: draft
+topics:
+
+- id: self-driving-labs
+  nameZh: 自驱动实验室
+  nameEn: Self-driving labs
+  definitionZh: 由机器人、自动化仪器和算法组成「设计—执行—分析」闭环，自主或半自主开展科学实验的系统及其关键组件。
+  disciplines: [autonomous-labs, matter-sciences, scientific-agents]
+  subtopics:
+  - id: sdl-closed-loop-platforms
+    nameZh: 自主实验平台与闭环系统
+    nameEn: Autonomous platforms and closed-loop systems
+    definitionZh: 把实验设计、执行与分析连成闭环的完整平台或系统级工作。
+    include: 论文报告了实际运行的闭环系统（含湿实验或真实仪器），或系统级架构与评估。
+    exclude: 只有算法、没有实验闭环；工业过程控制；自动驾驶等非科研场景的「闭环」。
+    launch: true
+    recall:
+    - self-driving lab(oratory|oratories|s)?
+    - autonomous (lab|laboratory|laboratories|experimentation|chemist|synthesis)
+    - closed-loop (experiment|experimentation|discovery|optimi[sz]ation|synthesis)
+    - robotic (chemist|scientist)
+    - 自驱动实验室
+    - 自主实验室
+    - 闭环实验
+  - id: sdl-experiment-design
+    nameZh: 实验设计与贝叶斯优化
+    nameEn: Experiment design and Bayesian optimization
+    definitionZh: 用主动学习、贝叶斯优化等方法选择下一组实验，减少实验次数。
+    include: 方法面向科学实验或材料、化学、生物实验的参数选择，并有实验或真实数据验证。
+    exclude: 纯超参数调优、神经网络结构搜索等与科学实验无关的优化。
+    launch: true
+    recall:
+    - bayesian optimi[sz]ation
+    - active learning
+    - (adaptive|optimal|sequential) experiment(al)? design
+    - design of experiments
+    - 贝叶斯优化
+    - 主动学习
+    - 实验设计
+  - id: sdl-llm-agents
+    nameZh: LLM 科研智能体与实验规划
+    nameEn: LLM research agents and experiment planning
+    definitionZh: 用大模型调用工具、写实验方案、操控仪器或驱动自动化平台。
+    include: 智能体输出可以执行的实验步骤、仪器指令或协议，或真正接入了实验平台。
+    exclude: 只做文献问答或写作辅助、不涉及实验的科研助手（归入科学智能体大类）。
+    launch: true
+    recall:
+    - (llm|language model|gpt)[- ]?(based )?(agent|agents)
+    - (experiment|protocol|laboratory|lab) (planning|automation|agent)
+    - (ai|autonomous) scientist
+    - co-?scientist
+    - 科研智能体
+    - 实验规划
+  - id: sdl-robotics-hardware
+    nameZh: 实验机器人与自动化硬件
+    nameEn: Lab robotics and automation hardware
+    definitionZh: 移动机器人、液体处理、自动表征等实验室自动化硬件及其控制。
+    include: 面向科学实验室的机器人或自动化设备。
+    exclude: 工业机器人、服务机器人、自动驾驶、手术机器人。
+    launch: true
+    recall:
+    - (laboratory|lab) (robot|robots|robotics|automation)
+    - mobile robot(ic)? (chemist|scientist|platform)
+    - liquid[- ]handling
+    - automated (characteri[sz]ation|synthesis|pipetting)
+    - high[- ]throughput experiment(ation)?
+    - 实验室自动化
+    - 实验机器人
+  - id: sdl-data-standards
+    nameZh: 实验数据与标准化
+    nameEn: Experimental data and standardization
+    definitionZh: 实验记录、数据格式、元数据标准与可复现性。
+    include: 面向自动化或数据驱动实验的数据基础设施与标准。
+    exclude: 通用数据库或 FAIR 原则综述，没有落到实验场景的。
+    launch: false
+    recall:
+    - electronic lab(oratory)? notebook
+    - (experimental|laboratory) data (standard|management|format)
+    - reproducibility of (experiments|experimental)
+    - 实验数据标准
+
+- id: virtual-cell
+  nameZh: 虚拟细胞
+  nameEn: Virtual cell
+  definitionZh: 用 AI 模型表示、模拟和预测细胞状态及其对扰动的响应，目标是可计算的「虚拟细胞」。
+  disciplines: [life-sciences]
+  subtopics:
+  - id: vc-single-cell-foundation-models
+    nameZh: 单细胞基础模型
+    nameEn: Single-cell foundation models
+    definitionZh: 在大规模单细胞数据上预训练、可适配多个下游任务的通用模型。
+    include: 预训练模型，并在多个单细胞任务上评估。
+    exclude: 只针对单个数据集、单个任务的监督模型。
+    launch: true
+    recall:
+    - single[- ]cell foundation model
+    - (scgpt|geneformer|scfoundation|scbert|uce|cellplm|nicheformer)
+    - foundation model.{0,40}single[- ]cell
+    - 单细胞基础模型
+    - 单细胞大模型
+  - id: vc-perturbation-prediction
+    nameZh: 扰动响应预测
+    nameEn: Perturbation response prediction
+    definitionZh: 预测基因敲除、药物等扰动后的细胞状态或表达变化。
+    include: 输入为扰动，输出为细胞层面的响应。
+    exclude: 只预测药物对靶点的结合（归入药物发现）。
+    launch: true
+    recall:
+    - perturb-?seq
+    - (genetic|chemical|drug|gene) perturbation
+    - perturbation (response|effect|prediction|modeling)
+    - (crispr|knockout) screen
+    - 扰动预测
+    - 扰动响应
+  - id: vc-spatial-omics
+    nameZh: 空间转录组与组织建模
+    nameEn: Spatial omics and tissue modeling
+    definitionZh: 对带空间位置的组学数据建模，刻画组织结构与细胞互作。
+    include: 方法使用空间转录组、空间蛋白组或成像组学。
+    exclude: 只有病理图像分类、没有组学信息的工作（归入医学影像）。
+    launch: true
+    recall:
+    - spatial(ly resolved)? (transcriptomic|transcriptomics|omics|proteomics)
+    - (visium|merfish|stereo-seq|slide-seq|xenium)
+    - spatial gene expression
+    - 空间转录组
+    - 空间组学
+  - id: vc-cell-state-grn
+    nameZh: 细胞状态、轨迹与调控网络
+    nameEn: Cell states, trajectories and regulatory networks
+    definitionZh: 细胞命运与轨迹推断、RNA 速度、基因调控网络推断。
+    include: 推断动态过程或调控关系。
+    exclude: 只做细胞类型注释（归入多组学整合与细胞图谱）。
+    launch: true
+    recall:
+    - (gene )?regulatory network
+    - trajectory inference
+    - rna velocity
+    - cell (fate|state transition|differentiation trajector)
+    - pseudotime
+    - 基因调控网络
+    - 细胞轨迹
+  - id: vc-multiomics-atlas
+    nameZh: 多组学整合与细胞图谱
+    nameEn: Multi-omics integration and cell atlases
+    definitionZh: 跨模态、跨批次整合，细胞类型注释与图谱构建。
+    include: 单细胞或细胞层面的整合、注释与图谱。
+    exclude: 群体（bulk）层面、与细胞无关的组学分析。
+    launch: true
+    recall:
+    - (single[- ]cell|scrna-seq).{0,60}(integration|annotation|atlas)
+    - cell type annotation
+    - multi-?omics integration
+    - cell atlas
+    - batch (correction|effect).{0,30}single[- ]cell
+    - 细胞图谱
+    - 多组学整合
+    - 细胞类型注释
+
+- id: synthesis-optimization
+  nameZh: 合成优化
+  nameEn: Synthesis optimization
+  definitionZh: 用 AI 规划、预测和优化化学与材料合成，从路线到反应条件。
+  disciplines: [matter-sciences, autonomous-labs]
+  # 数据量最少，细分方向控制在 4 个以内；「闭环合成」论文与自驱动实验室共享。
+  subtopics:
+  - id: so-retrosynthesis
+    nameZh: 逆合成规划
+    nameEn: Retrosynthesis planning
+    definitionZh: 从目标分子反推合成路线。
+    include: 单步或多步逆合成预测、路线搜索。
+    exclude: 只做分子生成、不涉及合成路线。
+    launch: true
+    recall:
+    - retro-?synthe(sis|tic)
+    - synthesis planning
+    - (synthetic|reaction) route (planning|design|prediction)
+    - 逆合成
+    - 合成路线规划
+  - id: so-reaction-prediction
+    nameZh: 反应结果与产率预测
+    nameEn: Reaction outcome and yield prediction
+    definitionZh: 正向预测产物、选择性或产率。
+    include: 化学反应层面的预测模型。
+    exclude: 核反应、生化通路、燃烧反应等非合成化学场景。
+    launch: true
+    recall:
+    - reaction (outcome|product) prediction
+    - (reaction )?yield prediction
+    - forward reaction prediction
+    - (regio|stereo|enantio)selectivity prediction
+    - 产率预测
+    - 反应预测
+  - id: so-condition-optimization
+    nameZh: 反应条件推荐与优化
+    nameEn: Reaction condition recommendation and optimization
+    definitionZh: 推荐或优化溶剂、催化剂、温度等反应条件。
+    include: 条件推荐模型，或面向反应条件的优化与实验验证。
+    exclude: 工艺放大、工厂过程控制。
+    launch: true
+    recall:
+    - reaction condition(s)? (recommendation|prediction|optimi[sz]ation)
+    - (catalyst|solvent) (selection|recommendation)
+    - 反应条件
+  - id: so-synthesizability
+    nameZh: 可合成性评估与材料合成
+    nameEn: Synthesizability and materials synthesis
+    definitionZh: 判断生成的分子或材料能否合成，以及无机材料、晶体的合成预测。
+    include: 可合成性打分，或材料合成条件与路线预测。
+    exclude: 只做性质预测、不涉及合成可行性。
+    launch: true
+    recall:
+    - synthesi[sz]ability
+    - synthetic accessibility
+    - (inorganic|materials?|crystal) synthesis (prediction|planning|recipe)
+    - 可合成性
+    - 材料合成
+
+- id: drug-discovery
+  nameZh: 药物发现
+  nameEn: Drug discovery
+  definitionZh: AI 用于药物研发全流程：靶点、结构、苗头发现、分子设计、优化与生物药。
+  disciplines: [life-sciences, matter-sciences]
+  # 首期上线 6 个：结构预测、对接与亲和力、分子生成、先导优化、ADMET、抗体设计。
+  subtopics:
+  - id: dd-target-discovery
+    nameZh: 靶点发现与成药性
+    nameEn: Target discovery and druggability
+    stage: 靶点
+    definitionZh: 疾病靶点识别、可成药性评估。
+    include: 输出候选靶点或成药性判断。
+    exclude: 只做疾病基因关联分析、不面向药物研发。
+    launch: false
+    recall:
+    - (drug )?target (identification|discovery|prioriti[sz]ation)
+    - druggability
+    - 靶点发现
+    - 成药性
+  - id: dd-structure-prediction
+    nameZh: 生物分子结构与复合物预测
+    nameEn: Biomolecular structure and complex prediction
+    stage: 结构
+    definitionZh: AlphaFold 3 类结构预测与共折叠模型，包括蛋白—配体、蛋白—核酸复合物。
+    include: 预测三维结构或复合物结构。
+    exclude: 只预测二级结构或序列性质。
+    launch: true
+    recall:
+    - alphafold
+    - (protein|biomolecular|complex) structure prediction
+    - co-?folding
+    - (rosettafold|esmfold|boltz|chai-1)
+    - 结构预测
+  - id: dd-docking-affinity
+    nameZh: 分子对接与结合亲和力
+    nameEn: Docking and binding affinity
+    stage: 苗头
+    definitionZh: 蛋白—配体相互作用、对接姿态与亲和力打分。
+    include: 预测结合姿态或结合强度。
+    exclude: 蛋白—蛋白对接（除非面向药物）。
+    launch: true
+    recall:
+    - molecular docking
+    - (binding|protein[- ]ligand) affinity
+    - (docking|scoring) function
+    - drug[- ]target interaction
+    - 分子对接
+    - 结合亲和力
+  - id: dd-virtual-screening
+    nameZh: 虚拟筛选与苗头发现
+    nameEn: Virtual screening and hit discovery
+    stage: 苗头
+    definitionZh: 大规模化合物库筛选，发现苗头化合物。
+    include: 面向库筛选的流程与模型，最好有实验验证。
+    exclude: 只报告亲和力模型精度、没有筛选流程（归入对接与亲和力）。
+    launch: false
+    recall:
+    - virtual screening
+    - hit (identification|discovery)
+    - ultra-?large (library|libraries)
+    - 虚拟筛选
+  - id: dd-molecule-generation
+    nameZh: 分子生成与从头设计
+    nameEn: Molecule generation and de novo design
+    stage: 设计
+    definitionZh: 基于结构或配体的小分子生成模型。
+    include: 生成新的小分子。
+    exclude: 蛋白、多肽、抗体生成（各有对应方向）。
+    launch: true
+    recall:
+    - (de novo|generative) (molecular|molecule|drug) design
+    - molecule generation
+    - molecular generation
+    - structure-based (drug )?design
+    - 分子生成
+    - 从头设计
+  - id: dd-lead-optimization
+    nameZh: 先导优化
+    nameEn: Lead optimization
+    stage: 优化
+    definitionZh: 多目标性质优化、骨架跃迁、匹配分子对分析、自由能计算。
+    include: 在已有分子基础上改进性质。
+    exclude: 从零生成、不以已有先导分子为起点的工作。
+    launch: true
+    recall:
+    - lead optimi[sz]ation
+    - multi-?(objective|parameter) (molecular|molecule|drug|compound) optimi[sz]ation
+    - scaffold hopping
+    - matched molecular pair
+    - free energy perturbation
+    - molecular optimi[sz]ation
+    - 先导优化
+    - 骨架跃迁
+  - id: dd-admet
+    nameZh: ADMET 与毒性预测
+    nameEn: ADMET and toxicity prediction
+    stage: 优化
+    definitionZh: 药代动力学、毒性、溶解度等成药相关性质的预测。
+    include: 预测吸收、分布、代谢、排泄或毒性。
+    exclude: 环境毒理、与药物无关的性质。
+    launch: true
+    recall:
+    - admet
+    - (drug|compound|molecular)? ?toxicity prediction
+    - pharmacokinetic
+    - (hERG|cytochrome p450|cyp450)
+    - 毒性预测
+    - 药代动力学
+  - id: dd-antibody-design
+    nameZh: 抗体设计
+    nameEn: Antibody design
+    stage: 生物药
+    definitionZh: 抗体、纳米抗体的结构预测、亲和力成熟与设计。
+    include: 以抗体或纳米抗体为对象。
+    exclude: 只讲免疫学机制、不涉及设计或预测的工作。
+    launch: true
+    recall:
+    - antibod(y|ies) (design|generation|engineering|optimi[sz]ation|structure)
+    - nanobod(y|ies)
+    - (cdr|paratope|epitope) (design|prediction)
+    - 抗体设计
+    - 纳米抗体
+  - id: dd-protein-peptide-drugs
+    nameZh: 蛋白与多肽药物设计
+    nameEn: Protein and peptide drug design
+    stage: 生物药
+    definitionZh: 结合蛋白、多肽设计。
+    include: 以治疗为目标的蛋白或多肽设计。
+    exclude: 酶工程等非药物用途（另行讨论）。
+    launch: false
+    recall:
+    - (binder|peptide) design
+    - de novo protein design
+    - (therapeutic|antimicrobial) peptide
+    - 多肽设计
+    - 蛋白设计
+  - id: dd-repurposing-combination
+    nameZh: 药物重定位与联合用药
+    nameEn: Drug repurposing and combinations
+    stage: 其他
+    definitionZh: 老药新用、协同作用与药物相互作用预测。
+    include: 预测已上市或已知药物的新用途或组合效果。
+    exclude: 临床流行病学研究。
+    launch: false
+    recall:
+    - drug repurposing
+    - drug repositioning
+    - (drug )?synerg(y|istic) prediction
+    - drug[- ]drug interaction
+    - 药物重定位
+    - 联合用药
+  - id: dd-molecular-representation
+    nameZh: 分子表征与性质预测
+    nameEn: Molecular representation and property prediction
+    stage: 基础
+    definitionZh: 分子预训练、性质预测的通用模型。
+    include: 面向小分子的通用表示或性质预测。
+    exclude: 材料晶体性质预测（归入物质科学）。
+    launch: false
+    recall:
+    - molecular (property prediction|representation learning|pretraining|pre-training)
+    - (molecule|molecular) (language|foundation) model
+    - 分子表征
+    - 分子性质预测
