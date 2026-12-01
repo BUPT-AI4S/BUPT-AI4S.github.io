@@ -2,14 +2,35 @@
 <html lang="zh-CN" data-theme="light" data-title-zh="前沿速递 · AI4S" data-title-en="Research frontier · AI4S" data-desc-zh="检索、筛选与阅读科学智能论文。" data-desc-en="Search, filter and read AI for Science papers.">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>前沿速递 · AI4S</title><meta name="description" content="检索、筛选与阅读科学智能论文。"><link rel="icon" href="static/images/favicon.svg"><link rel="stylesheet" href="static/css/index.css?v=20261008-nav"><link rel="stylesheet" href="static/css/catalog.css?v=20261031-topics">
 <script>try { const t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('ai4s-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch {}</script>
-</head>
-<body class="catalog-page"><a class="skip-link" href="#paper-list"><span class="lang-zh">跳到论文</span><span class="lang-en">Skip to papers</span></a>
+<link rel="stylesheet" href="static/css/paper-rankings.css?v=20261201-rankings"></head>
+<body class="catalog-page"><a id="paper-skip" class="skip-link" href="#paper-hot"><span class="lang-zh">跳到论文</span><span class="lang-en">Skip to papers</span></a>
 <header class="catalog-header nav"><div class="catalog-header-inner">
 <a class="catalog-brand" href="index.html" aria-label="AI4S 课程主页"><img src="static/images/favicon.svg" alt=""><span><strong><span class="lang-zh">AI4S <span class="catalog-brand-section">前沿速递</span></span><span class="lang-en">AI4S <span class="catalog-brand-section">Research frontier</span></span></strong></span></a>
-<div class="catalog-search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><label class="sr-only" for="paper-search">搜索文献 / Search papers</label><input id="paper-search" type="search" autocomplete="off" placeholder="搜索标题、作者、摘要、论文 ID… 支持 &quot;精确短语&quot;，按 / 聚焦"><label class="sr-only" for="search-field">搜索字段 / Search field</label><select id="search-field"><option value="all">全部字段</option><option value="title">标题</option><option value="venue">会议 / 刊源</option><option value="authors">作者</option><option value="abstract">摘要</option><option value="id">论文 ID</option></select></div>
+<div class="catalog-search" id="catalog-search" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><label class="sr-only" for="paper-search">搜索文献 / Search papers</label><input id="paper-search" type="search" autocomplete="off" placeholder="搜索标题、作者、摘要、论文 ID… 支持 &quot;精确短语&quot;，按 / 聚焦"><label class="sr-only" for="search-field">搜索字段 / Search field</label><select id="search-field"><option value="all">全部字段</option><option value="title">标题</option><option value="venue">会议 / 刊源</option><option value="authors">作者</option><option value="abstract">摘要</option><option value="id">论文 ID</option></select></div>
 <div class="catalog-header-actions"><a class="catalog-home-link" href="index.html"><span aria-hidden="true">← </span><span class="lang-zh">返回课程主页</span><span class="lang-en">Course home</span></a><a href="blog.html"><span class="lang-zh">博客</span><span class="lang-en">Blog</span></a><button class="theme-toggle" type="button" aria-label="切换到夜间模式"><svg class="theme-to-dark" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg><svg class="theme-to-light" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="lang-toggle" type="button" aria-label="切换到英文">EN</button></div>
 </div></header>
-<main class="catalog-shell" id="papers-content">
+<nav class="paper-mode" aria-label="论文浏览 / Browse papers">
+<a id="papers-hot-tab" href="papers.html?tab=hot"><span class="lang-zh">热点论文</span><span class="lang-en">Top cited</span></a>
+<a id="papers-all-tab" href="papers.html?tab=all"><span class="lang-zh">全部论文</span><span class="lang-en">All papers</span></a>
+</nav>
+<main class="paper-hot" id="paper-hot">
+<p id="hot-status" role="status"></p>
+<div id="hot-content" hidden>
+<header class="hot-heading">
+<h1 id="hot-title"><span class="lang-zh">年度热点论文</span><span class="lang-en">Annual Trending Papers</span></h1>
+<div class="hot-filters">
+<label><span class="lang-zh">发表年份</span><span class="lang-en">Publication year</span><select id="hot-year"></select></label>
+<label><span class="lang-zh">学科</span><span class="lang-en">Field</span><select id="hot-area"></select></label>
+<label><span class="lang-zh">细分标签</span><span class="lang-en">Topic tag</span><select id="hot-tag"></select></label>
+</div>
+</header>
+<div class="hot-featured" id="hot-featured"></div>
+<h2 class="hot-list-title" id="hot-list-title"></h2>
+<ol class="hot-list" id="hot-list" start="4" role="list"></ol>
+<button class="hot-more" id="hot-more" type="button"></button>
+</div>
+</main>
+<main class="catalog-shell" id="papers-content" hidden>
 <aside class="catalog-sidebar"><details class="sidebar-disclosure" open><summary><span class="lang-zh">筛选论文</span><span class="lang-en">Filter papers</span></summary><div class="sidebar-content">
 <div class="sidebar-heading"><h2><span class="lang-zh">研究方向</span><span class="lang-en">Research areas</span></h2><div id="match-mode" class="segmented" role="group" aria-label="Category matching"><button type="button" data-match="any" aria-pressed="true"><span class="lang-zh">任一</span><span class="lang-en">Any</span></button><button type="button" data-match="all" aria-pressed="false"><span class="lang-zh">全部</span><span class="lang-en">All</span></button></div></div>
 <label class="sidebar-check"><input id="primary-only" type="checkbox"><span class="lang-zh">只按主类别匹配</span><span class="lang-en">Match primary area only</span></label>
@@ -27,9 +48,9 @@
 <div><label for="venue-filter"><span class="lang-zh">会议 / 来源</span><span class="lang-en">Venue / Source</span></label><select id="venue-filter"></select></div>
 <div><label for="year-filter"><span class="lang-zh">年份</span><span class="lang-en">Year</span></label><select id="year-filter"></select></div>
 </div></div>
-<div class="catalog-toolbar"><div class="result-info"><span id="paper-count" role="status" aria-live="polite"></span><div id="tag-filters" class="sidebar-tags" role="group" aria-label="研究标签 / Research tags"></div></div><div id="active-filters" class="active-filters"></div><div class="catalog-view-controls"><label for="paper-sort"><span class="lang-zh">排序</span><span class="lang-en">Sort</span></label><select id="paper-sort"><option value="default">默认（收录顺序）</option><option value="newest">发表日期：最新优先</option><option value="oldest">发表日期：最早优先</option><option value="title">标题 A–Z</option></select><div id="view-mode" class="segmented" role="group" aria-label="Paper layout"><button type="button" data-view="cards" aria-pressed="true"><span class="lang-zh">卡片</span><span class="lang-en">Cards</span></button><button type="button" data-view="list" aria-pressed="false"><span class="lang-zh">列表</span><span class="lang-en">List</span></button><button type="button" data-view="table" aria-pressed="false"><span class="lang-zh">表格</span><span class="lang-en">Table</span></button></div></div></div>
+<div class="catalog-toolbar"><div class="result-info"><span id="paper-count" role="status" aria-live="polite"></span><div id="tag-filters" class="sidebar-tags" role="group" aria-label="研究标签 / Research tags"></div></div><div id="active-filters" class="active-filters"></div><div class="catalog-view-controls"><label for="paper-sort"><span class="lang-zh">排序</span><span class="lang-en">Sort</span></label><select id="paper-sort"><option value="default">默认（收录顺序）</option><option value="newest">发表日期：最新优先</option><option value="oldest">发表日期：最早优先</option><option value="title">标题 A–Z</option><option value="citations">被引次数从高到低</option></select><div id="view-mode" class="segmented" role="group" aria-label="Paper layout"><button type="button" data-view="cards" aria-pressed="true"><span class="lang-zh">卡片</span><span class="lang-en">Cards</span></button><button type="button" data-view="list" aria-pressed="false"><span class="lang-zh">列表</span><span class="lang-en">List</span></button><button type="button" data-view="table" aria-pressed="false"><span class="lang-zh">表格</span><span class="lang-en">Table</span></button></div></div></div>
 <div id="papers-message" class="catalog-message" role="status" aria-live="polite"></div><div id="paper-list" class="catalog-paper-list" data-view="cards" aria-label="文献列表"></div>
 <nav id="catalog-pagination" class="catalog-pagination" aria-label="论文分页 / Paper pages"></nav>
 <noscript><p>请启用 JavaScript 查看论文列表。 / Enable JavaScript to browse papers.</p></noscript>
 <footer class="catalog-footer"><p id="collection-scope"></p><span class="lang-zh">收录更新 </span><span class="lang-en">Updated </span><time id="data-updated"></time><a href="index.html"><span class="lang-zh">返回课程主页</span><span class="lang-en">Course home</span></a></footer>
-</section></main><script src="static/js/index.js"></script><script type="module" src="static/js/papers.mjs?v=20261130-load"></script></body></html>
+</section></main><script src="static/js/index.js"></script><script type="module" src="static/js/paper-rankings.mjs?v=20261201-rankings"></script></body></html>

@@ -1,0 +1,66 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { DISCIPLINES, paperTags, tagLabel } from '../static/js/papers-core.mjs';
+
+const root = new URL('../', import.meta.url);
+const read = async path => JSON.parse(await readFile(path, 'utf8'));
+const inputs = process.argv.slice(2);
+if (!inputs.length) throw new Error('Pass one citations.json per publication year.');
+
+const catalog = await read(new URL('data/papers-index.json', root));
+// The index is a manifest of per-year shards written by build_paper_index.py.
+const rows = catalog.papers ?? (await Promise.all((catalog.shards || []).map(shard => read(new URL(shard.path, root))))).flat();
+if (!rows.length) throw new Error('Catalog shards are missing; run python tools/build_paper_index.py first.');
+const papers = new Map(rows.map(paper => [paper.id, paper]));
+const snapshots = new Map();
+for (const path of inputs) {
+  const snapshot = await read(path);
+  const years = new Set(snapshot.papers.map(paper => String(paper.year)));
+  const [year] = years;
+  if (years.size !== 1 || !/^\d{4}$/.test(year) || snapshots.has(year)) {
+    throw new Error(`Expected one distinct publication year per file: ${path}`);
+  }
+  snapshots.set(year, snapshot);
+}
+
+const output = new URL('data/paper-rankings/', root);
+await mkdir(output, { recursive: true });
+for (const [year, snapshot] of snapshots) {
+  const ranked = snapshot.papers
+    .filter(row => Number.isInteger(row.cited_by_count) && row.cited_by_count >= 0 && papers.get(row.id)?.year == year)
+    .sort((a,b) => b.cited_by_count - a.cited_by_count || a.id.localeCompare(b.id));
+  const groups = { all: ranked.slice(0,100) };
+  const citationCounts = Object.fromEntries(ranked.map(row => [row.id, row.cited_by_count]));
+  for (const id of Object.keys(DISCIPLINES)) {
+    const entries = ranked.filter(row => papers.get(row.id).disciplines?.includes(id)).slice(0,100);
+    if (entries.length) groups[id] = entries;
+  }
+  const abstractPath = catalog.abstractsByYear?.[year];
+  const abstracts = abstractPath ? await read(new URL(abstractPath, root)) : {};
+  const entries = {};
+  const tagLabels = {};
+  for (const row of Object.values(groups).flat()) {
+    if (entries[row.id]) continue;
+    const paper = papers.get(row.id);
+    const [abstract, abstractZh] = abstracts[row.id] ?? [paper.abstract, paper.abstractZh];
+    const tags = paperTags(paper);
+    for (const tag of tags) {
+      tagLabels[tag] ??= ['zh-CN','en'].map(lang => tagLabel(tag,lang,catalog.tagTranslations,catalog.tagLabelsEn));
+    }
+    entries[row.id] = {
+      title: paper.title, titleZh: paper.titleZh, author: paper.authors[0],
+      authorCount: paper.authors.length, venue: paper.venue, citations: row.cited_by_count, tags,
+      abstract: abstract?.slice(0,260), abstractZh: abstractZh?.slice(0,140), dataUrl: paper.dataUrl || `data/papers-built/${row.id}.json`
+    };
+  }
+  const rankings = Object.fromEntries(Object.entries(groups).map(([id,rows]) => [id,rows.map(row => row.id)]));
+  if (!rankings.all.length) throw new Error(`No ranked papers join the catalog for ${year}`);
+  await writeFile(new URL(`${year}.json`,output), JSON.stringify({
+    year, retrievedAt: snapshot.retrieved_at, total: snapshot.papers.length, matched: ranked.length, rankings, entries, tagLabels
+  }));
+  await writeFile(new URL(`citations-${year}.json`,output), JSON.stringify(citationCounts));
+  console.log(`${year}: ${rankings.all.length} ranked papers, ${ranked.length} matched catalog entries`);
+}
+// Rebuilding one year must not drop the other years already published.
+const previous = await read(new URL('index.json', output)).catch(() => ({}));
+const years = [...new Set([...(previous.years || []), ...snapshots.keys()])].sort().reverse();
+await writeFile(new URL('index.json', output), JSON.stringify({ years, citationYears: years }));

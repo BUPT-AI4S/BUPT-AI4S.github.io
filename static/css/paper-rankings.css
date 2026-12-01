@@ -1,0 +1,57 @@
+.catalog-page [hidden] { display:none !important; }
+html[data-theme="light"] .catalog-page:has(#paper-hot:not([hidden])) { background:#fff; }
+.catalog-header-inner:has(#catalog-search[hidden]) .catalog-header-actions { margin-inline-start:auto; }
+.paper-mode,.paper-hot { width:min(1160px,calc(100% - 40px)); margin-inline:auto; }
+.paper-mode { display:flex; gap:24px; border-bottom:1px solid var(--stroke); margin-top:14px; }
+.paper-mode a { padding:12px 0; color:var(--muted); text-decoration:none; border-bottom:2px solid transparent; }
+.paper-mode a[aria-current] { color:var(--text); border-color:var(--blue); font-weight:700; }
+.paper-mode #papers-hot-tab[aria-current] { border-color:#ef6247; }
+.paper-hot { --hot-ink:#a2361e; --hot-wash:#ffe7db; padding:28px 0 56px; }
+.hot-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; flex-wrap:wrap; }
+.hot-heading h1 { font-size:clamp(1.7rem,3.6vw,2.65rem); line-height:1.2; margin:0; }
+.hot-meta,.hot-excerpt,.hot-citations span { color:var(--muted); font-size:.875rem; margin:0; }
+.hot-filters { display:flex; flex-wrap:wrap; gap:10px; }
+.hot-filters label { display:grid; gap:4px; color:var(--muted); font-size:.8125rem; }
+.hot-filters select,.hot-more { color:var(--text); background:var(--card-solid); border:1px solid var(--stroke); border-radius:8px; min-height:40px; padding:6px 12px; }
+#hot-tag { width:min(180px,100%); }
+.hot-filters label { max-width:100%; min-width:0; }
+.hot-featured,.hot-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.hot-card { --rank-wash:var(--hot-wash); display:grid; grid-template-columns:1fr auto; grid-template-rows:auto 1fr; align-items:start; gap:12px; min-width:0; padding:17px 18px 19px; background:var(--card-solid); border:1px solid var(--stroke); border-radius:10px; }
+html[data-theme="light"] .hot-card {
+  border-color:#dce1e8;
+  box-shadow:0 2px 4px rgb(30 41 59 / 6%), 0 6px 16px rgb(30 41 59 / 8%);
+}
+.hot-podium { --rank-accent:#ef6247; background:linear-gradient(150deg,var(--rank-wash),var(--card-solid) 77%); border-top:4px solid var(--rank-accent); }
+html[data-theme="light"] .hot-podium { border-top-color:var(--rank-accent); }
+.hot-podium:nth-child(2) { --rank-accent:#eb9c36; --rank-wash:#fff4df; }
+.hot-podium:nth-child(3) { --rank-accent:#d95f79; --rank-wash:#ffedf2; }
+.hot-card .hot-rank { justify-self:start; padding:4px 9px; border-radius:6px; background:var(--rank-wash); color:var(--hot-ink); }
+.hot-card .hot-paper-info { grid-column:1/-1; grid-row:2; }
+.hot-card h2,.hot-card h3 { font-size:1.05rem; line-height:1.4; margin:0 0 5px; }
+.hot-card a { color:var(--text); text-decoration:none; overflow-wrap:anywhere; }
+.hot-card a:hover { text-decoration:underline; }
+.hot-excerpt { margin-top:9px; line-height:1.55; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.hot-paper-info:has(.hot-abstract[open]) .hot-excerpt { display:none; }
+.hot-abstract { margin-top:8px; }
+.hot-abstract summary { cursor:pointer; color:var(--hot-ink); font-size:.85rem; width:fit-content; padding:3px 0; }
+.hot-abstract-body { color:var(--muted); font-size:.875rem; line-height:1.6; margin:5px 0 0; overflow-wrap:anywhere; }
+.hot-rank { color:var(--muted); font-variant-numeric:tabular-nums; font-weight:700; }
+.hot-citations { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.hot-citations strong { color:var(--text); font-size:1.25rem; }
+.hot-citations span { margin-inline-start:5px; }
+.hot-card .hot-citations strong { color:var(--hot-ink); font-size:1.15rem; }
+.hot-podium .hot-citations strong { font-size:1.45rem; }
+.hot-list-title { font-size:1.2rem; margin:28px 0 10px; }
+.hot-list { list-style:none; margin:0; padding:0; }
+.hot-more { display:block; margin:18px auto 0; }
+.hot-more:hover { background:var(--btn-surface); }
+[data-theme="dark"] .paper-hot { --hot-ink:#ffb28e; --hot-wash:#492b25; }
+[data-theme="dark"] .hot-podium:nth-child(2) { --rank-wash:#46341f; }
+[data-theme="dark"] .hot-podium:nth-child(3) { --rank-wash:#422934; }
+@media(max-width:850px) {
+  .hot-featured,.hot-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:560px) {
+  .hot-featured,.hot-list { grid-template-columns:1fr; }
+  .paper-hot { padding-top:20px; }
+}
