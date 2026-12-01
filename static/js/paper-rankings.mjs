@@ -1,0 +1,164 @@
+import { DISCIPLINES, readingUrl } from './papers-core.mjs?v=20261201-rankings';
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const preference = new URLSearchParams();
+for (const key of ['lang','theme']) if (params.has(key)) preference.set(key,params.get(key));
+const urlFor = (tab) => `papers.html?${new URLSearchParams({ ...Object.fromEntries(preference), tab })}`;
+$('papers-hot-tab').href = urlFor('hot');
+$('papers-all-tab').href = urlFor('all');
+const hot = $('paper-hot');
+const catalogKeys = ['year','q','resume','discipline','tag','venue','saved','field','page','view','sort','arxiv','github','sessions','rooms','primary','match','period','date','subfield','decision','paper'];
+const read = async path => {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(path);
+  return response.json();
+};
+
+async function openCatalog() {
+  hot.hidden = true;
+  $('papers-content').hidden = false;
+  $('catalog-search').hidden = false;
+  $('paper-skip').href = '#paper-list';
+  $('papers-all-tab').setAttribute('aria-current','page');
+  await import('./papers.mjs?v=20261201-rankings');
+}
+
+async function openRankings(years) {
+  const yearSelect = $('hot-year'), areaSelect = $('hot-area'), tagSelect = $('hot-tag'), more = $('hot-more');
+  $('papers-hot-tab').setAttribute('aria-current','page');
+  const tr = (zh,en) => document.documentElement.lang === 'en' ? en : zh;
+  const node = (tag, content, className) => {
+    const el = document.createElement(tag);
+    if (content) el.textContent = content;
+    if (className) el.className = className;
+    return el;
+  };
+  const cache = new Map();
+  let data, limit = 20, revision = 0;
+  let area = params.get('hotArea') || 'all';
+  let tag = params.get('tag') || '';
+  for (const year of years) yearSelect.add(new Option(year,year));
+  yearSelect.value = years.includes(params.get('hotYear')) ? params.get('hotYear') : years[0];
+
+  function render() {
+    if (!data) return;
+    const lang = tr('zh-CN','en');
+    const format = value => value.toLocaleString(lang);
+    const areaIds = data.rankings[area];
+    areaSelect.replaceChildren(...Object.keys(data.rankings).map(key => new Option(
+      key === 'all' ? tr('全部学科','All fields') : DISCIPLINES[key]?.[tr(0,1)] || key,key)));
+    areaSelect.value = area;
+    const counts = new Map();
+    for (const id of areaIds) {
+      for (const key of data.entries[id].tags || []) counts.set(key,(counts.get(key) || 0) + 1);
+    }
+    if (!counts.has(tag)) tag = '';
+    const labels = key => data.tagLabels?.[key]?.[tr(0,1)] || key;
+    const options = [...counts].sort(([a,n],[b,m]) => m - n || labels(a).localeCompare(labels(b),lang));
+    tagSelect.replaceChildren(new Option(tr('全部标签','All tags'),''),
+      ...options.map(([key,count]) => new Option(`${labels(key)} (${format(count)})`,key)));
+    tagSelect.value = tag;
+    tagSelect.disabled = !counts.size;
+    const ids = tag ? areaIds.filter(id => data.entries[id].tags?.includes(tag)) : areaIds;
+    $('hot-list-title').textContent = tr('完整榜单','Full ranking');
+    const context = new URLSearchParams(location.search);
+    context.set('tab','hot'); context.set('hotYear',data.year); context.set('hotArea',area);
+    if (tag) context.set('tag',tag);
+    else context.delete('tag');
+    function paperRow(id, index, featured) {
+      const paper = data.entries[id];
+      const row = node(featured ? 'article' : 'li', '', featured ? 'hot-card hot-podium' : 'hot-card');
+      const rank = node('span',`#${index+1}`,'hot-rank');
+      const heading = node(featured ? 'h2' : 'h3');
+      const link = node('a', tr(paper.titleZh || paper.title,paper.title));
+      link.href = readingUrl(id,'?'+context);
+      heading.append(link);
+      const info = node('div','','hot-paper-info');
+      const authors = paper.author ? paper.author + (paper.authorCount > 1 ? tr(' 等',' et al.') : '') : '';
+      info.append(heading,node('p',[paper.venue,authors].filter(Boolean).join(' · '),'hot-meta'));
+      const excerpt = tr(paper.abstractZh || paper.abstract,paper.abstract || paper.abstractZh);
+      if (excerpt) info.append(node('p',excerpt,'hot-excerpt'));
+      if (paper.dataUrl && excerpt) {
+        const details = node('details','','hot-abstract');
+        const body = node('p','','hot-abstract-body');
+        let requested = false;
+        details.append(node('summary',tr('完整摘要','Full abstract')),body);
+        details.addEventListener('toggle',async () => {
+          if (!details.open || requested) return;
+          requested = true;
+          body.textContent = tr('正在加载摘要…','Loading abstract…');
+          try {
+            const full = await read(paper.dataUrl);
+            body.textContent = tr(full.abstractZh || full.abstract,full.abstract || full.abstractZh) ||
+              tr('暂无摘要。','Abstract unavailable.');
+          } catch {
+            requested = false;
+            body.textContent = tr('摘要加载失败，请合上后重试。','Could not load the abstract. Close and reopen to retry.');
+          }
+        });
+        info.append(details);
+      }
+      const count = node('div','','hot-citations');
+      count.append(node('strong',format(paper.citations)),node('span',tr('次被引','citations')));
+      row.append(rank,info,count);
+      return row;
+    }
+    $('hot-featured').replaceChildren(...ids.slice(0,3).map((id,i) => paperRow(id,i,true)));
+    $('hot-list').replaceChildren(...ids.slice(3,limit).map((id,i) => paperRow(id,i+3,false)));
+    $('hot-list-title').hidden = ids.length <= 3;
+    more.hidden = limit >= ids.length;
+    more.textContent = tr(`再看 ${Math.min(20,ids.length-limit)} 篇`,`Show ${Math.min(20,ids.length-limit)} more`);
+  }
+  async function changeYear() {
+    const request = ++revision, year = yearSelect.value;
+    data = undefined;
+    $('hot-content').hidden = true;
+    $('hot-status').textContent = tr('正在加载榜单…','Loading ranking…');
+    try {
+      const result = cache.get(year) || await read(`data/paper-rankings/${year}.json`);
+      cache.set(year,result);
+      if (request !== revision) return;
+      data = result;
+      if (!data.rankings[area]) area = 'all';
+      limit = 20;
+      $('hot-status').textContent = '';
+      $('hot-content').hidden = false;
+      render();
+    } catch {
+      if (request === revision) $('hot-status').textContent = tr('榜单暂时无法加载，请刷新页面重试。','Could not load the ranking. Reload to retry.');
+    }
+  }
+  function sync() {
+    const url = new URL(location.href);
+    url.searchParams.set('tab','hot');
+    url.searchParams.set('hotYear',yearSelect.value);
+    if (area === 'all') url.searchParams.delete('hotArea');
+    else url.searchParams.set('hotArea',area);
+    if (tag) url.searchParams.set('tag',tag);
+    else url.searchParams.delete('tag');
+    history.replaceState(history.state,'',url);
+  }
+  yearSelect.addEventListener('change',async () => { await changeYear(); sync(); });
+  areaSelect.addEventListener('change',() => { area = areaSelect.value; limit = 20; render(); sync(); });
+  tagSelect.addEventListener('change',() => { tag = tagSelect.value; limit = 20; render(); sync(); });
+  more.addEventListener('click',() => {
+    const previous = limit;
+    limit += 20;
+    render();
+    $('hot-list').children[previous-3]?.querySelector('a')?.focus();
+  });
+  document.addEventListener('ai4s-language-change',render);
+  await changeYear();
+}
+
+if (params.get('tab') === 'all' || (params.get('tab') !== 'hot' && catalogKeys.some(key => params.has(key)))) {
+  await openCatalog();
+} else {
+  let years = [];
+  try {
+    years = (await read('data/paper-rankings/index.json')).years.filter(value => /^\d{4}$/.test(value));
+  } catch { /* The catalog remains available without ranking data. */ }
+  if (years.length) await openRankings(years);
+  else await openCatalog();
+}

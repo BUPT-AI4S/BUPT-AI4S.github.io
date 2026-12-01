@@ -1,4 +1,4 @@
-import { DISCIPLINES, filterPapers, sortPapers, paginatePapers, readingUrl, paperTags, tagCounts, topicOptions, tagLabel, resolveTag, resolveDiscipline, facetCounts, arxivLink, githubLink } from './papers-core.mjs?v=20261119-venue';
+import { DISCIPLINES, filterPapers, sortPapers, paginatePapers, readingUrl, paperTags, tagCounts, topicOptions, tagLabel, resolveTag, resolveDiscipline, facetCounts, arxivLink, githubLink } from './papers-core.mjs?v=20261201-rankings';
 const root=document.documentElement, $=id=>document.getElementById(id);
 const tr=(zh,en)=>root.lang==='en'?en:zh;
 const fields={q:$('paper-search'),venue:$('venue-filter'),year:$('year-filter')};
@@ -6,11 +6,29 @@ let abstractsByYear={}, renderRevision=0, searchTimer, searchPool=[];
 let preview=null, fullCatalog=null, fullCatalogLoaded=false;
 const abstracts=new Map(), abstractRequests=new Map(), detailRequests=new Map();
 const loadedAbstractYears=new Set();
+const citationCounts=new Map(), citationRequests=new Map(), loadedCitationScopes=new Set();
+let citationManifest;
 function getJson(path){
   return fetch(path,{cache:'no-cache'}).then(response=>{
     if(!response.ok)throw new Error('Load failed: '+path);
     return response.json();
   });
+}
+async function loadCitations(year){
+  citationManifest??=getJson('data/paper-rankings/index.json').catch(error=>{citationManifest=undefined;throw error;});
+  const manifest=await citationManifest;
+  const years=(manifest.citationYears||[]).filter(value=>/^\d{4}$/.test(value)&&(!year||value===year));
+  await Promise.all(years.map(value=>{
+    if(!citationRequests.has(value))citationRequests.set(value,getJson(`data/paper-rankings/citations-${value}.json`).then(counts=>{
+      for(const [id,count] of Object.entries(counts))citationCounts.set(id,count);
+    }).catch(error=>{citationRequests.delete(value);throw error;}));
+    return citationRequests.get(value);
+  }));
+  loadedCitationScopes.add(year);
+}
+function citationLabel(p){
+  const count=citationCounts.get(p.id);
+  return count==null?tr('被引未知','Citations unknown'):`${count.toLocaleString(root.lang)} ${tr('次被引','citations')}`;
 }
 function detailUrl(p){return p.dataUrl||('data/papers-built/'+p.id+'.json');}
 function loadAbstractYear(path){
@@ -71,7 +89,7 @@ function readUrl(restore=false){
   arxiv=arxivOptions.some(([value])=>value===params.get('arxiv'))?params.get('arxiv'):'all';github=githubOptions.some(([value])=>value===params.get('github'))?params.get('github'):'all';
   sessions=(params.get('sessions')||'').split('|').filter(value=>facetValues('session').includes(value));rooms=(params.get('rooms')||'').split('|').filter(value=>facetValues('room').includes(value));
   searchField.value=['title','authors','abstract','id','venue'].includes(params.get('field'))?params.get('field'):'all';
-  sort.value=['newest','oldest','title'].includes(params.get('sort'))?params.get('sort'):'default';return params.get('paper');
+  sort.value=['newest','oldest','title','citations'].includes(params.get('sort'))?params.get('sort'):'default';return params.get('paper');
 }
 function syncUrl(){
   const url=new URL(location.href),values={discipline:selected.join(','),tag:selectedTag,saved:savedOnly.checked?'1':'',primary:primary.checked?'1':'',match:matchMode==='all'?'all':'',view:view==='cards'?'':view,field:searchField.value==='all'?'':searchField.value,sort:sort.value==='default'?'':sort.value,arxiv:arxiv==='all'?'':arxiv,github:github==='all'?'':github,sessions:sessions.join('|'),rooms:rooms.join('|'),page:page>1?String(page):''};
@@ -185,6 +203,7 @@ function card(p,index){
   heading.append(node('span','#'+(p.catalogNumber??(papers.indexOf(p)+1)),'card-number'),title,saveButton(p));article.append(heading);
   const authors=node('p',(p.authors||[]).join(', '),'card-authors');article.append(authors,renderLabels(p));
   const meta=node('div',undefined,'card-meta');meta.append(icon('calendar'),node('span',[p.venue,p.year,p.subfield].filter(Boolean).join(' · ')),node('span',p.published?tr('发表 ','Published ')+p.published:p.imported&&p.dateRaw?tr('来源日期 ','Source date ')+p.dateRaw:tr('发表日期待补充','Publication date unavailable')));article.append(meta,resourceLinks(p));
+  if(sort.value==='citations')meta.append(node('strong',citationLabel(p),'citation-count'));
   if(p.session||p.room){const schedule=node('div',undefined,'card-meta card-schedule');schedule.append(node('span',[p.session?sessionLabel(p.session):'',p.sessionTime,p.room,p.poster].filter(Boolean).join(' · ')));meta.after(schedule);}
   const pair=abstracts.get(p.id)||[p.abstract,p.abstractZh];
   const text=pair[0]||pair[1]||'',abstract=node('p',text||(p.hasAbstract?'':tr('摘要待补充','Abstract not available')),'card-abstract');
@@ -212,8 +231,8 @@ function card(p,index){
 }
 function renderTable(entries){
   const table=node('table',undefined,'catalog-table'),caption=node('caption',tr('论文检索结果','Paper search results'),'sr-only'),head=node('thead'),row=node('tr');
-  for(const text of ['#',tr('论文','Paper'),tr('作者','Authors'),tr('研究方向','Research area'),tr('来源 / 日期','Source / Date'),tr('资源','Resources'),tr('收藏','Save')]){const th=node('th',text);th.scope='col';row.append(th);}head.append(row);const body=node('tbody');
-  for(const p of entries){const r=node('tr');r.append(node('td',String(p.catalogNumber??(papers.indexOf(p)+1))));const title=node('td'),a=paperLink(p.id,p.title);title.append(a);r.append(title,node('td',(p.authors||[]).join(', ')));const labels=node('td');labels.append(renderLabels(p));r.append(labels,node('td',[p.venue,p.year,p.published].filter(Boolean).join(' · ')));const links=node('td');links.append(resourceLinks(p));r.append(links);const save=node('td');save.append(saveButton(p));r.append(save);body.append(r);}table.append(caption,head,body);list.append(table);
+  for(const text of ['#',tr('论文','Paper'),tr('作者','Authors'),tr('研究方向','Research area'),tr('来源 / 日期','Source / Date'),...(sort.value==='citations'?[tr('被引次数','Citations')]:[]),tr('资源','Resources'),tr('收藏','Save')]){const th=node('th',text);th.scope='col';row.append(th);}head.append(row);const body=node('tbody');
+  for(const p of entries){const r=node('tr');r.append(node('td',String(p.catalogNumber??(papers.indexOf(p)+1))));const title=node('td'),a=paperLink(p.id,p.title);title.append(a);r.append(title,node('td',(p.authors||[]).join(', ')));const labels=node('td');labels.append(renderLabels(p));r.append(labels,node('td',[p.venue,p.year,p.published].filter(Boolean).join(' · ')));if(sort.value==='citations')r.append(node('td',citationLabel(p),'citation-count'));const links=node('td');links.append(resourceLinks(p));r.append(links);const save=node('td');save.append(saveButton(p));r.append(save);body.append(r);}table.append(caption,head,body);list.append(table);
 }
 function renderPagination(pagination,total){
   const host=$('catalog-pagination');host.replaceChildren();host.hidden=pagination.pages<=1;
@@ -245,6 +264,13 @@ function render(ready){
     return;
   }
   const paths=(year?[abstractsByYear[year]].filter(Boolean):Object.values(abstractsByYear)).filter(path=>!loadedAbstractYears.has(path));
+  if(sort.value==='citations'&&!loadedCitationScopes.has(year)){
+    message.hidden=false;message.textContent=tr('正在加载引用数据…','Loading citation counts…');
+    loadCitations(year).then(()=>{if(revision===renderRevision)render(done);}).catch(()=>{
+      if(revision===renderRevision)message.replaceChildren(node('p',tr('引用数据暂时无法加载。','Could not load citation counts.')),button(tr('重试','Retry'),'',render));
+    });
+    return;
+  }
   renderResults();
   done();
   if(fields.q.value.trim()&&['all','abstract'].includes(searchField.value)&&paths.length){
@@ -271,7 +297,7 @@ function renderResults(snapshot){
   if(!snapshot)searchPool=fields.q.value.trim()?filterPapers(papers,{query:fields.q.value,searchField:searchField.value,
     year:fields.year.value,abstracts,ordered:false}):papers;
   populateFilters();renderSidebar(snapshot);
-  const entries=snapshot?.papers??sortPapers(filterPapers(searchPool,{...filters(),tag:selectedTag}),sort.value);
+  const entries=snapshot?.papers??sortPapers(filterPapers(searchPool,{...filters(),tag:selectedTag}),sort.value,citationCounts);
   const total=snapshot?.total??entries.length;
   $('paper-count').replaceChildren(node('strong',String(total)),document.createTextNode(tr(' 篇论文',' papers')));
   const chips=$('active-filters');chips.replaceChildren();
@@ -282,6 +308,7 @@ function renderResults(snapshot){
   for(const value of sessions)chips.append(button(sessionLabel(value)+' ×','',()=>{sessions=sessions.filter(v=>v!==value);refresh();}));
   for(const value of rooms)chips.append(button(roomLabel(value)+' ×','',()=>{rooms=rooms.filter(v=>v!==value);refresh();}));
   message.hidden=!!entries.length;message.textContent=tr('没有匹配的论文。试试重置筛选或更换关键词。','No matching papers. Reset filters or try another keyword.');
+  if(sort.value==='citations'&&entries.length&&!citationCounts.has(entries[0].id)){message.hidden=false;message.textContent=tr('当前结果暂无引文数据。','Citation counts are unavailable for these results.');}
   const pagination=snapshot?{page:1,pages:Math.max(1,Math.ceil(total/48)),items:entries}:paginatePapers(entries,page);
   page=pagination.page;syncUrl();
   list.dataset.view=view;list.replaceChildren();if(view==='table')renderTable(pagination.items);else pagination.items.forEach((p,index)=>list.append(card(p,index)));
@@ -290,7 +317,7 @@ function renderResults(snapshot){
   const en=root.lang==='en';fields.q.placeholder=tr('搜索标题、作者、摘要、论文 ID… 支持 "精确短语"，按 / 聚焦','Search title, author, abstract, paper ID… Use "exact phrases", press / to focus');
   const fieldLabels=en?['All fields','Title','Venue / Source','Authors','Abstract','Paper ID']:['全部字段','标题','会议 / 刊源','作者','摘要','论文 ID'];[...searchField.options].forEach((o,i)=>o.textContent=fieldLabels[i]);
   if(searchField.value==='venue')fields.q.placeholder=tr('搜索会议或刊源名称，如 Nature、AAAI…','Search venue or source, e.g. Nature, AAAI…');
-  const sortLabels=en?['Default (catalog order)','Published: newest first','Published: oldest first','Title A–Z']:['默认（收录顺序）','发表日期：最新优先','发表日期：最早优先','标题 A–Z'];[...sort.options].forEach((o,i)=>o.textContent=sortLabels[i]);
+  const sortLabels=en?['Default (catalog order)','Published: newest first','Published: oldest first','Title A–Z','Citations: highest first']:['默认（收录顺序）','发表日期：最新优先','发表日期：最早优先','标题 A–Z','被引次数从高到低'];[...sort.options].forEach((o,i)=>o.textContent=sortLabels[i]);
   const scope=snapshot?preview.scope:papers.some(p=>p.classificationStatus==='source-provided')?'source':papers.some(p=>p.imported)?'imported':papers.some(p=>p.sample)?'sample':'';
   $('collection-scope').textContent=scope==='source'?tr('研究方向沿用来源分类，未映射至现有类别的论文仍保留；来源日期不等同于发表日期。','Research areas follow source classifications; papers without a matching category are retained. Source dates are not necessarily publication dates.'):scope==='imported'?tr('批量导入数据的研究方向为规则初分，尚未逐篇人工复核；来源日期不等同于发表日期。','Imported research areas are rule-based and not individually reviewed; source dates are not necessarily publication dates.'):scope==='sample'?tr('包含测试样例；收录数仅代表本站文献库。','Includes test entries; counts reflect this collection only.'):tr('收录数仅代表本站文献库。','Counts reflect this collection only.');
 }
