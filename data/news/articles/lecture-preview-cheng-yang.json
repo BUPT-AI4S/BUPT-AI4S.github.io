@@ -1,0 +1,73 @@
+{
+  "id": "lecture-preview-cheng-yang",
+  "title": "专家报告预告｜杨成：图学习赋能科学智能：从蛋白质建模到分子生成",
+  "source": "BUPT Reasoning",
+  "subtitle": "科学智能原理与实践 · AI4S 专家报告",
+  "date": "2026-11-30",
+  "sourceSha256": "b0be356512b18941fad991a0d91c7146a17b1404579ae6ff3928abca89f4b56c",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "12 月 1 日，《科学智能原理与实践》课程邀请北京邮电大学杨成副教授作“图学习赋能科学智能：从蛋白质建模到分子生成”专题报告。报告将介绍图学习如何建模复杂关系，并用于蛋白质相互作用预测、分子表征与分子生成。"
+    },
+    {
+      "type": "image",
+      "src": "data/news/assets/lecture-preview-cheng-yang/poster.jpg",
+      "caption": "杨成专家报告预告海报（点击放大）"
+    },
+    {
+      "type": "heading",
+      "number": "01",
+      "text": "课程安排",
+      "id": "section-01"
+    },
+    {
+      "type": "paragraph",
+      "text": "报告主题：图学习赋能科学智能：从蛋白质建模到分子生成"
+    },
+    {
+      "type": "paragraph",
+      "text": "主讲嘉宾：杨成，北京邮电大学副教授"
+    },
+    {
+      "type": "paragraph",
+      "text": "时间：2026 年 12 月 1 日（周二），第 10—11 节（北京时间 16:35—18:10）"
+    },
+    {
+      "type": "paragraph",
+      "text": "地点：北京邮电大学西土城路校区，教三 239"
+    },
+    {
+      "type": "heading",
+      "number": "02",
+      "text": "主讲嘉宾",
+      "id": "section-02"
+    },
+    {
+      "type": "paragraph",
+      "text": "杨成长期从事数据挖掘和自然语言处理研究，发表相关领域 CCF A 类论文 50 余篇。相关成果获教育部自然科学奖一等奖、CIKM 2025 最佳论文奖亚军、RecSys 2026 最佳学生论文奖等。"
+    },
+    {
+      "type": "heading",
+      "number": "03",
+      "text": "报告内容",
+      "id": "section-03"
+    },
+    {
+      "type": "paragraph",
+      "text": "图学习基础：了解如何用图学习建模复杂关系。"
+    },
+    {
+      "type": "paragraph",
+      "text": "蛋白质建模：了解图学习在蛋白质相互作用预测中的应用。"
+    },
+    {
+      "type": "paragraph",
+      "text": "分子表征：从分子结构和文本中学习分子特征。"
+    },
+    {
+      "type": "paragraph",
+      "text": "分子生成：了解图学习如何用于生成符合指定条件的分子。"
+    }
+  ]
+}

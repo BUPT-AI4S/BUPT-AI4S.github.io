@@ -2,6 +2,17 @@
   "schemaVersion": 1,
   "articles": [
     {
+      "id": "lecture-preview-cheng-yang",
+      "title": "专家报告预告｜杨成：图学习赋能科学智能：从蛋白质建模到分子生成",
+      "titleEn": "Expert Talk Preview | Cheng Yang: Graph Learning for AI for Science, from Protein Modeling to Molecule Generation",
+      "summary": "12 月 1 日，北京邮电大学杨成副教授将介绍图学习在科学智能中的应用，涵盖图学习基础、蛋白质相互作用预测、分子表征与分子生成。",
+      "summaryEn": "On December 1, Associate Professor Cheng Yang of BUPT will discuss graph learning fundamentals and applications in protein interaction prediction, molecular representation and molecule generation.",
+      "source": "BUPT Reasoning · 专家报告",
+      "sourceEn": "BUPT Reasoning · Expert talks",
+      "date": "2026-11-30",
+      "cover": "data/news/assets/lecture-preview-cheng-yang/cover.jpg"
+    },
+    {
       "id": "lecture-preview-hui-li",
       "title": "专家报告预告｜李晖：AI赋能安全协议分析：从设计到实现",
       "titleEn": "Expert Talk Preview | Hui Li: AI-Empowered Security Protocol Analysis, from Design to Implementation",
