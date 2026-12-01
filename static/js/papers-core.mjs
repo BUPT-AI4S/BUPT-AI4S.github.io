@@ -41,7 +41,7 @@ export function topicOptions(papers, vocabulary = [], query = '') {
   const term=key(query), names=new Map(vocabulary.map(t=>[t.id,[t.nameZh,t.nameEn,...(t.aliases||[])].map(key)]));
   return tagCounts(papers).filter(([id])=>!term||(names.get(id)||[key(id)]).some(name=>name.includes(term)));
 }
-const LIST_PARAMS = ['tab', 'hotYear', 'hotArea', 'discipline', 'q', 'tag', 'subfield', 'venue', 'year', 'saved', 'period', 'date', 'page', 'field', 'match', 'primary', 'sort', 'view', 'arxiv', 'github', 'sessions', 'rooms', 'lang', 'theme'];
+const LIST_PARAMS = ['tab', 'hotYear', 'hotArea', 'hotSort', 'discipline', 'q', 'tag', 'subfield', 'venue', 'year', 'saved', 'period', 'date', 'page', 'field', 'match', 'primary', 'sort', 'view', 'arxiv', 'github', 'sessions', 'rooms', 'lang', 'theme'];
 export function listReturnUrl(search = '') {
   if (search && !search.startsWith('?')) return 'papers.html';
   const input = new URLSearchParams(search), clean = new URLSearchParams();

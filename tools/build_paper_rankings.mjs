@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { DISCIPLINES, paperTags, tagLabel } from '../static/js/papers-core.mjs';
+import { monthlyCitations, publicationDate, rankGroups } from './rankings-core.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -25,40 +26,44 @@ for (const path of inputs) {
 const output = new URL('data/paper-rankings/', root);
 await mkdir(output, { recursive: true });
 for (const [year, snapshot] of snapshots) {
+  const retrievedAt = snapshot.retrieved_at;
   const ranked = snapshot.papers
     .filter(row => Number.isInteger(row.cited_by_count) && row.cited_by_count >= 0 && papers.get(row.id)?.year == year)
-    .sort((a,b) => b.cited_by_count - a.cited_by_count || a.id.localeCompare(b.id));
-  const groups = { all: ranked.slice(0,100) };
+    .map(row => {
+      const published = publicationDate(papers.get(row.id), row, year);
+      return { ...row, published, monthly: monthlyCitations(row.cited_by_count, published, retrievedAt) };
+    });
   const citationCounts = Object.fromEntries(ranked.map(row => [row.id, row.cited_by_count]));
-  for (const id of Object.keys(DISCIPLINES)) {
-    const entries = ranked.filter(row => papers.get(row.id).disciplines?.includes(id)).slice(0,100);
-    if (entries.length) groups[id] = entries;
-  }
+  const disciplinesOf = id => papers.get(id).disciplines || [];
+  const rankings = rankGroups(ranked, disciplinesOf, Object.keys(DISCIPLINES), row => row.cited_by_count);
+  const rankingsMonthly = rankGroups(ranked, disciplinesOf, Object.keys(DISCIPLINES), row => row.monthly);
+  if (!rankings.all.length) throw new Error(`No ranked papers join the catalog for ${year}`);
+  const rows = new Map(ranked.map(row => [row.id, row]));
   const abstractPath = catalog.abstractsByYear?.[year];
   const abstracts = abstractPath ? await read(new URL(abstractPath, root)) : {};
   const entries = {};
   const tagLabels = {};
-  for (const row of Object.values(groups).flat()) {
-    if (entries[row.id]) continue;
-    const paper = papers.get(row.id);
-    const [abstract, abstractZh] = abstracts[row.id] ?? [paper.abstract, paper.abstractZh];
+  for (const id of [...Object.values(rankings), ...Object.values(rankingsMonthly)].flat()) {
+    if (entries[id]) continue;
+    const paper = papers.get(id), row = rows.get(id);
+    const [abstract, abstractZh] = abstracts[id] ?? [paper.abstract, paper.abstractZh];
     const tags = paperTags(paper);
     for (const tag of tags) {
       tagLabels[tag] ??= ['zh-CN','en'].map(lang => tagLabel(tag,lang,catalog.tagTranslations,catalog.tagLabelsEn));
     }
-    entries[row.id] = {
+    entries[id] = {
       title: paper.title, titleZh: paper.titleZh, author: paper.authors[0],
-      authorCount: paper.authors.length, venue: paper.venue, citations: row.cited_by_count, tags,
-      abstract: abstract?.slice(0,260), abstractZh: abstractZh?.slice(0,140), dataUrl: paper.dataUrl || `data/papers-built/${row.id}.json`
+      authorCount: paper.authors.length, venue: paper.venue, citations: row.cited_by_count,
+      monthly: row.monthly, published: row.published, tags,
+      abstract: abstract?.slice(0,260), abstractZh: abstractZh?.slice(0,140), dataUrl: paper.dataUrl || `data/papers-built/${id}.json`
     };
   }
-  const rankings = Object.fromEntries(Object.entries(groups).map(([id,rows]) => [id,rows.map(row => row.id)]));
-  if (!rankings.all.length) throw new Error(`No ranked papers join the catalog for ${year}`);
+  const catalogTotal = rows.size ? [...papers.values()].filter(paper => paper.year == year).length : 0;
   await writeFile(new URL(`${year}.json`,output), JSON.stringify({
-    year, retrievedAt: snapshot.retrieved_at, total: snapshot.papers.length, matched: ranked.length, rankings, entries, tagLabels
+    year, retrievedAt, total: catalogTotal, matched: ranked.length, rankings, rankingsMonthly, entries, tagLabels
   }));
   await writeFile(new URL(`citations-${year}.json`,output), JSON.stringify(citationCounts));
-  console.log(`${year}: ${rankings.all.length} ranked papers, ${ranked.length} matched catalog entries`);
+  console.log(`${year}: ${rankings.all.length} ranked papers, ${ranked.length}/${catalogTotal} catalog entries have citations`);
 }
 // Rebuilding one year must not drop the other years already published.
 const previous = await read(new URL('index.json', output)).catch(() => ({}));

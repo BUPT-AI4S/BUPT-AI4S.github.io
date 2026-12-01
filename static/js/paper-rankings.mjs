@@ -1,4 +1,4 @@
-import { DISCIPLINES, readingUrl } from './papers-core.mjs?v=20261201-rankings';
+import { DISCIPLINES, readingUrl } from './papers-core.mjs?v=20261201-years';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -21,11 +21,11 @@ async function openCatalog() {
   $('catalog-search').hidden = false;
   $('paper-skip').href = '#paper-list';
   $('papers-all-tab').setAttribute('aria-current','page');
-  await import('./papers.mjs?v=20261201-rankings');
+  await import('./papers.mjs?v=20261201-years');
 }
 
 async function openRankings(years) {
-  const yearSelect = $('hot-year'), areaSelect = $('hot-area'), tagSelect = $('hot-tag'), more = $('hot-more');
+  const yearSelect = $('hot-year'), areaSelect = $('hot-area'), tagSelect = $('hot-tag'), sortSelect = $('hot-sort'), more = $('hot-more');
   $('papers-hot-tab').setAttribute('aria-current','page');
   const tr = (zh,en) => document.documentElement.lang === 'en' ? en : zh;
   const node = (tag, content, className) => {
@@ -38,6 +38,8 @@ async function openRankings(years) {
   let data, limit = 20, revision = 0;
   let area = params.get('hotArea') || 'all';
   let tag = params.get('tag') || '';
+  let sortBy = params.get('hotSort') === 'monthly' ? 'monthly' : 'total';
+  sortSelect.value = sortBy;
   for (const year of years) yearSelect.add(new Option(year,year));
   yearSelect.value = years.includes(params.get('hotYear')) ? params.get('hotYear') : years[0];
 
@@ -45,8 +47,22 @@ async function openRankings(years) {
     if (!data) return;
     const lang = tr('zh-CN','en');
     const format = value => value.toLocaleString(lang);
-    const areaIds = data.rankings[area];
-    areaSelect.replaceChildren(...Object.keys(data.rankings).map(key => new Option(
+    const groups = sortBy === 'monthly' && data.rankingsMonthly ? data.rankingsMonthly : data.rankings;
+    const areaIds = groups[area] || groups.all;
+    sortSelect.options[0].textContent = tr('被引总数','Total citations');
+    sortSelect.options[1].textContent = tr('月均被引','Citations per month');
+    sortSelect.disabled = !data.rankingsMonthly;
+    const date = (data.retrievedAt || '').slice(0,10);
+    const note = $('hot-note');
+    note.replaceChildren(
+      node('strong',tr(`引用数据截至 ${date}`,`Citations as of ${date}`)),
+      document.createTextNode(tr(
+        ` · 来源 OpenAlex · 基于本站收录的 ${format(data.total)} 篇 ${data.year} 年论文，其中 ${format(data.matched)} 篇匹配到被引数据，非全网排名。`,
+        ` · OpenAlex · Based on ${format(data.total)} papers from ${data.year} in this collection, ${format(data.matched)} of them matched to citation data; not a global ranking.`)));
+    if (Number(data.year) >= new Date(data.retrievedAt || Date.now()).getUTCFullYear() - 1 && sortBy === 'total') {
+      note.append(document.createTextNode(tr('近期发表的论文被引数偏低，可切换为「月均被引」。',' Recent papers have fewer citations so far; try ranking by citations per month.')));
+    }
+    areaSelect.replaceChildren(...Object.keys(groups).map(key => new Option(
       key === 'all' ? tr('全部学科','All fields') : DISCIPLINES[key]?.[tr(0,1)] || key,key)));
     areaSelect.value = area;
     const counts = new Map();
@@ -64,6 +80,8 @@ async function openRankings(years) {
     $('hot-list-title').textContent = tr('完整榜单','Full ranking');
     const context = new URLSearchParams(location.search);
     context.set('tab','hot'); context.set('hotYear',data.year); context.set('hotArea',area);
+    if (sortBy === 'monthly') context.set('hotSort','monthly');
+    else context.delete('hotSort');
     if (tag) context.set('tag',tag);
     else context.delete('tag');
     function paperRow(id, index, featured) {
@@ -100,7 +118,12 @@ async function openRankings(years) {
         info.append(details);
       }
       const count = node('div','','hot-citations');
-      count.append(node('strong',format(paper.citations)),node('span',tr('次被引','citations')));
+      if (sortBy === 'monthly' && paper.monthly != null) {
+        count.append(node('strong',paper.monthly.toLocaleString(lang,{maximumFractionDigits:1})),node('span',tr('次/月','per month')),
+          node('small',tr(`共 ${format(paper.citations)} 次被引`,`${format(paper.citations)} citations`)));
+      } else {
+        count.append(node('strong',format(paper.citations)),node('span',tr('次被引','citations')));
+      }
       row.append(rank,info,count);
       return row;
     }
@@ -120,7 +143,7 @@ async function openRankings(years) {
       cache.set(year,result);
       if (request !== revision) return;
       data = result;
-      if (!data.rankings[area]) area = 'all';
+      if (!data.rankings[area] && !data.rankingsMonthly?.[area]) area = 'all';
       limit = 20;
       $('hot-status').textContent = '';
       $('hot-content').hidden = false;
@@ -137,10 +160,13 @@ async function openRankings(years) {
     else url.searchParams.set('hotArea',area);
     if (tag) url.searchParams.set('tag',tag);
     else url.searchParams.delete('tag');
+    if (sortBy === 'monthly') url.searchParams.set('hotSort','monthly');
+    else url.searchParams.delete('hotSort');
     history.replaceState(history.state,'',url);
   }
   yearSelect.addEventListener('change',async () => { await changeYear(); sync(); });
   areaSelect.addEventListener('change',() => { area = areaSelect.value; limit = 20; render(); sync(); });
+  sortSelect.addEventListener('change',() => { sortBy = sortSelect.value; limit = 20; render(); sync(); });
   tagSelect.addEventListener('change',() => { tag = tagSelect.value; limit = 20; render(); sync(); });
   more.addEventListener('click',() => {
     const previous = limit;

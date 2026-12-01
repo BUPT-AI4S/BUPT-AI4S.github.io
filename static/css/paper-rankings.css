@@ -55,3 +55,6 @@ html[data-theme="light"] .hot-podium { border-top-color:var(--rank-accent); }
   .hot-featured,.hot-list { grid-template-columns:1fr; }
   .paper-hot { padding-top:20px; }
 }
+.hot-note { flex-basis:100%; color:var(--muted); font-size:.8125rem; line-height:1.6; margin:0; }
+.hot-note strong { color:var(--text); font-weight:600; }
+.hot-citations small { display:block; color:var(--muted); font-size:.75rem; }
