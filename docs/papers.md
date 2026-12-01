@@ -250,3 +250,30 @@ python tools/build_paper_index.py --site
 ```
 
 清洗程序保留来源 ID、链接、原日期和分类依据。研究方向为规则初分；不生成中文译文或 AI 精读。缺少代码信息表示“未收录”，不表示“无代码”；会议日期保留为来源日期，不能当作论文发表日期。PDF 只筛选链接格式，未经逐一联网验证；DOI 落地页不作为 PDF。目录每页展示 48 篇，搜索与筛选仍覆盖完整收录集。纳入范围、待复核记录和字段缺失情况见同名清洗报告。
+
+### 年度热点论文与引用快照
+
+`papers.html` 默认显示「热点论文」页签，数据来自 `data/paper-rankings/`：
+
+- `index.json`：已发布的年份；
+- `<年>.json`：该年按被引总数和月均被引排出的榜单（全部学科以及每个学科各前 100 篇），带快照时间 `retrievedAt`；
+- `citations-<年>.json`：该年所有匹配到 OpenAlex 的论文 ID → 被引数，供「全部论文」页按被引排序。
+
+这些文件**不在 CI 里生成**，要人工更新并提交。建议**每月更新一次**，页面会显示「引用数据截至」的日期。
+
+1. 更新本地 `ai4s-crawler` 检出（`git pull`），并运行 `python tools/build_paper_index.py`，生成按年份分片的目录。
+2. 按 DOI 批量查询 OpenAlex。DOI 依次取自站点记录、crawler 中同链接或同标题同年份的记录，或由 arXiv 号推出。结果缓存在 `.tmp/openalex/`，中断后重跑会从断点继续；接近 OpenAlex 每日免费额度时会自动停下。
+
+   ```sh
+   python tools/fetch_openalex_citations.py --year 2026 --crawler ../tmp-crawler-check --out .tmp/openalex/citations-2026.json
+   ```
+
+3. 生成榜单。只传要更新的年份即可，其他年份会保留：
+
+   ```sh
+   node tools/build_paper_rankings.mjs .tmp/openalex/citations-2026.json
+   ```
+
+4. 运行 `node --test tests/paper-rankings.test.mjs`，然后提交 `data/paper-rankings/`。
+
+口径：热度主指标是 OpenAlex `cited_by_count`。月均被引 = 被引数 ÷ 发表至快照的月数（不足 1 个月按 1 个月算）。只有月份的日期按 15 日计，只有年份的按 7 月 1 日计。没有 DOI 的论文暂不计入榜单，页面会注明覆盖范围。2024 年快照为 2026-11-26 抓取，2025、2026 年为 2026-12-01 抓取。
