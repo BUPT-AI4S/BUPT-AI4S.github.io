@@ -68,3 +68,28 @@ test('topic and team pages load their scripts', async () => {
     assert.match(html, new RegExp(`src="static/js/${script.replace('.', '\\.')}\\?v=[\\w-]+"`), page);
   }
 });
+
+test('trend matrix matches the paradigm annotation and cites real papers', async () => {
+  const trends = await read('data/topics/trends.json');
+  const annotation = await read('data/topic-paradigms.json');
+  const ids = trends.paradigms.map(p => p.id);
+  for (const [topic, t] of Object.entries(trends.topics)) {
+    const labels = annotation.topics[topic];
+    for (const year of YEARS) {
+      const n = ids.reduce((sum, p) => sum + t.matrix[p][year].n, 0);
+      assert.equal(n, t.totals[year], `${topic} ${year}`);
+      const share = ids.reduce((sum, p) => sum + t.matrix[p][year].share, 0);
+      assert.ok(Math.abs(share - 1) < 0.02, `${topic} ${year} shares sum to ${share}`);
+      for (const p of ids) for (const pid of t.matrix[p][year].papers) {
+        assert.equal(labels[pid], p);
+        assert.equal(trends.papers[pid].year, year);
+      }
+    }
+    assert.ok(t.headline && t.insights.length >= 3);
+    for (const ins of t.insights) {
+      for (const [p, y] of ins.cells) assert.ok(ids.includes(p) && YEARS.includes(y), `${topic}: ${p} ${y}`);
+      for (const pid of ins.papers) assert.ok(trends.papers[pid], `${topic}: ${pid}`);
+    }
+  }
+  for (const c of trends.compare) assert.ok(ids.includes(c.paradigm));
+});

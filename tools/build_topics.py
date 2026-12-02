@@ -76,6 +76,50 @@ def rank_teams(papers, citations, leads, hot, key):
     return rows[:TOP_TEAMS]
 
 
+PARADIGMS = [
+    ('predict', '预测、搜索与表征模型', 'Prediction, search and representation'),
+    ('generate', '生成模型', 'Generative models'),
+    ('foundation', '基础模型与预训练', 'Foundation models and pretraining'),
+    ('llm', '大语言模型与智能体', 'LLMs and agents'),
+    ('loop', '主动学习与闭环实验', 'Active learning and closed-loop experiments'),
+    ('evaluate', '评测、基准与数据', 'Evaluation, benchmarks and data'),
+    ('review', '综述与展望', 'Reviews and perspectives'),
+]
+
+
+def build_trends(by_id, citations, out_dir):
+    """Paradigm x year matrix per topic from data/topic-paradigms.json, with the write-up in data/topic-trends.yml."""
+    paradigms = load_json(ROOT / 'data/topic-paradigms.json')
+    notes = yaml.safe_load((ROOT / 'data/topic-trends.yml').read_text(encoding='utf-8'))
+    topics = {}
+    for topic, labels in paradigms['topics'].items():
+        cells = {p: {y: [] for y in YEARS} for p, _, _ in PARADIGMS}
+        for pid, paradigm in labels.items():
+            paper = by_id[pid]
+            cells[paradigm][str(paper.get('year'))].append(pid)
+        totals = {y: sum(len(cells[p][y]) for p in cells) for y in YEARS}
+        matrix = {}
+        for p in cells:
+            matrix[p] = {}
+            for y in YEARS:
+                ids = sorted(cells[p][y], key=lambda i: -citations.get(i, 0))
+                note = notes['topics'][topic]['cells'].get(p, {}).get(y)
+                matrix[p][y] = {'n': len(ids), 'share': round(len(ids) / totals[y], 3) if totals[y] else 0, 'papers': ids,
+                                **({'note': note['note'], 'highlight': note['papers']} if note else {})}
+        topics[topic] = {'totals': totals, 'matrix': matrix, 'headline': notes['topics'][topic]['headline'],
+                         'insights': notes['topics'][topic]['insights']}
+    referenced = {pid for t in topics.values() for p in t['matrix'].values() for c in p.values() for pid in c['papers']}
+    referenced |= {pid for t in topics.values() for i in t['insights'] for pid in i['papers']}
+    papers = {pid: {'title': by_id[pid]['title'], 'venue': by_id[pid].get('venue', ''), 'year': str(by_id[pid].get('year')),
+                    'citations': citations.get(pid, 0)} for pid in sorted(referenced)}
+    data = {'reviewed': notes['reviewed'] and paradigms['reviewed'], 'drafted': str(notes['drafted']),
+            'method': paradigms['method'] + ' ' + notes['method'],
+            'paradigms': [{'id': p, 'zh': zh, 'en': en} for p, zh, en in PARADIGMS],
+            'topics': topics, 'compare': notes['compare'], 'papers': papers}
+    (out_dir / 'trends.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print('trends:', {t: v['totals'] for t, v in topics.items()})
+
+
 def main():
     config = yaml.safe_load((ROOT / 'data/topics.yml').read_text(encoding='utf-8'))
     assignments = load_json(ROOT / 'data/topic-assignments.json')
@@ -143,6 +187,7 @@ def main():
             scope[y] = {k: rank_teams(list(papers.values()), citations, leads, set(papers), k) for k in ('lead', 'inst')}
         team_scopes[topic['id']] = scope
         print(f"{topic['id']}: {len(subs)} subtopics, papers by year {[len(topic_papers[y]) for y in YEARS]}")
+    build_trends(by_id, citations, out_dir)
     (out_dir / 'index.json').write_text(json.dumps({'topics': index, 'retrievedAt': retrieved}, ensure_ascii=False, indent=1), encoding='utf-8')
 
     # Overall team rankings: hot = in any published ranking of that year.
