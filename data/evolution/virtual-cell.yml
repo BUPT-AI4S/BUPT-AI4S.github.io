@@ -47,7 +47,8 @@ nodes:
   primary: true
 - paper: import-2024-iclr-1aa21822af30
   lane: fm
-  label: CellPLM
+  label: 细胞语言模型
+  name: CellPLM
   contribution: 把细胞当作「词」做预训练，跨细胞建模单细胞数据。
   primary: true
 - paper: import-2024-ncb-ef8996b6701d
@@ -72,12 +73,14 @@ nodes:
   primary: true
 - paper: import-2024-j-b5cbe6c7c8-bb648f22cbff
   lane: dyn
-  label: DeepVelo
+  label: 深度速率
+  name: DeepVelo
   contribution: 把 RNA 速度扩展到多谱系、细胞特异的动力学。
   primary: false
 - paper: import-2024-nbt-7505c2eed7a3
   lane: integ
-  label: MIDAS
+  label: 马赛克整合
+  name: MIDAS
   contribution: 镶嵌式整合单细胞多模态数据并迁移知识。
   primary: true
 - paper: import-2024-ncomms-307f3a021713
@@ -87,22 +90,26 @@ nodes:
   primary: false
 - paper: import-2024-ncomms-54e11c661459
   lane: integ
-  label: scDisInFact
+  label: 单细胞解耦整合
+  name: scDisInFact
   contribution: 解耦学习批次与条件，整合并预测多条件单细胞数据。
   primary: false
 - paper: import-2024-nmeth-ca0a3393fbc7
   lane: pert
-  label: VIBRANT
+  label: 振动成像
+  name: VIBRANT
   contribution: 用光谱成像刻画单细胞药物响应。
   primary: false
 - paper: import-2024-nmeth-b23fed80c166
   lane: fm
-  label: scGPT
+  label: 单细胞 GPT
+  name: scGPT
   contribution: 生成式预训练的单细胞多组学基础模型，奠定单细胞基础模型范式。
   primary: true
 - paper: import-2024-nmeth-07c219030633
   lane: integ
-  label: scPROTEIN
+  label: 单细胞蛋白
+  name: scPROTEIN
   contribution: 图对比学习框架做单细胞蛋白组表示。
   primary: false
 - paper: import-2024-nmeth-5a7f3ea65c24
@@ -127,7 +134,8 @@ nodes:
   primary: true
 - paper: import-2024-ncomms-3b989aaa8195
   lane: dyn
-  label: GRouNdGAN
+  label: 调控网络生成对抗网络
+  name: GRouNdGAN
   contribution: 以调控网络为约束的因果生成对抗网络，模拟单细胞数据。
   primary: false
 - paper: import-2024-recomb-1e0ee0631a04
@@ -137,7 +145,8 @@ nodes:
   primary: false
 - paper: import-2024-nmeth-62484297795e
   lane: fm
-  label: scFoundation
+  label: 单细胞基础模型
+  name: scFoundation
   contribution: 在大规模单细胞转录组上训练的基础模型。
   primary: true
 - paper: import-2024-cvpr-b6e115b91cda
@@ -157,7 +166,8 @@ nodes:
   primary: false
 - paper: import-2024-ismb-adcdb1c28fdb
   lane: pert
-  label: AttentionPert
+  label: 注意力扰动
+  name: AttentionPert
   contribution: 建模多重遗传扰动及其多尺度效应。
   primary: false
 - paper: import-2024-icml-63c82c092531
@@ -167,7 +177,8 @@ nodes:
   primary: false
 - paper: import-2024-j-b5cbe6c7c8-feafa3c28121
   lane: integ
-  label: scCross
+  label: 单细胞交叉生成
+  name: scCross
   contribution: 深度生成模型统一单细胞多组学的整合与跨模态生成。
   primary: true
 - paper: import-2024-j-4607bc7c42-63d96ffeff0b
@@ -177,7 +188,8 @@ nodes:
   primary: true
 - paper: import-2024-ncomms-3fce8364c8d9
   lane: integ
-  label: scTab
+  label: 单细胞表格模型
+  name: scTab
   contribution: 扩展到跨组织的大规模细胞注释模型。
   primary: false
 - paper: import-2024-nrmp-b7dd3c3cad51
@@ -207,12 +219,14 @@ nodes:
   primary: false
 - paper: import-2025-icml-0a43d88583a5
   lane: pert
-  label: PertEval-scFM
+  label: 单细胞扰动评测
+  name: PertEval-scFM
   contribution: 评测单细胞基础模型的扰动效应预测能力。
   primary: false
 - paper: import-2024-nature-cr-d89e9380ba6c
   lane: fm
-  label: GeneCompass
+  label: 基因罗盘
+  name: GeneCompass
   contribution: 融合先验知识的跨物种基础模型，解析基因调控机制。
   primary: true
 - paper: import-2024-ncomms-f6b375584b79
@@ -237,12 +251,14 @@ nodes:
   primary: false
 - paper: import-2024-bibm-76e15a597bc9
   lane: fm
-  label: SpaChat
+  label: 空间对话
+  name: SpaChat
   contribution: 结合基础模型与细胞图网络推断空间细胞通讯。
   primary: false
 - paper: import-2024-bibm-deec63bcc5bf
   lane: fm
-  label: GenoHoption
+  label: 基因图跳连
+  name: GenoHoption
   contribution: 把基因网络图接入单细胞基础模型。
   primary: false
 - paper: import-2024-j-736c22a224-1176836a63df
@@ -262,12 +278,14 @@ nodes:
   primary: false
 - paper: import-2025-acl-63a1a09fda25
   lane: fm
-  label: GRNFormer
+  label: 调控网络 Transformer
+  name: GRNFormer
   contribution: 把调控网络引入 RNA 基础模型。
   primary: false
 - paper: import-2025-acl-83b990e15691
   lane: llm
-  label: scRAG
+  label: 单细胞检索增强
+  name: scRAG
   contribution: 检索增强的大模型跨组织细胞注释。
   primary: false
 - paper: import-2025-neurips-320099b9ac78
@@ -282,12 +300,14 @@ nodes:
   primary: false
 - paper: import-2025-neurips-f10791046238
   lane: fm
-  label: ChromFound
+  label: 染色质基础模型
+  name: ChromFound
   contribution: 面向单细胞染色质可及性数据的基础模型。
   primary: false
 - paper: import-2025-nmeth-d2a705249086
   lane: spatial
-  label: MISO
+  label: 多模态空间组学
+  name: MISO
   contribution: 多模态空间组学建模解析组织复杂性。
   primary: true
 - paper: import-2024-recomb-7132b200998f
@@ -327,7 +347,8 @@ nodes:
   primary: false
 - paper: import-2025-iclr-25fbe7a129e2
   lane: pert
-  label: BioDiscoveryAgent
+  label: 生物发现智能体
+  name: BioDiscoveryAgent
   contribution: 大模型智能体设计遗传扰动实验。
   primary: true
 - paper: import-2025-iclr-d68c13663ca9
@@ -342,7 +363,8 @@ nodes:
   primary: false
 - paper: import-2025-icml-474022056a97
   lane: integ
-  label: scSSL-Bench
+  label: 单细胞自监督基准
+  name: scSSL-Bench
   contribution: 评测单细胞数据的自监督学习方法。
   primary: false
 - paper: import-2025-nmeth-cbaba4bb0cc2
@@ -352,7 +374,8 @@ nodes:
   primary: true
 - paper: import-2025-j-b5cbe6c7c8-3562a7ff06dd
   lane: llm
-  label: scExtract
+  label: 单细胞抽取
+  name: scExtract
   contribution: 大模型全自动注释单细胞数据并辅助整合。
   primary: false
 - paper: import-2025-natbiomedeng-43c7195614a7
@@ -372,12 +395,14 @@ nodes:
   primary: true
 - paper: import-2025-nbt-4e51be386a12
   lane: pert
-  label: Systema
+  label: 系统化评测
+  name: Systema
   contribution: 排除系统性差异后重新评估扰动预测。
   primary: true
 - paper: import-2025-nmeth-320194aa0e82
   lane: spatial
-  label: GHIST
+  label: 病理图转录预测
+  name: GHIST
   contribution: 从病理图像预测单细胞分辨率的空间基因表达。
   primary: false
 - paper: import-2025-natbiomedeng-c3e93e55bba0
@@ -392,22 +417,26 @@ nodes:
   primary: false
 - paper: import-2025-nmeth-c216ffd13b56
   lane: fm
-  label: EpiAgent
+  label: 表观智能体
+  name: EpiAgent
   contribution: 单细胞表观组基础模型。
   primary: false
 - paper: import-2025-nmeth-2a6d0bf2e74a
   lane: dyn
-  label: CytoTRACE 2
+  label: 细胞溯源 2
+  name: CytoTRACE 2
   contribution: 更准确地重建单细胞发育潜能。
   primary: true
 - paper: import-2025-ncb-686fd5101b23
   lane: dyn
-  label: TemporalVAE
+  label: 时序变分自编码器
+  name: TemporalVAE
   contribution: 借助图谱把时间序列单细胞数据映射到胚胎发育时间。
   primary: false
 - paper: import-2025-nmeth-894c18a8ce70
   lane: fm
-  label: Nicheformer
+  label: 生态位 Transformer
+  name: Nicheformer
   contribution: 面向单细胞与空间组学的基础模型。
   primary: true
 - paper: import-2025-nmeth-9adfe07e5d07
@@ -422,7 +451,8 @@ nodes:
   primary: false
 - paper: import-2025-j-b5cbe6c7c8-0a6044bec26e
   lane: fm
-  label: scKGBERT
+  label: 单细胞知识图谱 BERT
+  name: scKGBERT
   contribution: 知识增强的单细胞转录组基础模型。
   primary: false
 - paper: import-2025-nmeth-76d372677b05
@@ -492,7 +522,8 @@ nodes:
   primary: false
 - paper: import-2026-nmeth-007e55aecfb1
   lane: dyn
-  label: stVCR
+  label: 时空重建
+  name: stVCR
   contribution: 重建单细胞的时空动态。
   primary: false
 - paper: import-2026-j-b5cbe6c7c8-2a41134c53d2
@@ -507,7 +538,8 @@ nodes:
   primary: false
 - paper: import-2026-ncomms-370137c4bd42
   lane: pert
-  label: Celcomen
+  label: 细胞因果模型
+  name: Celcomen
   contribution: 空间因果解耦建模单细胞与组织扰动。
   primary: false
 - paper: import-2026-cvpr-ec2e91d86cac
@@ -522,7 +554,8 @@ nodes:
   primary: false
 - paper: import-2026-iclr-2e436ceda4b0
   lane: pert
-  label: scDFM
+  label: 单细胞分布流
+  name: scDFM
   contribution: 分布流匹配做鲁棒的单细胞扰动预测。
   primary: false
 - paper: import-2026-iclr-304f1bf3c6a3
@@ -537,17 +570,20 @@ nodes:
   primary: false
 - paper: import-2026-iclr-801bc535099a
   lane: dyn
-  label: WFR-FM
+  label: 免模拟流匹配
+  name: WFR-FM
   contribution: 免模拟的动态非平衡最优传输流匹配。
   primary: false
 - paper: import-2026-iclr-eeba64a5e749
   lane: pert
-  label: VCWorld
+  label: 虚拟细胞世界
+  name: VCWorld
   contribution: 面向虚拟细胞模拟的生物学世界模型。
   primary: true
 - paper: import-2026-ng-ca6eef9548f4
   lane: spatial
-  label: SpaMosaic
+  label: 空间马赛克
+  name: SpaMosaic
   contribution: 镶嵌式整合空间多组学。
   primary: false
 - paper: import-2026-sdata-a4ae306710d9
@@ -557,17 +593,20 @@ nodes:
   primary: false
 - paper: import-2026-ncomms-d02b1bb0f149
   lane: integ
-  label: SCMBench
+  label: 单细胞多组学基准
+  name: SCMBench
   contribution: 评测专用模型与基础模型的单细胞多组学整合。
   primary: false
 - paper: import-2026-ncomms-2001817aa5c0
   lane: fm
-  label: RegFormer
+  label: 调控 Transformer
+  name: RegFormer
   contribution: 以基因调控层级驱动的单细胞基础模型。
   primary: false
 - paper: import-2026-j-d2d0663714-b84c15ac91e3
   lane: fm
-  label: TranscriptFormer
+  label: 转录组 Transformer
+  name: TranscriptFormer
   contribution: 跨 15 亿年演化的生成式细胞图谱。
   primary: true
 - paper: import-2026-ncomms-1c6d040554fb
@@ -582,12 +621,14 @@ nodes:
   primary: true
 - paper: import-2026-j-4607bc7c42-011f3076f619
   lane: dyn
-  label: RegVelo
+  label: 调控速率
+  name: RegVelo
   contribution: 加入基因调控信息的单细胞动态模型。
   primary: true
 - paper: import-2026-j-b5cbe6c7c8-853ef6135384
   lane: pert
-  label: scArchon
+  label: 单细胞扰动评测
+  name: scArchon
   contribution: 可扩展的单细胞扰动模型评测框架。
   primary: false
 - paper: import-2026-commsbio-63141a317b02
@@ -617,7 +658,8 @@ nodes:
   primary: true
 - paper: import-2026-j-4607bc7c42-7110fdfeb219
   lane: pert
-  label: UniPert
+  label: 统一扰动
+  name: UniPert
   contribution: 连接遗传与化学筛选，从分子表示到表型建模。
   primary: false
 - paper: import-2026-nature-07cea1c60307
@@ -627,7 +669,8 @@ nodes:
   primary: true
 - paper: import-2026-j-4607bc7c42-96072338b347
   lane: pert
-  label: Tahoe-100M
+  label: 太浩 1 亿
+  name: Tahoe-100M
   contribution: 单细胞分辨率的大规模药物诱导表型数据集。
   primary: false
 - paper: import-2026-j-5b29afb433-78378a91e894
@@ -637,12 +680,14 @@ nodes:
   primary: false
 - paper: import-2026-nmeth-486d148e5920
   lane: spatial
-  label: ResolVI
+  label: 解噪推断
+  name: ResolVI
   contribution: 处理空间转录组中的噪声与偏差。
   primary: false
 - paper: import-2026-icml-06661dd27a21
   lane: pert
-  label: PerturbDiff
+  label: 扰动扩散
+  name: PerturbDiff
   contribution: 函数空间扩散建模单细胞扰动。
   primary: false
 - paper: import-2026-icml-1d7214b2dc18

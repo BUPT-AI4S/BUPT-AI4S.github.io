@@ -224,6 +224,7 @@ button.t-chip.on { border-color:var(--blue); background:var(--blue-dim); color:v
 
 .ev-pop { position:absolute; z-index:3; display:grid; gap:7px; align-content:start; max-height:min(70vh, 560px); overflow:auto; padding:14px 16px 14px; border:1px solid var(--stroke); border-radius:12px; background:var(--card-solid); box-shadow:0 12px 32px rgba(20,30,50,.18); font-size:.88rem; }
 .ev-pop h3 { font-size:1.05rem; padding-right:24px; }
+.ev-alias { display:block; margin-top:2px; font-size:.82rem; font-weight:600; color:var(--muted); }
 .ev-pop .ev-text { font-size:.88rem; line-height:1.65; }
 .ev-pop .ev-list { font-size:.84rem; }
 .ev-close { position:absolute; top:6px; right:8px; width:28px; height:28px; border:0; border-radius:6px; background:transparent; color:var(--muted); font-size:1.2rem; line-height:1; cursor:pointer; }

@@ -125,7 +125,7 @@ def main():
     nodes = []
     for pid in ids:
         p, n = by_id[pid], kinds[pid]
-        nodes.append({'id': pid, 'lane': n['lane'], 'label': n['label'], 'contribution': n['contribution'], 'primary': n['primary'],
+        nodes.append({'id': pid, 'lane': n['lane'], 'label': n['label'], **({'name': n['name']} if n.get('name') else {}), 'contribution': n['contribution'], 'primary': n['primary'],
                       'title': p['title'], 'venue': p.get('venue', ''), 'year': str(p.get('year')), 'date': date_of(pid),
                       'citations': citations.get(pid, 0), 'paradigm': labels.get(pid), **({'lead': leads[pid]} if pid in leads else {}),
                       'url': p.get('paperUrl') or ''})

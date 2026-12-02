@@ -15,6 +15,10 @@ let data, byId, laneIndex, sel = { type: 'overview' }, edgeMode = 'key', layout,
 const scale = () => zoom === 'fit' ? Math.max(0.4, Math.min(1, ((document.querySelector('.t-shell')?.clientWidth || 1200) - 154) / layout.width)) : zoom;
 
 // Card layout: papers placed by date along wide lanes; key papers are cards, others small tags.
+// Approximate rendered width: CJK characters are about one em, Latin about 0.58 em.
+const textW = (s, px) => [...s].reduce((w, c) => w + (c.codePointAt(0) >= 0x2e80 ? px : px * 0.58), 0);
+const subLine = n => n.name ? `${n.name} · ${n.date.slice(0, 7)}` : `${n.date.slice(0, 7)} · ${n.venue.length > 14 ? n.venue.slice(0, 13) + '…' : n.venue}`;
+
 function computeLayout() {
   const span = 1900, padX = 24, top = 40, rowH = 62, lanePad = 12;
   const t0 = Date.parse('2024-01-01'), t1 = Date.parse('2027-01-01');
@@ -25,7 +29,7 @@ function computeLayout() {
     const items = data.nodes.filter(n => n.lane === lane.id).sort((a, b) => a.date.localeCompare(b.date));
     const rowsEnd = [];
     for (const n of items) {
-      const w = n.primary ? Math.min(220, Math.max(128, n.label.length * 15 + 30)) : Math.min(170, n.label.length * 12.4 + 24);
+      const w = n.primary ? Math.min(290, Math.max(128, textW(n.label, 15) + 30, textW(subLine(n), 10.5) + 26)) : Math.min(230, textW(n.label, 11.5) + 22);
       const h = n.primary ? 50 : 28;
       let x = xOf(n.date);
       let row = rowsEnd.findIndex(end => end + 14 < x);
@@ -142,18 +146,17 @@ function drawMap() {
   for (const n of data.nodes) {
     const p = L.pos.get(n.id), color = LANE_COLOR[p.li];
     const washed = (focus && n.id !== focus && !near.has(n.id)) || (laneFocus && n.lane !== laneFocus) || (edgeMode === 'main' && !focus && !mainNodes.has(n.id));
-    const g = svgEl('g', { class: 'ev-paper' + (n.primary ? ' primary' : ' minor') + (n.id === focus ? ' chosen' : '') + (near.has(n.id) ? ' near' : '') + (washed ? ' washed' : '') + (mainNodes.has(n.id) ? ' main' : ''), tabindex: 0, role: 'button', 'aria-label': `${n.label}，${n.date}，${n.citations} 次被引` });
+    const g = svgEl('g', { class: 'ev-paper' + (n.primary ? ' primary' : ' minor') + (n.id === focus ? ' chosen' : '') + (near.has(n.id) ? ' near' : '') + (washed ? ' washed' : '') + (mainNodes.has(n.id) ? ' main' : ''), tabindex: 0, role: 'button', 'aria-label': `${n.label}${n.name ? '（' + n.name + '）' : ''}，${n.date}，${n.citations} 次被引` });
     g.append(svgEl('rect', { x: p.x, y: p.y, width: p.w, height: p.h, rx: n.primary ? 7 : 6, class: 'ev-box', stroke: color }));
     if (n.primary) {
       g.append(svgEl('rect', { x: p.x + 2, y: p.y + 7, width: 3.5, height: p.h - 14, rx: 1.5, fill: color }));
       const t1 = svgEl('text', { x: p.x + 12, y: p.y + 21, class: 'ev-name' }); t1.textContent = n.label;
-      const venue = n.venue.length > 14 ? n.venue.slice(0, 13) + '…' : n.venue;
-      const t2 = svgEl('text', { x: p.x + 12, y: p.y + 39, class: 'ev-sub' }); t2.textContent = `${n.date.slice(0, 7)} · ${venue}`;
+      const t2 = svgEl('text', { x: p.x + 12, y: p.y + 39, class: 'ev-sub' }); t2.textContent = subLine(n);
       g.append(t1, t2);
     } else {
       const t1 = svgEl('text', { x: p.x + 10, y: p.y + 18, class: 'ev-tag' }); t1.textContent = n.label; g.append(t1);
     }
-    const title = svgEl('title', {}); title.textContent = `${n.title}（${n.venue} · ${n.date} · ${fmt(n.citations)} ${tr('次被引', 'citations')}）`; g.append(title);
+    const title = svgEl('title', {}); title.textContent = `${n.name ? n.name + '：' : ''}${n.title}（${n.venue} · ${n.date} · ${fmt(n.citations)} ${tr('次被引', 'citations')}）`; g.append(title);
     const pick = () => select({ type: 'paper', id: n.id });
     g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
     svg.append(g);
@@ -273,7 +276,8 @@ function details(asPopover) {
   if (which === 'paper') {
     const n = byId.get(sel.id), lane = data.lanes.find(l => l.id === n.lane);
     const kind = node('span', lane.name, 't-label'); kind.style.color = LANE_COLOR[laneIndex.get(lane.id)];
-    box.append(kind, node('h3', n.label), link(n.title, paperUrl(n.id), 'ev-title'),
+    const h3 = node('h3', n.label); if (n.name) h3.append(node('span', n.name, 'ev-alias'));
+    box.append(kind, h3, link(n.title, paperUrl(n.id), 'ev-title'),
       node('p', [n.venue, n.date, `${fmt(n.citations)} ${tr('次被引', 'citations')}`].join(' · '), 'ev-meta'));
     if (n.lead) box.append(node('p', `${tr(...ROLE[n.lead.role] || ['负责人', 'Lead'])} ${n.lead.name}${n.lead.inst ? ' · ' + n.lead.inst : ''}`, 'ev-meta'));
     box.append(node('p', n.contribution, 'ev-text'));

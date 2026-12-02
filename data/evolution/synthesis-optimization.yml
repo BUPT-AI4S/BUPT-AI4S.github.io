@@ -42,7 +42,8 @@ nodes:
   primary: false
 - paper: import-2024-neurips-4f05d68970da
   lane: synth
-  label: RGFN
+  label: 反应生成流网络
+  name: RGFN
   contribution: 用 GFlowNet 生成可合成的分子。
   primary: true
 - paper: import-2024-neurips-ce627972c48b
@@ -52,7 +53,8 @@ nodes:
   primary: true
 - paper: import-2024-neurips-ec21fa775e67
   lane: retro
-  label: Retrieval-Retro
+  label: 检索逆合成
+  name: Retrieval-Retro
   contribution: 检索专家知识做无机物逆合成。
   primary: false
 - paper: import-2024-j-29c654efbc-2ac95cfe0a53
@@ -67,7 +69,8 @@ nodes:
   primary: true
 - paper: import-2024-aaai-f335bcb64245
   lane: data
-  label: RetroOOD
+  label: 逆合成分布外
+  name: RetroOOD
   contribution: 研究逆合成预测的分布外泛化。
   primary: false
 - paper: import-2024-npjcompumats-0f36d82766bd
@@ -77,7 +80,8 @@ nodes:
   primary: false
 - paper: import-2024-j-29c654efbc-8ab57ea528f2
   lane: retro
-  label: AiZynthFinder 4.0
+  label: 合成寻路 4.0
+  name: AiZynthFinder 4.0
   contribution: 开源逆合成工具总结三年工业应用经验。
   primary: true
 - paper: import-2024-iclr-0792d9ce6076
@@ -87,12 +91,14 @@ nodes:
   primary: false
 - paper: import-2024-iclr-41d46a546cfd
   lane: retro
-  label: RetroBridge
+  label: 逆合成桥
+  name: RetroBridge
   contribution: 用马尔可夫桥建模逆合成。
   primary: true
 - paper: import-2024-iclr-4d58433ef146
   lane: retro
-  label: Retro-fallback
+  label: 逆合成回退
+  name: Retro-fallback
   contribution: 在不确定条件下做带回退的逆合成规划。
   primary: true
 - paper: import-2024-j-0a94e1dd0b-7761e157273d
@@ -127,7 +133,8 @@ nodes:
   primary: true
 - paper: import-2024-j-29c654efbc-cbcaea824982
   lane: retro
-  label: Ualign
+  label: 无监督对齐
+  name: Ualign
   contribution: 无监督 SMILES 对齐推进无模板逆合成。
   primary: false
 - paper: import-2024-j-29c654efbc-20146306ca29
@@ -167,7 +174,8 @@ nodes:
   primary: false
 - paper: import-2024-ncomms-a7aa81910849
   lane: synth
-  label: ClickGen
+  label: 点击化学生成
+  name: ClickGen
   contribution: 用模块化反应和强化学习探索可合成化学空间。
   primary: true
 - paper: import-2024-ncomms-88dd5242ad9a
@@ -177,7 +185,8 @@ nodes:
   primary: true
 - paper: import-2024-bibm-54eee9357d24
   lane: retro
-  label: AIM-HKR
+  label: 异构知识逆合成
+  name: AIM-HKR
   contribution: 融合异构知识表示做逆合成。
   primary: false
 - paper: import-2024-bibm-71668cc12fd8
@@ -187,17 +196,20 @@ nodes:
   primary: false
 - paper: import-2024-j-29c654efbc-55e6b9c81f16
   lane: synth
-  label: CSearch
+  label: 化学空间搜索
+  name: CSearch
   contribution: 虚拟合成加全局优化搜索化学空间。
   primary: false
 - paper: import-2025-neurips-9da7f0d0e51a
   lane: synth
-  label: MoleBridge
+  label: 分子桥
+  name: MoleBridge
   contribution: 离散马尔可夫桥把分子投影到合成空间。
   primary: false
 - paper: import-2025-neurips-acf498dce49b
   lane: llm
-  label: Retro-R1
+  label: 逆合成 R1
+  name: Retro-R1
   contribution: 强化学习训练的大模型逆合成智能体。
   primary: true
 - paper: import-2025-neurips-cbc0d8106e8f
@@ -217,7 +229,8 @@ nodes:
   primary: false
 - paper: import-2025-iclr-1921c7ae01b7
   lane: synth
-  label: SynFlowNet
+  label: 合成流网络
+  name: SynFlowNet
   contribution: 在合成约束下设计多样、新颖的分子。
   primary: true
 - paper: import-2025-iclr-4d4b626160d1
@@ -252,7 +265,8 @@ nodes:
   primary: true
 - paper: import-2025-j-29c654efbc-42ae020cb069
   lane: synth
-  label: MolPrice
+  label: 分子价格
+  name: MolPrice
   contribution: 按市场价格评估分子的合成可及性。
   primary: false
 - paper: import-2025-icml-13dbf5a77b70
@@ -277,7 +291,8 @@ nodes:
   primary: false
 - paper: import-2025-cikm-ef9781dfc662
   lane: rxn
-  label: Proto-Yield
+  label: 原型产率
+  name: Proto-Yield
   contribution: 不确定性感知的原型网络预测真实反应产率。
   primary: false
 - paper: import-2025-cikm-f0c750e4a25a
@@ -287,17 +302,20 @@ nodes:
   primary: false
 - paper: import-2025-bibm-836be9d4565c
   lane: synth
-  label: DSSA
+  label: 双流可及性
+  name: DSSA
   contribution: 双流框架评估有机化合物的合成可及性。
   primary: false
 - paper: import-2026-acl-c785f948c3b2
   lane: llm
-  label: AOT*
+  label: 与或树 A*
+  name: AOT*
   contribution: 大模型增强的与或树搜索做合成规划。
   primary: false
 - paper: import-2026-natcomputsci-707ffd862df2
   lane: data
-  label: DiffSyn
+  label: 扩散合成
+  name: DiffSyn
   contribution: 扩散模型做材料合成规划。
   primary: true
 - paper: import-2026-commschem-b10bf867c374
@@ -327,7 +345,8 @@ nodes:
   primary: true
 - paper: import-2026-iclr-c4d11d5d6587
   lane: synth
-  label: SynCoGen
+  label: 合成坐标生成
+  name: SynCoGen
   contribution: 联合建模反应与坐标生成可合成的三维分子。
   primary: false
 - paper: import-2026-j-0a94e1dd0b-6abf71d2737a
@@ -347,7 +366,8 @@ nodes:
   primary: false
 - paper: import-2026-colm-3b668caee2d6
   lane: llm
-  label: RetroAgent
+  label: 逆合成智能体
+  name: RetroAgent
   contribution: 大模型在结构化记忆上搜索的逆合成智能体。
   primary: false
 - paper: import-2026-nature-64d5211e6d79
@@ -362,7 +382,8 @@ nodes:
   primary: false
 - paper: import-2026-icml-2c32e4a1118f
   lane: llm
-  label: Retro-Expert
+  label: 逆合成专家
+  name: Retro-Expert
   contribution: 协作推理实现可解释的逆合成。
   primary: false
 - paper: import-2026-icml-4232bbf490b1

@@ -92,7 +92,8 @@ nodes:
   primary: false
 - paper: import-2024-j-0a94e1dd0b-9ae950d3484d
   lane: platform
-  label: ChemOS 2.0
+  label: 化学操作系统 2.0
+  name: ChemOS 2.0
   contribution: 化学自驱动实验室的统一编排架构。
   primary: true
 - paper: import-2024-j-d2d0663714-db5be3f97729
@@ -152,7 +153,8 @@ nodes:
   primary: true
 - paper: import-2025-j-d2d0663714-81559f76bbec
   lane: bio
-  label: EVOLVEpro
+  label: 进化 Pro
+  name: EVOLVEpro
   contribution: 蛋白语言模型结合少量实验，在计算机中快速完成定向进化。
   primary: true
 - paper: import-2024-ncomms-88dd5242ad9a
@@ -177,12 +179,14 @@ nodes:
   primary: false
 - paper: import-2025-emnlp-805a449c3bf2
   lane: agent
-  label: Agent Laboratory
+  label: 智能体实验室
+  name: Agent Laboratory
   contribution: 大模型智能体作为研究助理完成整套研究流程。
   primary: true
 - paper: import-2025-neurips-1eec587f8716
   lane: trust
-  label: PhysGym
+  label: 物理试验场
+  name: PhysGym
   contribution: 在可控先验下评测大模型的交互式物理发现能力。
   primary: false
 - paper: import-2025-j-a6cfe198b1-fb938aac6990
@@ -202,7 +206,8 @@ nodes:
   primary: false
 - paper: import-2025-aaai-b9c17afa2338
   lane: human
-  label: AutoSciLab
+  label: 自动科学实验室
+  name: AutoSciLab
   contribution: 面向可解释科学发现的自驱动实验室。
   primary: false
 - paper: import-2025-j-b55e43c0c4-465c9f5cf45d
@@ -212,7 +217,8 @@ nodes:
   primary: false
 - paper: import-2025-iclr-25fbe7a129e2
   lane: agent
-  label: BioDiscoveryAgent
+  label: 生物发现智能体
+  name: BioDiscoveryAgent
   contribution: 智能体设计遗传扰动实验。
   primary: true
 - paper: import-2025-icra-14c641158a0e
@@ -232,7 +238,8 @@ nodes:
   primary: true
 - paper: import-2025-natbiomedeng-2374d7a42c22
   lane: agent
-  label: CRISPR-GPT
+  label: 基因编辑智能体
+  name: CRISPR-GPT
   contribution: 智能体自动设计基因编辑实验。
   primary: true
 - paper: import-2025-commschem-401f0160b5db
@@ -367,12 +374,14 @@ nodes:
   primary: true
 - paper: import-2026-iclr-71c4fa2d466b
   lane: trust
-  label: NewtonBench
+  label: 牛顿基准
+  name: NewtonBench
   contribution: 评测智能体发现可泛化科学规律的能力。
   primary: false
 - paper: import-2026-iclr-c4c8601518a1
   lane: trust
-  label: HeurekaBench
+  label: 尤里卡基准
+  name: HeurekaBench
   contribution: 评测 AI 合作科学家的基准框架。
   primary: false
 - paper: import-2026-ncomms-0e32ac307c1c
@@ -382,7 +391,8 @@ nodes:
   primary: false
 - paper: import-2026-nature-42c6ea046a26
   lane: agent
-  label: Co-Scientist
+  label: 合作科学家
+  name: Co-Scientist
   contribution: 合作科学家系统加速多个领域的科学发现。
   primary: true
 - paper: import-2026-npjmatdeg-1e380dbfa1aa
@@ -412,12 +422,14 @@ nodes:
   primary: false
 - paper: import-2026-icml-7e71650c276e
   lane: trust
-  label: SafeLab
+  label: 安全实验室
+  name: SafeLab
   contribution: 评测科研机器人具身安全的交互式基准。
   primary: false
 - paper: import-2026-icml-f1d376ddd0fe
   lane: trust
-  label: SciAgentGym
+  label: 科研智能体试验场
+  name: SciAgentGym
   contribution: 评测智能体多步使用科研工具的能力。
   primary: false
 edgeNotes:
