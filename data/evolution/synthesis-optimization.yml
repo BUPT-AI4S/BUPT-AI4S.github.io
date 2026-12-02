@@ -1,0 +1,451 @@
+# 演化图内容：AI 起草，未经人工审核。审核后把 reviewed 改为 true。
+schemaVersion: 1
+topic: synthesis-optimization
+reviewed: false
+drafted: '2026-12-02'
+method: 由 Claude 阅读本站收录的 69 篇热点论文后划分路线、撰写说明；论文之间的连线来自 OpenAlex 引用数据。未经人工审核。
+summary:
+  title: 合成优化：2024–2026 演化图
+  now: 合成优化要回答「怎么把分子做出来」。逆合成的单步预测和路线搜索已经成熟并进入工业使用；2025 年起大模型开始承担化学策略推理和智能体式规划；分子生成普遍把可合成性写进生成过程。产率与条件预测仍受数据质量限制，评测方式本身也开始被反思。
+  trend: 2024 年以搜索算法和单步预测为主；2025 年大模型、生成式机理预测和合成路径感知的生成模型集中出现；2026 年大模型化学推理、多智能体条件推理和对基准的反思增多。
+lanes:
+- id: retro
+  name: 逆合成规划
+  question: 怎样从目标分子反推合成路线？
+  now: 单步预测（模板、半模板、无模板）和多步路线搜索已经成熟，开源工具有多年工业应用经验；重点转向路线质量、不确定性和与化学家判断的一致性。
+  evolution: 2024 年集中在搜索算法（双向搜索、改进 A*、不确定性下的回退规划）和无模板单步预测；2025 年关注汇聚式路线和工业推理效率；2026 年用集成多种归纳偏置的模型得到与化学家判断一致的结果。
+- id: llm
+  name: 大模型化学推理与智能体
+  question: 大模型能否像化学家一样规划合成？
+  now: 大模型已能参与端到端合成开发、策略推理和反应机理解析，并以智能体形式调用搜索和记忆完成逆合成规划。
+  evolution: 2024 年出现大模型驱动的端到端合成开发平台；2025 年大模型用于加速有机合成、多模态逆向设计和合成决策程序，出现强化学习训练的逆合成智能体；2026 年大模型的化学策略推理、多智能体条件推理和带记忆的逆合成智能体相继出现。
+- id: synth
+  name: 可合成性约束的分子生成
+  question: 生成的分子能不能真的合成出来？
+  now: 可合成性已成为分子生成的标配：沿反应和砌块生成、在合成路径上生成，或直接优化可合成性约束。
+  evolution: 2024 年以 GFlowNet、强化学习在可合成空间中生成和可合成性打分为主；2025 年出现沿合成路径的生成流和三维分子与路径联合设计；2026 年直接优化可合成性约束，并把反应与三维坐标联合建模。
+- id: rxn
+  name: 反应结果、产率与条件
+  question: 这个反应会得到什么、产率多少、在什么条件下做？
+  now: 产物预测相对成熟，产率和条件预测受限于数据噪声和数量；预训练、少样本和生成式机理预测是主要突破口。
+  evolution: 2024 年以预训练图网络、条件对比学习和深度核学习做产率预测为主；2025 年出现统一的跨任务预训练框架和生成式机理预测；2026 年关注条件预测、模型可复现性和数据稀缺场景下的主动学习。
+- id: data
+  name: 材料合成、数据与评测
+  question: 数据和基准是否可靠？材料怎么合成？
+  now: 机理数据集、溶剂选择数据和文本挖掘的合成协议在补齐数据短板；评测开始质疑「单一标准答案」，材料合成被视为计算设计的瓶颈。
+  evolution: 2024 年出现逆合成分布外泛化研究和大规模机理数据集；2025 年出现溶剂选择基准；2026 年集中反思单步逆合成基准，讨论材料设计中的「合成鸿沟」，并发布新的合成数据集。
+nodes:
+- paper: import-2024-j-be601df25e-42525e907d35
+  lane: rxn
+  label: 条件对比产率预测
+  contribution: 基于反应条件的对比学习提升通用产率预测。
+  primary: false
+- paper: import-2024-neurips-4f05d68970da
+  lane: synth
+  label: RGFN
+  contribution: 用 GFlowNet 生成可合成的分子。
+  primary: true
+- paper: import-2024-neurips-ce627972c48b
+  lane: retro
+  label: 双向合成规划
+  contribution: 目标约束的双向搜索做合成规划。
+  primary: true
+- paper: import-2024-neurips-ec21fa775e67
+  lane: retro
+  label: Retrieval-Retro
+  contribution: 检索专家知识做无机物逆合成。
+  primary: false
+- paper: import-2024-j-29c654efbc-2ac95cfe0a53
+  lane: rxn
+  label: 预训练图网络产率
+  contribution: 预训练图神经网络提升反应产率预测。
+  primary: false
+- paper: import-2024-commschem-cc64e6e34d0f
+  lane: retro
+  label: MCTS 增强 A*
+  contribution: 用蒙特卡洛树搜索增强 A* 做高效逆合成规划。
+  primary: true
+- paper: import-2024-aaai-f335bcb64245
+  lane: data
+  label: RetroOOD
+  contribution: 研究逆合成预测的分布外泛化。
+  primary: false
+- paper: import-2024-npjcompumats-0f36d82766bd
+  lane: retro
+  label: 反应空间生长弦
+  contribution: 在化学反应空间中用生长弦搜索逆合成路径。
+  primary: false
+- paper: import-2024-j-29c654efbc-8ab57ea528f2
+  lane: retro
+  label: AiZynthFinder 4.0
+  contribution: 开源逆合成工具总结三年工业应用经验。
+  primary: true
+- paper: import-2024-iclr-0792d9ce6076
+  lane: retro
+  label: 路线质量主动规划
+  contribution: 在规划中主动考虑路线质量。
+  primary: false
+- paper: import-2024-iclr-41d46a546cfd
+  lane: retro
+  label: RetroBridge
+  contribution: 用马尔可夫桥建模逆合成。
+  primary: true
+- paper: import-2024-iclr-4d58433ef146
+  lane: retro
+  label: Retro-fallback
+  contribution: 在不确定条件下做带回退的逆合成规划。
+  primary: true
+- paper: import-2024-j-0a94e1dd0b-7761e157273d
+  lane: data
+  label: 材料化学计量可合成性
+  contribution: 半监督学习判断材料化学计量的可合成性。
+  primary: false
+- paper: import-2024-j-b55e43c0c4-7eec00990655
+  lane: rxn
+  label: 准过渡态描述符
+  contribution: 用准过渡态通用描述符做小数据不对称催化预测。
+  primary: false
+- paper: import-2024-commschem-4b06950e191d
+  lane: rxn
+  label: 深度核反应优化
+  contribution: 深度核学习做反应结果预测与优化。
+  primary: false
+- paper: import-2024-j-dbedd658b3-281c25c73f43
+  lane: data
+  label: 有机与高分子合成 AI 综述
+  contribution: 综述 AI 在有机和高分子合成中的应用。
+  primary: true
+- paper: import-2024-icml-08b355e338d9
+  lane: synth
+  label: 偏好优化合成
+  contribution: 条件残差能量模型做分子合成的偏好优化。
+  primary: false
+- paper: import-2024-icml-f407baa4f632
+  lane: synth
+  label: 投影到可合成空间
+  contribution: 把分子投影到可合成的化学空间。
+  primary: true
+- paper: import-2024-j-29c654efbc-cbcaea824982
+  lane: retro
+  label: Ualign
+  contribution: 无监督 SMILES 对齐推进无模板逆合成。
+  primary: false
+- paper: import-2024-j-29c654efbc-20146306ca29
+  lane: synth
+  label: 反应感知 SAScore
+  contribution: 结合砌块与反应估计分子的合成可及性。
+  primary: true
+- paper: import-2024-ncomms-9eed16d25f93
+  lane: retro
+  label: 迭代字符串编辑
+  contribution: 迭代字符串编辑模型做逆合成预测。
+  primary: true
+- paper: import-2024-sdata-9a51fb8f94d7
+  lane: data
+  label: 机理路径数据集
+  contribution: 大规模有机反应机理路径数据集。
+  primary: false
+- paper: import-2024-ncomms-7594fcb5839a
+  lane: retro
+  label: 位点特异模板生成
+  contribution: 位点特异的模板生成方法做逆合成规划。
+  primary: false
+- paper: import-2024-j-dbedd658b3-684e1d6f52a4
+  lane: rxn
+  label: 高通量加 ML 合成
+  contribution: 高通量实验与机器学习促进钌催化合成。
+  primary: false
+- paper: import-2024-ncomms-82a7260b4dc9
+  lane: rxn
+  label: 酶选择性预测
+  contribution: 机器学习预测酰胺酶的对映选择性并指导突变设计。
+  primary: false
+- paper: import-2024-natcomputsci-1be56e80dbc5
+  lane: synth
+  label: 毒性可控配体生成
+  contribution: 基于反应砌块生成毒性可控的配体。
+  primary: false
+- paper: import-2024-ncomms-a7aa81910849
+  lane: synth
+  label: ClickGen
+  contribution: 用模块化反应和强化学习探索可合成化学空间。
+  primary: true
+- paper: import-2024-ncomms-88dd5242ad9a
+  lane: llm
+  label: LLM 合成开发平台
+  contribution: 大模型驱动的端到端化学合成开发平台。
+  primary: true
+- paper: import-2024-bibm-54eee9357d24
+  lane: retro
+  label: AIM-HKR
+  contribution: 融合异构知识表示做逆合成。
+  primary: false
+- paper: import-2024-bibm-71668cc12fd8
+  lane: retro
+  label: 三维半模板逆合成
+  contribution: 结合三维结构与反应中心断键规则的半模板逆合成。
+  primary: false
+- paper: import-2024-j-29c654efbc-55e6b9c81f16
+  lane: synth
+  label: CSearch
+  contribution: 虚拟合成加全局优化搜索化学空间。
+  primary: false
+- paper: import-2025-neurips-9da7f0d0e51a
+  lane: synth
+  label: MoleBridge
+  contribution: 离散马尔可夫桥把分子投影到合成空间。
+  primary: false
+- paper: import-2025-neurips-acf498dce49b
+  lane: llm
+  label: Retro-R1
+  contribution: 强化学习训练的大模型逆合成智能体。
+  primary: true
+- paper: import-2025-neurips-cbc0d8106e8f
+  lane: data
+  label: 溶剂选择基准
+  contribution: 时间序列溶剂选择数据的少样本学习基准。
+  primary: false
+- paper: import-2025-j-29c654efbc-2dcf983c5739
+  lane: retro
+  label: 汇聚式路线规划
+  contribution: 用汇聚式逆合成规划改进路线开发。
+  primary: false
+- paper: import-2025-j-29c654efbc-7e26557e8462
+  lane: rxn
+  label: 反应模型推理加速
+  contribution: 加速字符串生成式反应模型的工业推理。
+  primary: false
+- paper: import-2025-iclr-1921c7ae01b7
+  lane: synth
+  label: SynFlowNet
+  contribution: 在合成约束下设计多样、新颖的分子。
+  primary: true
+- paper: import-2025-iclr-4d4b626160d1
+  lane: synth
+  label: 合成路径生成流
+  contribution: 在合成路径上生成药物分子。
+  primary: true
+- paper: import-2025-iclr-7f9ac62b1a87
+  lane: llm
+  label: 多模态大模型逆向设计
+  contribution: 多模态大模型做分子逆向设计并规划逆合成。
+  primary: true
+- paper: import-2025-natmachintell-c44c680b53f0
+  lane: llm
+  label: 大模型加速有机合成
+  contribution: 综述并展示大模型加速有机化学合成。
+  primary: true
+- paper: import-2025-j-29c654efbc-5833464aa3a3
+  lane: rxn
+  label: 数字退火条件优化
+  contribution: 用数字退火器优化反应条件。
+  primary: false
+- paper: import-2025-natmachintell-f5dc1d737639
+  lane: rxn
+  label: 统一反应预训练
+  contribution: 跨任务的统一预训练框架，覆盖反应性能预测与合成规划。
+  primary: true
+- paper: import-2025-nature-3fa82f81f06a
+  lane: rxn
+  label: 电子流匹配
+  contribution: 把反应机理预测变成生成问题的电子流匹配。
+  primary: true
+- paper: import-2025-j-29c654efbc-42ae020cb069
+  lane: synth
+  label: MolPrice
+  contribution: 按市场价格评估分子的合成可及性。
+  primary: false
+- paper: import-2025-icml-13dbf5a77b70
+  lane: llm
+  label: 大模型合成决策程序
+  contribution: 大模型增强的化学合成与设计决策程序。
+  primary: true
+- paper: import-2025-icml-160780486882
+  lane: synth
+  label: 分子与路径联合设计
+  contribution: 组合流同时设计三维分子与合成路径。
+  primary: false
+- paper: import-2025-icml-5524edc0e61d
+  lane: rxn
+  label: 可微原子映射产率
+  contribution: 可微原子映射学习压缩图，预测产率。
+  primary: false
+- paper: import-2026-j-5d396d92fa-3cd88e51481c
+  lane: rxn
+  label: 三维几何反应预测
+  contribution: 等变图 Transformer 做三维反应预测。
+  primary: false
+- paper: import-2025-cikm-ef9781dfc662
+  lane: rxn
+  label: Proto-Yield
+  contribution: 不确定性感知的原型网络预测真实反应产率。
+  primary: false
+- paper: import-2025-cikm-f0c750e4a25a
+  lane: rxn
+  label: 少样本反应预测
+  contribution: 少样本的化学反应结果预测。
+  primary: false
+- paper: import-2025-bibm-836be9d4565c
+  lane: synth
+  label: DSSA
+  contribution: 双流框架评估有机化合物的合成可及性。
+  primary: false
+- paper: import-2026-acl-c785f948c3b2
+  lane: llm
+  label: AOT*
+  contribution: 大模型增强的与或树搜索做合成规划。
+  primary: false
+- paper: import-2026-natcomputsci-707ffd862df2
+  lane: data
+  label: DiffSyn
+  contribution: 扩散模型做材料合成规划。
+  primary: true
+- paper: import-2026-commschem-b10bf867c374
+  lane: synth
+  label: 多靶点合成感知优化
+  contribution: 潜空间进化优化加合成感知排序做多靶点药物发现。
+  primary: false
+- paper: import-2026-natcomputsci-73cc017b932f
+  lane: synth
+  label: TANGO
+  contribution: 直接优化约束可合成性的生成式分子设计。
+  primary: true
+- paper: import-2026-aaai-cf8047b8a214
+  lane: rxn
+  label: TRACE
+  contribution: 转化感知的图细化预测反应条件。
+  primary: false
+- paper: import-2026-iclr-31acb71e133c
+  lane: synth
+  label: 可合成空间遗传算法
+  contribution: 用遗传算法在可合成分子空间中搜索。
+  primary: false
+- paper: import-2026-iclr-95bf065b448a
+  lane: llm
+  label: 多智能体条件推理
+  contribution: 多智能体系统给出有证据的反应条件推理。
+  primary: true
+- paper: import-2026-iclr-c4d11d5d6587
+  lane: synth
+  label: SynCoGen
+  contribution: 联合建模反应与坐标生成可合成的三维分子。
+  primary: false
+- paper: import-2026-j-0a94e1dd0b-6abf71d2737a
+  lane: llm
+  label: 大模型化学策略推理
+  contribution: 大模型的化学推理支持策略感知的合成规划与机理解析。
+  primary: true
+- paper: import-2026-natsynth-49119cb27458
+  lane: data
+  label: 材料合成鸿沟
+  contribution: 讨论如何弥合计算材料设计中的合成鸿沟。
+  primary: true
+- paper: import-2026-natmachintell-5e782b723374
+  lane: rxn
+  label: RXNGraphormer 复现
+  contribution: 评估反应预训练模型的可复现性与外部适用性。
+  primary: false
+- paper: import-2026-colm-3b668caee2d6
+  lane: llm
+  label: RetroAgent
+  contribution: 大模型在结构化记忆上搜索的逆合成智能体。
+  primary: false
+- paper: import-2026-nature-64d5211e6d79
+  lane: retro
+  label: 化学家对齐逆合成
+  contribution: 集成多种归纳偏置模型，得到与化学家判断一致的逆合成。
+  primary: true
+- paper: import-2026-sdata-5a6e159050eb
+  lane: data
+  label: 不对称 Mannich 数据集
+  contribution: 整理不对称有机催化 Mannich 反应数据集。
+  primary: false
+- paper: import-2026-icml-2c32e4a1118f
+  lane: llm
+  label: Retro-Expert
+  contribution: 协作推理实现可解释的逆合成。
+  primary: false
+- paper: import-2026-icml-4232bbf490b1
+  lane: data
+  label: 反思逆合成基准
+  contribution: 指出单一标准答案不足，重新审视大模型的单步逆合成基准。
+  primary: true
+- paper: import-2026-natcomputsci-0f4f3a42a362
+  lane: rxn
+  label: 数据稀缺反应预测
+  contribution: 主动学习加几何深度学习做数据稀缺的药物化学反应预测。
+  primary: false
+- paper: import-2026-sdata-b938069b0d86
+  lane: data
+  label: 溶胶凝胶协议数据集
+  contribution: 大模型从文献挖掘溶胶凝胶合成协议与相纯度结果。
+  primary: false
+edgeNotes:
+- from: import-2026-nature-64d5211e6d79
+  to: import-2024-j-29c654efbc-8ab57ea528f2
+  tag: 对照工业工具
+  note: 化学家对齐的逆合成把 AiZynthFinder 等工具作为对照。
+- from: import-2026-j-0a94e1dd0b-6abf71d2737a
+  to: import-2024-ncomms-88dd5242ad9a
+  tag: 承接大模型合成平台
+  note: 大模型化学策略推理承接端到端合成开发平台。
+- from: import-2026-j-0a94e1dd0b-6abf71d2737a
+  to: import-2025-nature-3fa82f81f06a
+  tag: 借鉴机理预测
+  note: 大模型解析反应机理时参照电子流匹配的生成式机理预测。
+- from: import-2026-iclr-95bf065b448a
+  to: import-2026-j-0a94e1dd0b-6abf71d2737a
+  tag: 承接化学推理
+  note: 多智能体条件推理建立在大模型化学推理之上。
+- from: import-2026-icml-2c32e4a1118f
+  to: import-2026-j-0a94e1dd0b-6abf71d2737a
+  tag: 承接化学推理
+  note: Retro-Expert 的协作推理承接大模型化学策略推理。
+- from: import-2026-acl-c785f948c3b2
+  to: import-2025-icml-13dbf5a77b70
+  tag: 承接决策程序
+  note: AOT* 承接大模型增强的合成决策程序，把它与树搜索结合。
+- from: import-2026-colm-3b668caee2d6
+  to: import-2025-neurips-acf498dce49b
+  tag: 承接智能体逆合成
+  note: RetroAgent 以 Retro-R1 为智能体逆合成的前作。
+- from: import-2026-icml-4232bbf490b1
+  to: import-2025-natmachintell-c44c680b53f0
+  tag: 评测大模型合成
+  note: 基准反思以大模型加速合成的工作为评测对象之一。
+- from: import-2026-natcomputsci-73cc017b932f
+  to: import-2025-iclr-1921c7ae01b7
+  tag: 承接可合成生成
+  note: TANGO 承接 SynFlowNet，直接优化可合成性约束。
+- from: import-2026-iclr-c4d11d5d6587
+  to: import-2025-icml-160780486882
+  tag: 承接路径联合设计
+  note: SynCoGen 承接三维分子与合成路径的联合设计。
+- from: import-2025-iclr-4d4b626160d1
+  to: import-2024-neurips-4f05d68970da
+  tag: 承接 GFlowNet
+  note: 合成路径生成流在 RGFN 的 GFlowNet 框架上发展。
+- from: import-2025-iclr-1921c7ae01b7
+  to: import-2024-neurips-4f05d68970da
+  tag: 承接 GFlowNet
+  note: SynFlowNet 在 RGFN 的基础上加入合成约束。
+- from: import-2025-nature-3fa82f81f06a
+  to: import-2024-iclr-41d46a546cfd
+  tag: 同为生成式建模
+  note: 电子流匹配与 RetroBridge 都用生成模型建模反应。
+- from: import-2024-neurips-ce627972c48b
+  to: import-2024-commschem-cc64e6e34d0f
+  tag: 改进搜索
+  note: 双向合成规划以 MCTS 增强 A* 为对照，改进搜索效率。
+- from: import-2026-natcomputsci-707ffd862df2
+  to: import-2024-neurips-ec21fa775e67
+  tag: 承接无机逆合成
+  note: DiffSyn 承接检索式无机逆合成，改用扩散模型。
+- from: import-2026-sdata-b938069b0d86
+  to: import-2026-natsynth-49119cb27458
+  tag: 回应合成鸿沟
+  note: 溶胶凝胶协议数据集回应材料设计中的合成鸿沟。
+- from: import-2026-natmachintell-5e782b723374
+  to: import-2025-natmachintell-f5dc1d737639
+  tag: 复现检验
+  note: 对统一反应预训练模型做可复现性检验。

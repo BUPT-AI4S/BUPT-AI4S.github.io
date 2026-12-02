@@ -42,190 +42,58 @@ function paperRow(p, i) {
   return li;
 }
 
-/* ---------- research trend matrix (topics.html) ---------- */
-const TOPIC_COLOR = { 'self-driving-labs': 'var(--tc1)', 'virtual-cell': 'var(--tc2)', 'synthesis-optimization': 'var(--tc3)', 'drug-discovery': 'var(--tc4)' };
-const trendState = { view: 'self-driving-labs', sel: { type: 'insight', i: 0 }, paradigm: 'llm' };
-const pct = v => Math.round(v * 100) + '%';
+/* ---------- topics.html: AI4S research fields ---------- */
+const FIELD_COLOR = { 'self-driving-labs': 'var(--tc1)', 'virtual-cell': 'var(--tc2)', 'synthesis-optimization': 'var(--tc3)', 'drug-discovery': 'var(--tc4)' };
 
-function trendPaperList(trends, ids, highlight = []) {
-  const ul = node('ol', null, 'tr-papers');
-  const ordered = [...new Set([...highlight, ...ids])];
-  for (const pid of ordered.slice(0, 12)) {
-    const p = trends.papers[pid]; if (!p) continue;
-    const li = node('li'); li.append(link(p.title, paperUrl(pid)), node('span', ` ${p.venue} · ${p.year} · ${fmt(p.citations)} ${tr('次被引', 'cites')}`));
-    if (highlight.includes(pid)) li.classList.add('key');
-    ul.append(li);
-  }
-  if (ordered.length > 12) ul.append(node('li', tr(`另有 ${ordered.length - 12} 篇`, `${ordered.length - 12} more`), 'more'));
-  return ul;
-}
-
-function trendPanel(trends, names) {
-  const panel = node('aside', null, 'tr-panel'); panel.setAttribute('aria-live', 'polite');
-  const view = trendState.view, s = trendState.sel;
-  if (view === 'compare') {
-    const p = trendState.paradigm, name = names[p];
-    if (s.type === 'point') {
-      const c = trends.topics[s.topic].matrix[p][s.y], tName = topicNames[s.topic];
-      panel.append(node('span', `${tName} · ${s.y}`, 't-label'), node('h3', name), node('p', tr(`${c.n} 篇，占当年热点论文的 ${pct(c.share)}。`, `${c.n} papers, ${pct(c.share)} of that year's top papers.`), 'tr-num'));
-      if (c.note) panel.append(node('p', c.note, 'tr-note'));
-      panel.append(trendPaperList(trends, c.papers, c.highlight || []));
-    } else {
-      const ins = trends.compare.find(x => x.paradigm === p);
-      panel.append(node('span', tr('四领域对比', 'Across the four fields'), 't-label'), node('h3', name));
-      if (ins) panel.append(node('p', ins.title, 'tr-title'), node('p', ins.body, 'tr-note'));
-      panel.append(node('p', tr('点图上的点，查看某个领域某一年的论文。', 'Click a point to see the papers of one field and year.'), 't-note'));
-    }
-    return panel;
-  }
-  const t = trends.topics[view];
-  if (s.type === 'cell') {
-    const c = t.matrix[s.p][s.y];
-    panel.append(node('span', `${topicNames[view]} · ${s.y}`, 't-label'), node('h3', names[s.p]),
-      node('p', tr(`${c.n} 篇，占当年热点论文的 ${pct(c.share)}。`, `${c.n} papers, ${pct(c.share)} of that year's top papers.`), 'tr-num'));
-    if (c.note) panel.append(node('p', c.note, 'tr-note'));
-    else if (c.n) panel.append(node('p', tr('这一格没有单独的解读，下面按被引列出论文。', 'No write-up for this cell; papers are listed by citations.'), 't-note'));
-    if (c.n) panel.append(trendPaperList(trends, c.papers, c.highlight || []));
-    else panel.append(node('p', tr('这一年这个领域的热点论文里没有这类工作。', 'No top paper of this kind in this field and year.'), 't-note'));
+function fieldCard(t, evo, i) {
+  const card = node('article', null, 'f-card'); card.style.setProperty('--f', FIELD_COLOR[t.id] || 'var(--blue)');
+  const head = node('div', null, 'f-head'), title = node('div');
+  title.append(node('span', String(i + 1).padStart(2, '0'), 'f-no'), node('h2', t.zh), node('p', t.en, 'f-en'));
+  const links = node('div', null, 'f-links');
+  if (evo) links.append(link(tr('查看演化图 →', 'Evolution map →'), 'evolution.html?' + new URLSearchParams({ id: t.id }), 'f-go'));
+  else links.append(node('span', tr('演化图整理中', 'Evolution map in progress'), 'f-wip'));
+  links.append(link(tr('热点论文与团队', 'Top papers & teams'), 'topic.html?' + new URLSearchParams({ id: t.id }), 'f-alt'));
+  head.append(title, links);
+  const body = node('div', null, 'f-body'), main = node('div', null, 'f-main');
+  main.append(node('p', t.definition, 'f-def'));
+  if (evo) {
+    const now = node('div', null, 'f-now'); now.append(node('span', tr('现状', 'Where it stands'), 'f-label'), node('p', evo.summary.now)); main.append(now);
+    main.append(node('span', tr(`${evo.lanes.length} 条技术路线`, `${evo.lanes.length} research lines`), 'f-label'));
+    const ul = node('ul', null, 'f-lanes');
+    for (const l of evo.lanes) { const li = node('li'); li.append(node('strong', l.name), node('span', l.question)); ul.append(li); }
+    main.append(ul);
   } else {
-    const ins = t.insights[s.i];
-    panel.append(node('span', tr('动向', 'Trend'), 't-label'), node('h3', ins.title), node('p', ins.body, 'tr-note'), trendPaperList(trends, ins.papers, ins.papers));
+    main.append(node('span', tr(`${t.subtopics.length} 个细分方向`, `${t.subtopics.length} subtopics`), 'f-label'));
+    const chips = node('div', null, 'f-chips');
+    for (const s of t.subtopics) chips.append(link(s.zh, 'topic.html?' + new URLSearchParams({ id: t.id, sub: s.id }), 'f-chip'));
+    main.append(chips);
   }
-  return panel;
+  const side = node('div', null, 'f-side');
+  side.append(node('span', tr('每年热点论文数', 'Top papers per year'), 'f-label'));
+  const bars = node('div', null, 'f-bars'), max = Math.max(1, ...YEARS.map(y => t.byYear[y]));
+  for (const y of YEARS) { const d = node('div'), b = node('b'); b.style.height = Math.max(4, t.byYear[y] / max * 64) + 'px'; d.append(node('span', String(t.byYear[y]), 'n'), b, node('span', y)); bars.append(d); }
+  side.append(bars);
+  if (evo) side.append(node('p', tr(`演化图收录 ${evo.nodes.length} 篇论文、${evo.edges.length} 条引用`, `${evo.nodes.length} papers and ${evo.edges.length} citation links on the map`), 'f-small'));
+  body.append(main, side);
+  card.append(head, body);
+  return card;
 }
 
-function matrixView(trends, names, rerender) {
-  const t = trends.topics[trendState.view], sel = trendState.sel;
-  const lit = new Set(sel.type === 'insight' ? t.insights[sel.i].cells.map(([p, y]) => p + '|' + y) : [sel.p + '|' + sel.y]);
-  const grid = node('div', null, 'tr-grid'); grid.setAttribute('role', 'grid'); grid.setAttribute('aria-label', tr('技术范式 × 年份', 'Paradigm by year'));
-  grid.append(node('span', tr('技术范式', 'Paradigm'), 'tr-corner'), ...YEARS.map(y => node('span', `${y}（${t.totals[y]}）`, 'tr-year')), node('span', tr('三年变化', 'Change'), 'tr-year'));
-  const max = Math.max(...trends.paradigms.flatMap(p => YEARS.map(y => t.matrix[p.id][y].share)));
-  for (const p of trends.paradigms) {
-    grid.append(node('span', names[p.id], 'tr-row'));
-    for (const y of YEARS) {
-      const c = t.matrix[p.id][y], b = node('button', null, 'tr-cell' + (lit.has(p.id + '|' + y) ? ' lit' : '') + (c.note ? ' noted' : ''));
-      b.type = 'button'; b.setAttribute('aria-label', `${names[p.id]} ${y}：${c.n} 篇，${pct(c.share)}`);
-      const dot = node('i'); const size = c.n ? 10 + Math.sqrt(c.share / max) * 40 : 0; dot.style.width = dot.style.height = size + 'px'; dot.style.background = TOPIC_COLOR[trendState.view];
-      b.append(dot, node('span', c.n ? `${c.n} · ${pct(c.share)}` : '—'));
-      b.addEventListener('click', () => { trendState.sel = { type: 'cell', p: p.id, y }; rerender(); });
-      grid.append(b);
-    }
-    const d = t.matrix[p.id]['2026'].share - t.matrix[p.id]['2024'].share;
-    grid.append(node('span', Math.abs(d) < 0.05 ? tr('持平', 'Flat') : (d > 0 ? '↑ ' : '↓ ') + Math.abs(Math.round(d * 100)) + tr(' 个百分点', ' pts'), 'tr-delta ' + (Math.abs(d) < 0.05 ? 'flat' : d > 0 ? 'up' : 'down')));
-  }
-  return grid;
-}
-
-function compareView(trends, names, rerender) {
-  const p = trendState.paradigm, ns = 'http://www.w3.org/2000/svg';
-  const el = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-  const box = node('div', null, 'tr-compare');
-  const chips = node('div', null, 't-chips');
-  for (const x of trends.paradigms) {
-    const b = node('button', names[x.id], 't-chip' + (x.id === p ? ' on' : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(x.id === p));
-    b.addEventListener('click', () => { trendState.paradigm = x.id; trendState.sel = { type: 'paradigm' }; rerender(); }); chips.append(b);
-  }
-  const W = 560, H = 300, L = 46, R = 130, T = 20, B = 36;
-  const topics = Object.keys(trends.topics), maxShare = Math.max(0.1, ...topics.flatMap(t => YEARS.map(y => trends.topics[t].matrix[p][y].share)));
-  const top = Math.ceil(maxShare * 20) / 20, xOf = i => L + i * (W - L - R) / 2, yOf = v => T + (1 - v / top) * (H - T - B);
-  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, style: 'width:100%;height:auto;max-width:640px', role: 'group', 'aria-label': names[p] });
-  for (let k = 0; k <= 5; k++) {
-    const v = top * k / 5, y = yOf(v);
-    svg.append(el('line', { x1: L, x2: W - R, y1: y, y2: y, class: 'tr-gridline' }));
-    const tx = el('text', { x: L - 8, y: y + 4, 'text-anchor': 'end', class: 'tr-axis' }); tx.textContent = Math.round(v * 100) + '%'; svg.append(tx);
-  }
-  YEARS.forEach((y, i) => { const tx = el('text', { x: xOf(i), y: H - 12, 'text-anchor': 'middle', class: 'tr-axis' }); tx.textContent = y; svg.append(tx); });
-  // End labels: keep them at least 15px apart so converging lines stay readable.
-  const ends = topics.map(t => ({ t, y: yOf(trends.topics[t].matrix[p]['2026'].share) })).sort((a, b) => a.y - b.y);
-  for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 15);
-  const endY = Object.fromEntries(ends.map(e => [e.t, e.y]));
-  for (const t of topics) {
-    const pts = YEARS.map((y, i) => [xOf(i), yOf(trends.topics[t].matrix[p][y].share)]);
-    svg.append(el('polyline', { points: pts.map(q => q.join(',')).join(' '), class: 'tr-line', stroke: TOPIC_COLOR[t] }));
-    const end = el('text', { x: pts[2][0] + 12, y: endY[t] + 4, class: 'tr-end', fill: TOPIC_COLOR[t] }); end.textContent = topicNames[t]; svg.append(end);
-    YEARS.forEach((y, i) => {
-      const c = trends.topics[t].matrix[p][y], on = trendState.sel.type === 'point' && trendState.sel.topic === t && trendState.sel.y === y;
-      const g = el('g', { class: 'tr-point' + (on ? ' on' : ''), tabindex: 0, role: 'button', 'aria-label': `${topicNames[t]} ${y}：${c.n} 篇，${pct(c.share)}` });
-      g.append(el('circle', { cx: pts[i][0], cy: pts[i][1], r: on ? 8 : 6, fill: TOPIC_COLOR[t] }));
-      const pick = () => { trendState.sel = { type: 'point', topic: t, y }; rerender(); };
-      g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-      svg.append(g);
-    });
-  }
-  const cards = node('div', null, 'tr-insights');
-  for (const ins of trends.compare) {
-    const b = node('button', null, 'tr-insight' + (ins.paradigm === p ? ' on' : '')); b.type = 'button';
-    b.append(node('strong', ins.title));
-    b.addEventListener('click', () => { trendState.paradigm = ins.paradigm; trendState.sel = { type: 'paradigm' }; rerender(); });
-    cards.append(b);
-  }
-  box.append(cards, chips, svg);
-  return box;
-}
-
-let topicNames = {};
-function trendSection(trends, index) {
-  topicNames = Object.fromEntries(index.topics.map(t => [t.id, t.zh]));
-  const names = Object.fromEntries(trends.paradigms.map(p => [p.id, tr(p.zh, p.en)]));
-  const sec = node('section', null, 'tr-section');
-  const rerender = () => sec.replaceChildren(...build());
-  const build = () => {
-    const head = node('div', null, 't-section-head');
-    const title = node('div'); title.append(node('h2', tr('四个领域的研究动向', 'Research trends in the four fields')),
-      node('p', tr('每篇热点论文按主要技术范式归类，气泡大小表示该范式在当年热点论文中的占比。点格子、动向或折线上的点查看解读和论文。', 'Each top paper is classed by its main paradigm; bubble size is that paradigm\'s share of the year\'s top papers. Click a cell, a trend or a point for the write-up and papers.'), 't-note'));
-    head.append(title, node('span', trends.reviewed ? tr('已人工审核', 'Reviewed') : tr(`AI 归纳 · 待人工审核（${trends.drafted}）`, 'AI draft · not yet reviewed'), 't-badge' + (trends.reviewed ? ' ok' : '')));
-    const tabs = seg([...index.topics.map(t => [t.id, t.zh]), ['compare', tr('四领域对比', 'Compare')]], trendState.view, v => {
-      trendState.view = v; trendState.sel = v === 'compare' ? { type: 'paradigm' } : { type: 'insight', i: 0 }; rerender();
-    }, tr('领域', 'Field'));
-    const parts = [head, tabs];
-    if (trendState.view === 'compare') {
-      const body = node('div', null, 'tr-body'); body.append(compareView(trends, names, rerender), trendPanel(trends, names)); parts.push(body);
-    } else {
-      const t = trends.topics[trendState.view];
-      parts.push(node('p', t.headline, 'tr-headline'));
-      const cards = node('div', null, 'tr-insights');
-      t.insights.forEach((ins, i) => {
-        const b = node('button', null, 'tr-insight' + (trendState.sel.type === 'insight' && trendState.sel.i === i ? ' on' : '')); b.type = 'button';
-        b.append(node('strong', ins.title));
-        b.addEventListener('click', () => { trendState.sel = { type: 'insight', i }; rerender(); });
-        cards.append(b);
-      });
-      const body = node('div', null, 'tr-body'); body.append(matrixView(trends, names, rerender), trendPanel(trends, names));
-      parts.push(cards, body);
-    }
-    parts.push(node('p', tr(`方法：${trends.method}`, 'Method: papers were screened and classed by Claude reading titles, and the trends were written from them; not yet reviewed by people.'), 't-note'));
-    return parts;
-  };
-  rerender();
-  return sec;
-}
-
-/* ---------- topics.html ---------- */
 async function overview() {
-  const [index, trends, evo] = await Promise.all([read('data/topics/index.json'), read('data/topics/trends.json'), read('data/evolution/index.json').catch(() => ({ topics: [] }))]);
+  const index = await read('data/topics/index.json');
+  const built = (await read('data/evolution/index.json').catch(() => ({ topics: [] }))).topics;
+  const maps = Object.fromEntries(await Promise.all(index.topics.filter(t => built.includes(t.id))
+    .map(async t => [t.id, await read(`data/evolution/${t.id}.json`).catch(() => null)])));
   const render = () => {
-    document.title = tr('分主题 · AI4S', 'Topics · AI4S');
+    document.title = tr('AI4S 研究领域 · AI4S', 'AI4S research fields · AI4S');
     const head = node('header', null, 't-head'), h = node('div');
-    h.append(node('h1', tr('分主题热点', 'Topics')), node('p', tr('按主题和细分方向，查看 2024–2026 年每年的热点论文和热点团队，以及各方向的现状与演进。',
-      'Top-cited papers and teams for each year from 2024 to 2026, by topic and subtopic, with the state and evolution of each field.')));
+    h.append(node('h1', tr('AI4S 研究领域', 'AI4S research fields')), node('p', tr('AI for Science 目前的几个主要研究领域。点「查看演化图」，看每个领域 2024–2026 年的技术路线和关键论文。',
+      'The main research fields of AI for Science. Open a field\'s evolution map to see its research lines and key papers from 2024 to 2026.')));
     head.append(h, link(tr('团队排名 →', 'Team ranking →'), 'teams.html', 't-link'));
-    const cards = node('div', null, 't-cards');
-    for (const t of index.topics) {
-      const card = node('article', null, 't-card');
-      const h2 = node('h2'); h2.append(link(t.zh, 'topic.html?' + new URLSearchParams({ id: t.id })));
-      const chips = node('div', null, 't-chips');
-      for (const s of t.subtopics) chips.append(link(s.zh, 'topic.html?' + new URLSearchParams({ id: t.id, sub: s.id }), 't-chip'));
-      const bars = node('div', null, 't-bars'), max = Math.max(1, ...YEARS.map(y => t.byYear[y]));
-      for (const y of YEARS) { const d = node('div'), b = node('b'); b.style.height = Math.max(3, t.byYear[y] / max * 40) + 'px'; d.append(node('span', String(t.byYear[y])), b, node('span', y)); bars.append(d); }
-      card.append(h2, node('p', t.definition, 'def'), node('span', tr(`${t.subtopics.length} 个细分方向`, `${t.subtopics.length} subtopics`), 't-label'), chips,
-        node('span', tr('每年判别确认的热点候选论文数', 'Screened top papers per year'), 't-label'), bars);
-      if (evo.topics.includes(t.id)) card.append(link(tr('查看演化图：技术路线与发展主干 →', 'Evolution map: research lines and main path →'), 'evolution.html?' + new URLSearchParams({ id: t.id }), 't-link'));
-      const top = t.top['2026'] || t.top['2025'];
-      if (top) { const p = node('p', tr('近期被引最高：', 'Most cited recently: '), 'top'); p.append(link(top.title, paperUrl(top.id)), ` （${top.year} · ${fmt(top.citations)}）`); card.append(p); }
-      cards.append(card);
-    }
-    $('t-content').replaceChildren(crumbs([tr('热点论文', 'Top cited'), 'papers.html?tab=hot'], tr('分主题', 'Topics')), head, trendSection(trends, index),
-      node('h2', tr('四个领域', 'The four fields')), cards);
+    const list = node('div', null, 'f-list');
+    index.topics.forEach((t, i) => list.append(fieldCard(t, maps[t.id], i)));
+    $('t-content').replaceChildren(crumbs([tr('热点论文', 'Top cited'), 'papers.html?tab=hot'], tr('研究领域', 'Fields')), head, list,
+      node('p', tr('说明：现状和技术路线由 Claude 根据本站收录的热点论文起草，尚未人工审核；论文数为每年经判别确认的热点候选论文。', 'Note: summaries and research lines were drafted by Claude from the top papers in this collection and are not yet reviewed; counts are screened top papers per year.'), 't-foot'));
   };
   render();
   document.addEventListener('ai4s-language-change', render);

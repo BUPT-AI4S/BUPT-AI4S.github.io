@@ -174,6 +174,56 @@ function drawMap() {
   return scroller;
 }
 
+// Standalone SVG of the map as drawn: computed colours and fonts are written onto each element
+// (CSS variables do not resolve outside the site) and the lane-name column is drawn on the left.
+const STYLE_PROPS = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'stroke-opacity', 'opacity', 'font-size', 'font-weight', 'text-decoration'];
+function exportSvg() {
+  const live = document.querySelector('.ev-map svg'); if (!live) return;
+  const NAMES = 210, W = layout.width, H = layout.height, cs = getComputedStyle(document.querySelector('.ev-map'));
+  const font = getComputedStyle(document.body).fontFamily + ', "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+  const copy = live.cloneNode(true);
+  const src = [live, ...live.querySelectorAll('*')], dst = [copy, ...copy.querySelectorAll('*')];
+  src.forEach((el, i) => {
+    const c = getComputedStyle(el), out = dst[i];
+    out.removeAttribute('class'); out.removeAttribute('tabindex'); out.removeAttribute('role');
+    if (i === 0) return;
+    for (const a of [...out.attributes]) if (a.value.includes('var(')) out.removeAttribute(a.name);
+    out.setAttribute('style', STYLE_PROPS.map(k => `${k}:${c.getPropertyValue(k)}`).join(';'));
+  });
+  copy.querySelectorAll('title').forEach(t => t.remove());
+  dst.forEach((el, i) => { if (src[i].classList?.contains('ev-hit')) el.remove(); });
+  const svg = svgEl('svg', { xmlns: 'http://www.w3.org/2000/svg', viewBox: `0 0 ${W + NAMES} ${H}`, width: W + NAMES, height: H, 'font-family': font });
+  svg.append(svgEl('rect', { x: 0, y: 0, width: W + NAMES, height: H, fill: cs.backgroundColor }));
+  const map = svgEl('g', { transform: `translate(${NAMES} 0)` }); map.append(...copy.childNodes); svg.append(map);
+  // Lane-name column, wrapped by measured width.
+  const ctx = document.createElement('canvas').getContext('2d');
+  const wrap = (text, size, weight, max) => {
+    ctx.font = `${weight} ${size}px ${font}`; const lines = []; let line = '';
+    for (const ch of text) { if (line && ctx.measureText(line + ch).width > max) { lines.push(line); line = ''; } line += ch; }
+    return line ? [...lines, line] : lines;
+  };
+  const text = cs.color, muted = getComputedStyle(document.querySelector('.ev-name-tag span') || document.body).color;
+  const stroke = getComputedStyle(document.querySelector('.ev-names')).borderRightColor;
+  const band = getComputedStyle(document.querySelector('.ev-lane.alt') || live).fill;
+  const col = svgEl('g', {});
+  col.append(svgEl('line', { x1: NAMES - 0.5, x2: NAMES - 0.5, y1: 0, y2: H, stroke, 'stroke-width': 1 }));
+  for (const { lane, li, y, h } of layout.lanes) {
+    const color = getComputedStyle(document.querySelector('.ev-map')).getPropertyValue(LANE_COLOR[li].slice(4, -1)).trim();
+    if (li % 2) col.append(svgEl('rect', { x: 0, y, width: NAMES - 1, height: h, fill: band }));
+    col.append(svgEl('rect', { x: 0, y, width: 5, height: h, fill: color }));
+    const name = wrap(lane.name, 15, 700, NAMES - 34), q = wrap(lane.question, 12, 400, NAMES - 34);
+    const total = name.length * 19 + 6 + q.length * 17;
+    let ty = y + (h - total) / 2 + 14;
+    for (const l of name) { const t = svgEl('text', { x: 18, y: ty, fill: text, 'font-size': 15, 'font-weight': 700 }); t.textContent = l; col.append(t); ty += 19; }
+    ty += 4;
+    for (const l of q) { const t = svgEl('text', { x: 18, y: ty, fill: muted, 'font-size': 12 }); t.textContent = l; col.append(t); ty += 17; }
+  }
+  svg.append(col);
+  const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${data.topic}-evolution.svg`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 function paperItem(n, extra) {
   const li = node('li'); const b = node('button', n.label, 'ev-jump'); b.type = 'button'; b.addEventListener('click', () => select({ type: 'paper', id: n.id }));
   li.append(b, node('span', ` ${n.year} · ${fmt(n.citations)} ${tr('次被引', 'cites')}`));
@@ -286,7 +336,8 @@ function render() {
     const b = node('button', label); b.type = 'button'; b.setAttribute('aria-pressed', String(zoom === z));
     b.addEventListener('click', () => { zoom = z; render(); }); zoomBox.append(b);
   }
-  tools.append(toggle, reset, zoomBox, legend);
+  const save = node('button', tr('导出 SVG', 'Export SVG'), 't-more'); save.type = 'button'; save.addEventListener('click', exportSvg);
+  tools.append(toggle, reset, zoomBox, save, legend);
   const prev = document.querySelector('.ev-map'), keep = prev ? [prev.scrollLeft, prev.scrollTop] : null;
   const picked = node('p', null, 'ev-picked');
   const pickedName = sel.type === 'paper' ? byId.get(sel.id).label : sel.type === 'lane' ? data.lanes.find(l => l.id === sel.id).name
