@@ -58,3 +58,6 @@ html[data-theme="light"] .hot-podium { border-top-color:var(--rank-accent); }
 .hot-note { flex-basis:100%; color:var(--muted); font-size:.8125rem; line-height:1.6; margin:0; }
 .hot-note strong { color:var(--text); font-weight:600; }
 .hot-citations small { display:block; color:var(--muted); font-size:.75rem; }
+.hot-lead { color:var(--soft); font-size:.8125rem; margin:0; }
+.hot-lead-role { display:inline-block; color:var(--hot-ink); background:var(--hot-wash); border-radius:4px; padding:0 6px; font-size:.75rem; margin-inline-end:2px; }
+.hot-footnote { color:var(--muted); font-size:.8125rem; line-height:1.6; margin:28px 0 0; max-width:70ch; }

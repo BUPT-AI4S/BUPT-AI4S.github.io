@@ -59,6 +59,23 @@ test('published ranking files are consistent with the manifest', async () => {
         }
       }
     }
+    const tagFile = await read(`data/paper-rankings/${year}-tags.json`);
+    assert.equal(tagFile.year, year);
+    for (const [tag, info] of Object.entries(tagFile.tags)) {
+      assert.ok(info.n >= 30 && info.total.length <= 40 && info.total.length === info.monthly.length, `${year}: tag ${tag}`);
+      for (const id of [...info.total, ...info.monthly]) {
+        const entry = data.entries[id] || tagFile.entries[id];
+        assert.ok(entry, `${year}: tag ${tag} lists ${id} without an entry`);
+        assert.ok(entry.tags.includes(tag), `${year}: ${id} is not tagged ${tag}`);
+        assert.equal(entry.citations, counts[id]);
+      }
+      const totals = info.total.map(id => (data.entries[id] || tagFile.entries[id]).citations);
+      assert.deepEqual(totals, [...totals].sort((a, b) => b - a));
+    }
+    for (const entry of [...Object.values(data.entries), ...Object.values(tagFile.entries)]) {
+      assert.ok(Array.isArray(entry.disciplines));
+      if (entry.lead) assert.ok(entry.lead.name && ['corresponding', 'last'].includes(entry.lead.role));
+    }
     const totals = data.rankings.all.map(id => data.entries[id].citations);
     assert.deepEqual(totals, [...totals].sort((a, b) => b - a));
     const monthly = data.rankingsMonthly.all.map(id => data.entries[id].monthly);

@@ -257,15 +257,22 @@ python tools/build_paper_index.py --site
 
 - `index.json`：已发布的年份；
 - `<年>.json`：该年按被引总数和月均被引排出的榜单（全部学科以及每个学科各前 100 篇），带快照时间 `retrievedAt`；
+- `<年>-tags.json`：每个标签单独的榜单（该年有被引数据的论文满 30 篇的标签，各取前 40 篇），选标签时在后台加载；
 - `citations-<年>.json`：该年所有匹配到 OpenAlex 的论文 ID → 被引数，供「全部论文」页按被引排序。
 
 这些文件**不在 CI 里生成**，要人工更新并提交。建议**每月更新一次**，页面会显示「引用数据截至」的日期。
 
 1. 更新本地 `ai4s-crawler` 检出（`git pull`），并运行 `python tools/build_paper_index.py`，生成按年份分片的目录。
-2. 按 DOI 批量查询 OpenAlex。DOI 依次取自站点记录、crawler 中同链接或同标题同年份的记录，或由 arXiv 号推出。结果缓存在 `.tmp/openalex/`，中断后重跑会从断点继续；接近 OpenAlex 每日免费额度时会自动停下。
+2. 查询 OpenAlex。先按 DOI 批量查，DOI 依次取自站点记录、crawler 中同链接或同标题同年份的记录，或由 arXiv 号推出；剩下的按标题查，每次 20 个标题，只接受规范化后完全相同、年份相差不超过一年的结果。结果缓存在 `.tmp/openalex/`，中断后重跑会从断点继续；接近每日额度时会自动停下。设置环境变量 `OPENALEX_API_KEY` 可使用自己的额度（key 不要提交进仓库）。
 
    ```sh
    python tools/fetch_openalex_citations.py --year 2026 --crawler ../tmp-crawler-check --out .tmp/openalex/citations-2026.json
+   ```
+
+   再抓作者和机构，写到快照旁边的 `authorships-<年>.json`，生成榜单时会自动读取。每篇论文的负责人取通讯作者，有多位时取排在最后的一位，没有标记时取末位作者：
+
+   ```sh
+   python tools/fetch_openalex_authorships.py .tmp/openalex/citations-2026.json
    ```
 
 3. 生成榜单。只传要更新的年份即可，其他年份会保留：
@@ -276,4 +283,4 @@ python tools/build_paper_index.py --site
 
 4. 运行 `node --test tests/paper-rankings.test.mjs`，然后提交 `data/paper-rankings/`。
 
-口径：热度主指标是 OpenAlex `cited_by_count`。月均被引 = 被引数 ÷ 发表至快照的月数（不足 1 个月按 1 个月算）。只有月份的日期按 15 日计，只有年份的按 7 月 1 日计。没有 DOI 的论文暂不计入榜单，页面会注明覆盖范围。2024 年快照为 2026-11-26 抓取，2025、2026 年为 2026-12-01 抓取。
+口径：热度主指标是 OpenAlex `cited_by_count`。月均被引 = 被引数 ÷ 发表至快照的月数（不足 1 个月按 1 个月算）。只有月份的日期按 15 日计，只有年份的按 7 月 1 日计。页面底部注明被引次数和作者信息来自 OpenAlex，属于不完全统计。当前三年快照均为 2026-12-02 抓取，覆盖率约 98%–99%。
