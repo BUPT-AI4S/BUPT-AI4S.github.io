@@ -1,0 +1,29 @@
+# 展开页草稿：AI 根据库内论文起草，未经人工审核。审核后把 reviewed 改为 true。
+reviewed: false
+drafted: 2026-12-02
+status: >-
+  生物分子结构预测已从单链蛋白扩展到蛋白—核酸、蛋白—配体等复合物的「共折叠」预测，成为药物发现的基础工具。
+  当前的重点是：构象系综与动态结构、与冷冻电镜等实验数据结合，以及共折叠模型在新靶点、新配体上的泛化能力。
+background: >-
+  AlphaFold 2 在 2020–2021 年把单链蛋白结构预测推进到接近实验精度，RoseTTAFold 等方法随后跟进，2024 年诺贝尔化学奖授予了相关工作。
+timeline:
+- when: 2024
+  title: 复合物共折叠
+  body: AlphaFold 3 把预测扩展到蛋白与核酸、小分子等多种生物分子的复合物；RoseTTAFoldNA、状态特异的蛋白—配体复合物生成模型同期发表，OpenFold 复现并分析了 AlphaFold 2 的学习机制。
+  papers: [import-2024-nature-387c7d1b7e7c, import-2024-nmeth-88cb79546116, import-2024-natmachintell-34694dd70cc3, import-2024-nmeth-b9a070880512]
+- when: 2024
+  title: 从单一结构到构象系综
+  body: 结合流匹配生成蛋白构象系综，用于刻画蛋白质的柔性和多种状态。
+  papers: [import-2024-icml-77b7f8c10f4e]
+- when: 2025
+  title: 结合实验数据与动态结构
+  body: 实验数据引导的结构推断、结合冷冻电镜数据的多尺度预测、温度依赖的结构系综生成，以及对 pLDDT 含义的重新评估。
+  papers: [import-2025-icml-478db44afc9c, import-2025-neurips-4918b0d77710, import-2025-commschem-502f9ffd37a9, import-2025-j-9482c5d5bf-6881890087c6]
+- when: 2026
+  title: 泛化评估与结构解析
+  body: 系统评估共折叠方法在蛋白—配体复合物上的泛化能力；预训练结构模型被用作实验结构测定的先验，并扩展到无序蛋白和 RNA 三维结构。
+  papers: [import-2026-nsmb-87bc58e01bb1, import-2026-nmeth-0102072a4f9e, import-2026-ncomms-3dbf06f0cabd, import-2026-natmachintell-6388a78016ef]
+open:
+- 共折叠模型对训练集中少见的靶点和配体泛化不足，可能依赖记忆。
+- 构象变化、别构效应和动态过程的预测仍不成熟。
+- 预测置信度与实际误差的对应关系需要更谨慎的解读。

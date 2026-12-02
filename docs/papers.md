@@ -292,3 +292,11 @@ python tools/build_paper_index.py --site
 - `data/people.yml`：人物名单。以 OpenAlex 作者 ID 为准；同一个人被拆成多个 ID 时，把这些 ID 都列上，构建时会合并。
 - `data/people/<slug>.notes.yml`：研究谱系，包括研究线、每篇论文一句话说明它解决了什么问题，以及论文之间的关系（延续、换对象、用到、对比）。AI 起草，人工审核后把 `reviewed` 改为 `true`，页面上的「待人工审核」标记会变成「已人工审核」。
 - 生成：先按上一节抓好引用快照和作者数据，再运行 `python tools/build_people.py`，然后提交 `data/people/`。谱系里引用的论文如果不属于这个人，构建会报错。
+
+### 分主题热点与团队排名
+
+- `topics.html`：四个主题的总览。`topic.html?id=<主题>`：热点工作页，可以按年份切换，用气泡图选择细分方向，显示该方向当年被引前 10 的论文，以及该主题当年的热点团队。`topic-detail.html?id=<细分方向>`：展开页，包括现状、演进时间线、三年热点对比和开放问题。
+- `teams.html`：团队排名。可以选择年份（或三年合计）和范围（全部论文或某个主题），按负责人或按机构排名。负责人取通讯作者，没有标记时取末位作者；排序先看热点论文数，再看被引总数。
+- 论文归类分三步：`data/topics.yml` 关键词召回 → 人工或 AI 逐条判别，结果写入 `data/topic-assignments.json`（`include` / `exclude`）→ 只有 `include` 的论文进入热点列表。当前的判别由 Claude 在会话中阅读标题完成，`reviewed: false`，需要人工复核。
+- 展开页正文写在 `data/topic-notes/<细分方向>.yml`，时间线只引用本站收录的论文 ID。AI 起草，人工审核后把 `reviewed` 改为 `true`。
+- 生成：先按「年度热点论文与引用快照」一节更新引用快照和作者数据，再运行 `python tools/build_topics.py`，然后提交 `data/topics/` 和 `data/team-rankings.json`。

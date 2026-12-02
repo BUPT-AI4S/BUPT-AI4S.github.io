@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-title-zh="团队排名 · AI4S" data-title-en="Team ranking · AI4S" data-desc-zh="按年度和主题统计的 AI4S 热点团队排名。" data-desc-en="AI4S teams ranked by top-cited papers, by year and topic.">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>团队排名 · AI4S</title><meta name="description" content="按年度和主题统计的 AI4S 热点团队排名。"><link rel="icon" href="static/images/favicon.svg"><link rel="stylesheet" href="static/css/index.css?v=20261008-nav"><link rel="stylesheet" href="static/css/catalog.css?v=20261031-topics"><link rel="stylesheet" href="static/css/topics.css?v=20261202-topics">
+<script>try { const t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('ai4s-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch {}</script>
+</head>
+<body class="catalog-page topic-page" data-page="teams"><a class="skip-link" href="#t-main"><span class="lang-zh">跳到正文</span><span class="lang-en">Skip to content</span></a>
+<header class="catalog-header nav"><div class="catalog-header-inner">
+<a class="catalog-brand" href="index.html" aria-label="AI4S 课程主页"><img src="static/images/favicon.svg" alt=""><span><strong><span class="lang-zh">AI4S <span class="catalog-brand-section">团队排名</span></span><span class="lang-en">AI4S <span class="catalog-brand-section">Teams</span></span></strong></span></a>
+<div class="catalog-header-actions"><a class="catalog-home-link" href="papers.html?tab=hot"><span aria-hidden="true">← </span><span class="lang-zh">热点论文</span><span class="lang-en">Top cited</span></a><a href="topics.html"><span class="lang-zh">分主题</span><span class="lang-en">Topics</span></a><a href="teams.html"><span class="lang-zh">团队排名</span><span class="lang-en">Teams</span></a><button class="theme-toggle" type="button" aria-label="切换到夜间模式"><svg class="theme-to-dark" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg><svg class="theme-to-light" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="lang-toggle" type="button" aria-label="切换到英文">EN</button></div>
+</div></header>
+<main class="t-shell" id="t-main">
+<p id="t-status" role="status"></p>
+<div id="t-content" class="t-shell-inner" hidden></div>
+</main>
+<noscript><p>请启用 JavaScript 查看本页。 / Enable JavaScript to view this page.</p></noscript>
+<script src="static/js/index.js"></script><script type="module" src="static/js/teams.mjs?v=20261202-topics"></script>
+</body></html>
