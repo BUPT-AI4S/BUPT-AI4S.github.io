@@ -10,7 +10,7 @@ const LANE_COLOR = ['var(--ev1)', 'var(--ev2)', 'var(--ev3)', 'var(--ev4)', 'var
 const KIND = { builds: ['承接', 'Builds on'], review: ['综述归纳', 'Review'], evaluate: ['评测对照', 'Evaluation'] };
 const ROLE = { corresponding: ['通讯作者', 'Corresponding'], last: ['末位作者', 'Last author'] };
 
-let data, byId, laneIndex, sel = { type: 'overview' }, onlyMain = false, layout, zoom = 'fit';
+let data, byId, laneIndex, sel = { type: 'overview' }, edgeMode = 'key', layout, zoom = 'fit';
 // 'fit' scales the map to the page width (the lane column takes 150px).
 const scale = () => zoom === 'fit' ? Math.max(0.4, Math.min(1, ((document.querySelector('.t-shell')?.clientWidth || 1200) - 154) / layout.width)) : zoom;
 
@@ -80,6 +80,7 @@ function drawMap() {
     m.append(svgEl('path', { d: 'M 0 1 L 9 5 L 0 9 z', class: 'ev-arrowhead ' + cls })); defs.append(m);
   }
   svg.append(defs);
+  svg.addEventListener('click', ev => { if (ev.target === svg || ev.target.classList.contains('ev-lane')) { if (sel.type !== 'overview') select({ type: 'overview' }); } });
   for (const { lane, li, y, h } of L.lanes) svg.append(svgEl('rect', { x: 0, y, width: W, height: h, class: 'ev-lane' + (li % 2 ? ' alt' : '') + (sel.type === 'lane' && sel.id === lane.id ? ' on' : '') }));
   for (const yr of ['2024', '2025', '2026', '2027']) {
     for (const q of (yr === '2027' ? ['01'] : ['01', '04', '07', '10'])) {
@@ -98,7 +99,9 @@ function drawMap() {
   // Spread vertical segments that would otherwise sit on top of each other.
   const used = new Map(), pending = [];
   data.edges.map((e, i) => ({ e, i })).sort((a, b) => Number(a.e.main) - Number(b.e.main)).forEach(({ e, i }) => {
-    if (onlyMain && !e.main) return;
+    const touchesFocus = focus && (e.from === focus || e.to === focus);
+    // Key mode: main path and annotated links, plus every link of the selected paper.
+    if (!(e.main || touchesFocus || (sel.type === 'edge' && sel.i === i) || edgeMode === 'all' || (edgeMode === 'key' && e.tag))) return;
     const cited = L.pos.get(e.to), citing = L.pos.get(e.from);
     const key = Math.round((cited.x + cited.w + citing.x) / 2 / 6);
     const k = used.get(key) || 0; used.set(key, k + 1);
@@ -113,7 +116,7 @@ function drawMap() {
     g.append(svgEl('path', { d, class: 'ev-ink ' + cls, 'marker-end': `url(#${e.main ? 'ev-arrow-main' : e.kind === 'builds' ? 'ev-arrow' : 'ev-arrow-' + e.kind})` }));
     g.append(svgEl('path', { d, class: 'ev-hit' }));
     const title = svgEl('title', {}); title.textContent = `${KIND[e.kind][0]}：${byId.get(e.to).label} → ${byId.get(e.from).label}${e.note ? '。' + e.note : ''}`; g.append(title);
-    g.addEventListener('click', () => select({ type: 'edge', i }));
+    g.addEventListener('click', ev => select({ type: 'edge', i, at: mapPoint(ev) }));
     (e.main ? ink : casing).append(g);
     if (e.tag && !washed) pending.push({ e, i, segs, force: touches || chosen });
   });
@@ -131,14 +134,14 @@ function drawMap() {
       const lg = svgEl('g', { class: 'ev-edge-label' + (e.main ? ' main' : ''), role: 'button', tabindex: -1 });
       lg.append(svgEl('rect', { x: lx - tw / 2, y: ly - 10, width: tw, height: 20, rx: 10 }));
       const t = svgEl('text', { x: lx, y: ly + 4, 'text-anchor': 'middle' }); t.textContent = text; lg.append(t);
-      lg.addEventListener('click', () => select({ type: 'edge', i }));
+      lg.addEventListener('click', ev => select({ type: 'edge', i, at: mapPoint(ev) }));
       labels.append(lg);
     }
   }
   svg.append(casing, ink);
   for (const n of data.nodes) {
     const p = L.pos.get(n.id), color = LANE_COLOR[p.li];
-    const washed = (focus && n.id !== focus && !near.has(n.id)) || (laneFocus && n.lane !== laneFocus) || (onlyMain && !mainNodes.has(n.id));
+    const washed = (focus && n.id !== focus && !near.has(n.id)) || (laneFocus && n.lane !== laneFocus) || (edgeMode === 'main' && !focus && !mainNodes.has(n.id));
     const g = svgEl('g', { class: 'ev-paper' + (n.primary ? ' primary' : ' minor') + (n.id === focus ? ' chosen' : '') + (near.has(n.id) ? ' near' : '') + (washed ? ' washed' : '') + (mainNodes.has(n.id) ? ' main' : ''), tabindex: 0, role: 'button', 'aria-label': `${n.label}，${n.date}，${n.citations} 次被引` });
     g.append(svgEl('rect', { x: p.x, y: p.y, width: p.w, height: p.h, rx: n.primary ? 7 : 6, class: 'ev-box', stroke: color }));
     if (n.primary) {
@@ -166,6 +169,8 @@ function drawMap() {
     names.append(b);
   }
   const scroller = node('div', null, 'ev-map'); scroller.append(names, svg);
+  const pop = popover(zoom);
+  if (pop) scroller.append(pop);
   return scroller;
 }
 
@@ -176,9 +181,46 @@ function paperItem(n, extra) {
   return li;
 }
 
-function panel() {
-  const box = node('aside', null, 'ev-panel'); box.setAttribute('aria-live', 'polite');
+function mapPoint(ev) {
+  const r = document.querySelector('.ev-map svg').getBoundingClientRect(), z = r.width / layout.width;
+  return [(ev.clientX - r.left) / z, (ev.clientY - r.top) / z];
+}
+
+// Details next to what was clicked: right of a paper card when there is room, otherwise left.
+function popover(z) {
+  if (sel.type === 'overview') return null;
+  const box = details(true);
+  const W = 360, namesW = 150, contentW = namesW + layout.width * z, contentH = layout.height * z;
+  let left, top;
   if (sel.type === 'paper') {
+    const p = layout.pos.get(sel.id);
+    left = namesW + (p.x + p.w) * z + 14;
+    if (left + W > contentW - 8) left = namesW + p.x * z - W - 14;
+    top = p.y * z - 8;
+  } else if (sel.type === 'lane') {
+    const ln = layout.lanes.find(l => l.lane.id === sel.id);
+    left = namesW + 12; top = ln.y * z + 8;
+  } else {
+    const [x, y] = sel.at || [layout.width / 2, layout.height / 2];
+    left = namesW + x * z + 14; top = y * z - 20;
+    if (left + W > contentW - 8) left = namesW + x * z - W - 14;
+  }
+  box.style.left = Math.max(namesW + 6, left) + 'px';
+  box.style.top = Math.max(6, Math.min(top, contentH - 120)) + 'px';
+  box.style.width = W + 'px';
+  return box;
+}
+
+function panel() { return details(false); }
+
+function details(asPopover) {
+  const box = node('aside', null, asPopover ? 'ev-pop' : 'ev-panel'); box.setAttribute('aria-live', 'polite');
+  if (asPopover) {
+    const close = node('button', '×', 'ev-close'); close.type = 'button'; close.setAttribute('aria-label', tr('关闭', 'Close'));
+    close.addEventListener('click', () => select({ type: 'overview' })); box.append(close);
+  }
+  const which = asPopover ? sel.type : 'overview';
+  if (which === 'paper') {
     const n = byId.get(sel.id), lane = data.lanes.find(l => l.id === n.lane);
     const kind = node('span', lane.name, 't-label'); kind.style.color = LANE_COLOR[laneIndex.get(lane.id)];
     box.append(kind, node('h3', n.label), link(n.title, paperUrl(n.id), 'ev-title'),
@@ -192,7 +234,7 @@ function panel() {
     if (out.length) { box.append(node('span', tr(`它引用了图中 ${out.length} 篇`, `Cites ${out.length} on the map`), 't-label')); const ul = node('ul', null, 'ev-list'); out.forEach(e => ul.append(paperItem(byId.get(e.to), e.note))); box.append(ul); }
     if (inc.length) { box.append(node('span', tr(`被图中 ${inc.length} 篇引用`, `Cited by ${inc.length} on the map`), 't-label')); const ul = node('ul', null, 'ev-list'); inc.forEach(e => ul.append(paperItem(byId.get(e.from), e.note))); box.append(ul); }
     if (!out.length && !inc.length) box.append(node('p', tr('图中没有和它直接相连的引用。', 'No direct citation links on the map.'), 't-note'));
-  } else if (sel.type === 'lane') {
+  } else if (which === 'lane') {
     const lane = data.lanes.find(l => l.id === sel.id), li = laneIndex.get(lane.id);
     const kind = node('span', tr('技术路线', 'Research line'), 't-label'); kind.style.color = LANE_COLOR[li];
     box.append(kind, node('h3', lane.name), node('p', lane.question, 'ev-q'), node('span', tr('现状', 'Where it stands'), 't-label'), node('p', lane.now, 'ev-text'),
@@ -200,7 +242,7 @@ function panel() {
     const ul = node('ul', null, 'ev-list');
     data.nodes.filter(n => n.lane === lane.id).sort((a, b) => a.date.localeCompare(b.date)).forEach(n => ul.append(paperItem(n)));
     box.append(node('span', tr('按时间排列的论文', 'Papers in order'), 't-label'), ul);
-  } else if (sel.type === 'edge') {
+  } else if (which === 'edge') {
     const e = data.edges[sel.i], a = byId.get(e.from), b = byId.get(e.to);
     box.append(node('span', tr(...KIND[e.kind]) + (e.main ? tr(' · 发展主干', ' · main path') : ''), 't-label'), node('h3', `${a.label} → ${b.label}`),
       node('p', e.note || tr(`「${a.label}」（${a.year}）引用了「${b.label}」（${b.year}）。`, `“${a.label}” (${a.year}) cites “${b.label}” (${b.year}).`), 'ev-text'));
@@ -211,7 +253,7 @@ function panel() {
     const ol = node('ol', null, 'ev-list ev-path');
     const chain = [data.mainPath[0]?.[1], ...data.mainPath.map(([citing]) => citing)].filter(Boolean);
     chain.forEach(id => ol.append(paperItem(byId.get(id))));
-    box.append(ol, node('p', tr('主干是引用网络中「被经过次数」最多的一条链（主路径分析），表示知识最主要的流动方向。点路线名、论文或连线查看详情。', 'The main path is the chain of citation links traversed most often (main path analysis). Click a line name, paper or link for details.'), 't-note'));
+    box.append(ol, node('p', tr('主干是引用网络中「被经过次数」最多的一条链（主路径分析），表示知识最主要的流动方向。点路线名、论文或箭头，详情会显示在它旁边。', 'The main path is the chain of citation links traversed most often (main path analysis). Click a line name, paper or link for details.'), 't-note'));
   }
   return box;
 }
@@ -219,6 +261,7 @@ function panel() {
 function select(next) {
   sel = sel.type === next.type && sel.id === next.id && sel.i === next.i ? { type: 'overview' } : next;
   render();
+  requestAnimationFrame(() => document.querySelector('.ev-pop')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
 }
 
 function render() {
@@ -227,9 +270,11 @@ function render() {
   h.append(node('h1', data.summary.title), node('p', tr('横轴是发表时间，纵轴是技术路线；箭头是论文之间的真实引用（OpenAlex），从被引论文指向引用它的论文；金色粗线是由引用数据算出的发展主干，带标签的箭头附有关系说明。', 'Time runs left to right, research lines top to bottom; links are actual citations (OpenAlex), and the thick gold line is the main path computed from them.')));
   head.append(h, node('span', data.reviewed ? tr('已人工审核', 'Reviewed') : tr(`AI 起草 · 待人工审核（${data.drafted}）`, 'AI draft · not yet reviewed'), 't-badge' + (data.reviewed ? ' ok' : '')));
   const tools = node('div', null, 't-tools');
-  const toggle = node('button', onlyMain ? tr('显示全部连线', 'Show all links') : tr('只看发展主干', 'Main path only'), 't-more'); toggle.type = 'button';
-  toggle.setAttribute('aria-pressed', String(onlyMain));
-  toggle.addEventListener('click', () => { onlyMain = !onlyMain; render(); });
+  const toggle = node('div', null, 't-seg'); toggle.setAttribute('role', 'group'); toggle.setAttribute('aria-label', tr('显示哪些连线', 'Links shown'));
+  for (const [m, zh, en] of [['key', '关键关系', 'Key links'], ['all', '全部引用', 'All citations'], ['main', '只看主干', 'Main path only']]) {
+    const b = node('button', tr(zh, en)); b.type = 'button'; b.setAttribute('aria-pressed', String(edgeMode === m));
+    b.addEventListener('click', () => { edgeMode = m; render(); }); toggle.append(b);
+  }
   const reset = node('button', tr('回到总览', 'Overview'), 't-more'); reset.type = 'button'; reset.addEventListener('click', () => { sel = { type: 'overview' }; render(); });
   const legend = node('div', null, 't-legend');
   for (const [cls, zh, en] of [['main', '发展主干', 'Main path'], ['builds', '承接', 'Builds on'], ['review', '综述归纳', 'Review'], ['evaluate', '评测对照', 'Evaluation']]) {
@@ -246,11 +291,9 @@ function render() {
   const picked = node('p', null, 'ev-picked');
   const pickedName = sel.type === 'paper' ? byId.get(sel.id).label : sel.type === 'lane' ? data.lanes.find(l => l.id === sel.id).name
     : sel.type === 'edge' ? `${byId.get(data.edges[sel.i].to).label} → ${byId.get(data.edges[sel.i].from).label}` : null;
-  if (pickedName) {
-    const go = node('button', tr('查看详情 ↓', 'Details ↓'), 'ev-jump'); go.type = 'button';
-    go.addEventListener('click', () => document.querySelector('.ev-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    picked.append(tr('已选：', 'Selected: '), node('strong', pickedName), '　', go);
-  } else picked.append(tr('点路线名、论文卡片或箭头查看详情，解读显示在图的下方。', 'Click a line name, paper card or arrow; details appear below the map.'));
+  const shown = edgeMode === 'all' ? tr('全部引用', 'all citations') : edgeMode === 'main' ? tr('发展主干', 'the main path') : tr('发展主干和带说明的关键关系', 'the main path and annotated links');
+  if (pickedName) picked.append(tr('已选：', 'Selected: '), node('strong', pickedName), tr('。按 Esc 或点空白处关闭。', '. Press Esc or click empty space to close.'));
+  else picked.append(tr(`当前显示${shown}；点一篇论文会显示它的全部引用。点路线名、论文或箭头，详情会显示在旁边。`, `Showing ${shown}; click a paper to see all its citations. Details open next to what you click.`));
   const body = node('div', null, 'ev-body'); body.append(picked, drawMap(), panel());
   const crumbs = node('nav', null, 't-crumb'); crumbs.append(link(tr('分主题', 'Topics'), 'topics.html'), node('span', '›'), node('span', data.summary.title));
   requestAnimationFrame(() => { const m = document.querySelector('.ev-map'); if (m && keep) { m.scrollLeft = keep[0]; m.scrollTop = keep[1]; } });
@@ -267,6 +310,7 @@ async function start() {
   layout = computeLayout();
   render();
   document.addEventListener('ai4s-language-change', render);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel.type !== 'overview') select({ type: 'overview' }); });
   let resizeTimer;
   addEventListener('resize', () => { if (zoom !== 'fit') return; clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
 }
