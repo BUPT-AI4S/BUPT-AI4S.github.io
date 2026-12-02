@@ -170,3 +170,56 @@ button.t-chip { font:inherit; font-size:.78rem; cursor:pointer; }
 button.t-chip.on { border-color:var(--blue); background:var(--blue-dim); color:var(--text); font-weight:600; }
 @media (max-width: 860px) { .tr-body { grid-template-columns:1fr; } .tr-section { padding:14px; } }
 @media (max-width: 520px) { .tr-grid { grid-template-columns:minmax(84px,1.2fr) repeat(3, minmax(52px,1fr)) minmax(52px,.8fr); } .tr-cell { min-height:62px; } .tr-row { font-size:.76rem; } }
+
+/* Evolution map */
+.topic-page { --ev1:#3b62d9; --ev2:#0f9d88; --ev3:#b0478a; --ev4:#c2462b; --ev5:#c88914; --ev6:#2a8fbd; --ev7:#6b5bd2; --evmain:#d4a017; }
+[data-theme="dark"] .topic-page { --ev1:#7d9bff; --ev2:#4ee1c6; --ev3:#e58ac2; --ev4:#ff8a6b; --ev5:#f0b429; --ev6:#5cc6f2; --ev7:#a99cff; --evmain:#f5c542; }
+.ev-body { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:18px; align-items:start; }
+.ev-map { overflow:auto; max-height:78vh; border:1px solid var(--stroke); border-radius:12px; background:var(--card-solid); }
+.ev-map svg { display:block; stroke:none; fill:none; }
+.ev-map text { stroke:none; font-family:inherit; }
+.ev-lane { fill:transparent; }
+.ev-lane.alt { fill:var(--chip-bg); }
+.ev-lane.on { fill:var(--blue-dim); }
+.ev-lane-tag { cursor:pointer; }
+.ev-lane-name { fill:var(--text); font-size:13.5px; font-weight:700; }
+.ev-lane-q { fill:var(--muted); font-size:11.5px; }
+.ev-lane-tag:hover .ev-lane-name, .ev-lane-tag:focus-visible .ev-lane-name { text-decoration:underline; }
+.ev-year { fill:var(--muted); font-size:12px; font-weight:700; }
+.ev-year-line { stroke:var(--stroke); stroke-dasharray:3 4; }
+.ev-edge { fill:none; stroke-width:1.1; opacity:.22; }
+.ev-edge.builds { stroke:var(--blue); }
+.ev-edge.review { stroke:var(--muted); stroke-dasharray:2 3; }
+.ev-edge.evaluate { stroke:var(--amber); stroke-dasharray:6 3; }
+.ev-edge.main { stroke:var(--evmain); stroke-width:4; opacity:.9; stroke-dasharray:none; }
+.ev-edge.hot { opacity:1; stroke-width:2.4; }
+.ev-edge.main.hot { stroke-width:5; }
+.ev-edge.dim { opacity:.08; }
+.ev-edge-hit { fill:none; stroke:transparent; stroke-width:10; cursor:pointer; }
+.ev-node { cursor:pointer; }
+.ev-dot { stroke-width:2.2; }
+.ev-halo { fill:none; stroke:transparent; stroke-width:2.5; }
+.ev-node.main .ev-halo { stroke:var(--evmain); }
+.ev-node.on .ev-halo { stroke:var(--text); }
+.ev-node:focus-visible .ev-halo { stroke:var(--blue); }
+.ev-label { fill:var(--soft); font-size:11.5px; }
+.ev-label.primary { fill:var(--text); font-weight:600; }
+.ev-node.dim { opacity:.18; }
+.ev-panel { position:sticky; top:96px; display:grid; gap:8px; align-content:start; padding:16px; border:1px solid var(--stroke); border-radius:12px; background:var(--card-solid); max-height:78vh; overflow:auto; min-width:0; }
+.ev-panel h3 { font-size:1.12rem; }
+.ev-title { color:var(--text); font-weight:600; line-height:1.45; text-decoration:none; }
+.ev-title:hover { text-decoration:underline; }
+.ev-meta { color:var(--muted); font-size:.8rem; }
+.ev-text { color:var(--text); font-size:.9rem; line-height:1.7; }
+.ev-q { color:var(--soft); font-style:italic; }
+.ev-links { display:flex; gap:14px; flex-wrap:wrap; }
+.ev-list { margin:0; padding-left:1.1em; display:grid; gap:6px; font-size:.86rem; }
+.ev-list span { color:var(--muted); font-size:.76rem; font-variant-numeric:tabular-nums; }
+.ev-mini { margin:2px 0 0; color:var(--soft); font-size:.8rem; line-height:1.5; }
+.ev-jump { font:inherit; color:var(--text); background:none; border:0; padding:0; cursor:pointer; text-align:left; font-weight:600; }
+.ev-jump:hover { text-decoration:underline; }
+.ev-key { display:inline-block; width:22px; height:0; margin-right:6px; vertical-align:middle; border-top:2px solid var(--blue); }
+.ev-key.main { border-top:4px solid var(--evmain); }
+.ev-key.review { border-top:2px dashed var(--muted); }
+.ev-key.evaluate { border-top:2px dashed var(--amber); }
+@media (max-width: 960px) { .ev-body { grid-template-columns:1fr; } .ev-panel { position:static; max-height:none; } .ev-map { max-height:70vh; } }

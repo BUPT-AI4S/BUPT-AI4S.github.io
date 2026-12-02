@@ -300,3 +300,10 @@ python tools/build_paper_index.py --site
 - 论文归类分三步：`data/topics.yml` 关键词召回 → 人工或 AI 逐条判别，结果写入 `data/topic-assignments.json`（`include` / `exclude`）→ 只有 `include` 的论文进入热点列表。当前的判别由 Claude 在会话中阅读标题完成，`reviewed: false`，需要人工复核。
 - 展开页正文写在 `data/topic-notes/<细分方向>.yml`，时间线只引用本站收录的论文 ID。AI 起草，人工审核后把 `reviewed` 改为 `true`。
 - 生成：先按「年度热点论文与引用快照」一节更新引用快照和作者数据，再运行 `python tools/build_topics.py`，然后提交 `data/topics/` 和 `data/team-rankings.json`。
+
+### 领域演化图
+
+`evolution.html?id=<主题>` 显示一个领域 2024–2026 年的演化图：纵向是技术路线（每条配一个核心问题），横向是发表时间，节点是本站收录的热点论文，连线是论文之间的真实引用（OpenAlex），金色粗线是用主路径分析算出的发展主干。点路线、论文或连线可以查看解读，论文可以跳转详情和原文。
+
+- 内容写在 `data/evolution/<主题>.yml`：路线（名称、核心问题、现状、演进）、每篇论文的路线归属、短标签、一句话贡献，以及关键连线的说明。目前只有自驱动实验室，由 AI 起草，待人工审核。
+- 生成：先运行 `python tools/fetch_openalex_references.py` 补齐这些论文的引用列表，再运行 `python tools/build_evolution.py <主题>`，提交 `data/evolution/`。连线说明如果对应的不是真实引用，构建会报错。

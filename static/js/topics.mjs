@@ -202,7 +202,7 @@ function trendSection(trends, index) {
 
 /* ---------- topics.html ---------- */
 async function overview() {
-  const [index, trends] = await Promise.all([read('data/topics/index.json'), read('data/topics/trends.json')]);
+  const [index, trends, evo] = await Promise.all([read('data/topics/index.json'), read('data/topics/trends.json'), read('data/evolution/index.json').catch(() => ({ topics: [] }))]);
   const render = () => {
     document.title = tr('分主题 · AI4S', 'Topics · AI4S');
     const head = node('header', null, 't-head'), h = node('div');
@@ -219,6 +219,7 @@ async function overview() {
       for (const y of YEARS) { const d = node('div'), b = node('b'); b.style.height = Math.max(3, t.byYear[y] / max * 40) + 'px'; d.append(node('span', String(t.byYear[y])), b, node('span', y)); bars.append(d); }
       card.append(h2, node('p', t.definition, 'def'), node('span', tr(`${t.subtopics.length} 个细分方向`, `${t.subtopics.length} subtopics`), 't-label'), chips,
         node('span', tr('每年判别确认的热点候选论文数', 'Screened top papers per year'), 't-label'), bars);
+      if (evo.topics.includes(t.id)) card.append(link(tr('查看演化图：技术路线与发展主干 →', 'Evolution map: research lines and main path →'), 'evolution.html?' + new URLSearchParams({ id: t.id }), 't-link'));
       const top = t.top['2026'] || t.top['2025'];
       if (top) { const p = node('p', tr('近期被引最高：', 'Most cited recently: '), 'top'); p.append(link(top.title, paperUrl(top.id)), ` （${top.year} · ${fmt(top.citations)}）`); card.append(p); }
       cards.append(card);
@@ -271,6 +272,7 @@ async function hotWork() {
   const id = params.get('id');
   if (!/^[a-z0-9-]+$/.test(id || '')) throw new Error('no topic');
   const data = await read(`data/topics/${id}.json`);
+  const evo = await read('data/evolution/index.json').catch(() => ({ topics: [] }));
   let year = YEARS.includes(params.get('year')) ? params.get('year') : '2026';
   let sub = data.subtopics.some(s => s.id === params.get('sub')) ? params.get('sub') : data.subtopics[0].id;
   let mode = 'lead';
@@ -280,6 +282,7 @@ async function hotWork() {
     const s = data.subtopics.find(x => x.id === sub), y = s.years[year];
     const head = node('header', null, 't-head'), h = node('div');
     h.append(node('h1', data.zh), node('p', data.definition));
+    if (evo.topics.includes(data.id)) h.append(link(tr('查看演化图 →', 'Evolution map →'), 'evolution.html?' + new URLSearchParams({ id: data.id }), 't-link'));
     head.append(h, seg(YEARS.map(v => [v, v]), year, v => { year = v; sync(); render(); }, tr('年份', 'Year')));
     const legend = node('div', null, 't-legend');
     for (const [color, zh, en] of [['var(--grow)', '2026 年候选比 2024 年增长超过 50%', 'Candidates grew over 50% from 2024 to 2026'], ['var(--flat)', '变化在 ±50% 以内', 'Within ±50%'], ['var(--shrink)', '减少', 'Fewer']]) {
