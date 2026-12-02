@@ -10,11 +10,13 @@ const LANE_COLOR = ['var(--ev1)', 'var(--ev2)', 'var(--ev3)', 'var(--ev4)', 'var
 const KIND = { builds: ['承接', 'Builds on'], review: ['综述归纳', 'Review'], evaluate: ['评测对照', 'Evaluation'] };
 const ROLE = { corresponding: ['通讯作者', 'Corresponding'], last: ['末位作者', 'Last author'] };
 
-let data, byId, laneIndex, sel = { type: 'overview' }, onlyMain = false, layout, zoom = 0.7;
+let data, byId, laneIndex, sel = { type: 'overview' }, onlyMain = false, layout, zoom = 'fit';
+// 'fit' scales the map to the page width (the lane column takes 150px).
+const scale = () => zoom === 'fit' ? Math.max(0.4, Math.min(1, ((document.querySelector('.t-shell')?.clientWidth || 1200) - 154) / layout.width)) : zoom;
 
 // Card layout: papers placed by date along wide lanes; key papers are cards, others small tags.
 function computeLayout() {
-  const span = 2520, padX = 28, top = 40, rowH = 64, lanePad = 14;
+  const span = 1900, padX = 24, top = 40, rowH = 62, lanePad = 12;
   const t0 = Date.parse('2024-01-01'), t1 = Date.parse('2027-01-01');
   const xOf = d => padX + (Date.parse(d) - t0) / (t1 - t0) * span;
   const pos = new Map(), lanes = [];
@@ -70,7 +72,7 @@ function placeLabel(segs, w, boxes) {
 }
 
 function drawMap() {
-  const L = layout, W = L.width, H = L.height;
+  const L = layout, W = L.width, H = L.height, zoom = scale();
   const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W * zoom, height: H * zoom, style: `width:${W * zoom}px;height:${H * zoom}px;max-width:none`, role: 'group', 'aria-label': tr('演化图', 'Evolution map') });
   const defs = svgEl('defs', {});
   for (const [id, cls] of [['ev-arrow', 'builds'], ['ev-arrow-main', 'main'], ['ev-arrow-review', 'review'], ['ev-arrow-evaluate', 'evaluate']]) {
@@ -235,13 +237,21 @@ function render() {
   }
   legend.append(node('span', tr('大卡片：代表作　小标签：其他论文　箭头：从被引论文指向引用它的论文', 'Cards: key papers · tags: other papers · arrows point from a cited paper to the one citing it')));
   const zoomBox = node('div', null, 't-seg'); zoomBox.setAttribute('role', 'group'); zoomBox.setAttribute('aria-label', tr('缩放', 'Zoom'));
-  for (const [z, label] of [[0.45, tr('全览', 'Fit')], [0.7, '70%'], [1, '100%']]) {
+  for (const [z, label] of [['fit', tr('适应宽度', 'Fit width')], [0.7, '70%'], [1, '100%']]) {
     const b = node('button', label); b.type = 'button'; b.setAttribute('aria-pressed', String(zoom === z));
     b.addEventListener('click', () => { zoom = z; render(); }); zoomBox.append(b);
   }
   tools.append(toggle, reset, zoomBox, legend);
   const prev = document.querySelector('.ev-map'), keep = prev ? [prev.scrollLeft, prev.scrollTop] : null;
-  const body = node('div', null, 'ev-body'); body.append(drawMap(), panel());
+  const picked = node('p', null, 'ev-picked');
+  const pickedName = sel.type === 'paper' ? byId.get(sel.id).label : sel.type === 'lane' ? data.lanes.find(l => l.id === sel.id).name
+    : sel.type === 'edge' ? `${byId.get(data.edges[sel.i].to).label} → ${byId.get(data.edges[sel.i].from).label}` : null;
+  if (pickedName) {
+    const go = node('button', tr('查看详情 ↓', 'Details ↓'), 'ev-jump'); go.type = 'button';
+    go.addEventListener('click', () => document.querySelector('.ev-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    picked.append(tr('已选：', 'Selected: '), node('strong', pickedName), '　', go);
+  } else picked.append(tr('点路线名、论文卡片或箭头查看详情，解读显示在图的下方。', 'Click a line name, paper card or arrow; details appear below the map.'));
+  const body = node('div', null, 'ev-body'); body.append(picked, drawMap(), panel());
   const crumbs = node('nav', null, 't-crumb'); crumbs.append(link(tr('分主题', 'Topics'), 'topics.html'), node('span', '›'), node('span', data.summary.title));
   requestAnimationFrame(() => { const m = document.querySelector('.ev-map'); if (m && keep) { m.scrollLeft = keep[0]; m.scrollTop = keep[1]; } });
   $('t-content').replaceChildren(crumbs, head, tools, body, node('p', tr(`方法：${data.method}`, 'Method: lines, labels and notes were drafted by Claude from the screened top papers; links come from OpenAlex reference lists. Not yet reviewed.'), 't-foot'));
@@ -257,6 +267,8 @@ async function start() {
   layout = computeLayout();
   render();
   document.addEventListener('ai4s-language-change', render);
+  let resizeTimer;
+  addEventListener('resize', () => { if (zoom !== 'fit') return; clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
 }
 $('t-status').textContent = tr('正在加载…', 'Loading…');
 start().then(() => { $('t-status').textContent = ''; $('t-content').hidden = false; })

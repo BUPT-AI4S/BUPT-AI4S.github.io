@@ -174,8 +174,12 @@ button.t-chip.on { border-color:var(--blue); background:var(--blue-dim); color:v
 /* Evolution map */
 .topic-page { --ev-paper:#fffdf7; --ev-band:rgba(120,100,40,.045); --ev-card:#fffef9; --ev-card-hot:#f3f6ea; --ev-builds:#3c5f8f; --ev-main-text:#7a5a00; --ev1:#3b62d9; --ev2:#0f9d88; --ev3:#b0478a; --ev4:#c2462b; --ev5:#c88914; --ev6:#2a8fbd; --ev7:#6b5bd2; --evmain:#d4a017; }
 [data-theme="dark"] .topic-page { --ev-paper:#10161f; --ev-band:rgba(255,255,255,.03); --ev-card:#161e2b; --ev-card-hot:#1f2a3b; --ev-builds:#8fb0e8; --ev-main-text:#f5c542; --ev1:#7d9bff; --ev2:#4ee1c6; --ev3:#e58ac2; --ev4:#ff8a6b; --ev5:#f0b429; --ev6:#5cc6f2; --ev7:#a99cff; --evmain:#f5c542; }
-.ev-body { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:18px; align-items:start; }
-.ev-map { position:relative; display:flex; overflow:auto; max-height:80vh; border:1px solid var(--stroke); border-radius:12px; background:var(--ev-paper); }
+.topic-page[data-page="evolution"] .t-shell { max-width:none; padding-left:max(20px, env(safe-area-inset-left, 0px)); padding-right:max(20px, env(safe-area-inset-right, 0px)); gap:16px; }
+.topic-page[data-page="evolution"] .t-head h1 { font-size:clamp(1.5rem,2.6vw,2rem); }
+.ev-body { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.ev-picked { color:var(--soft); font-size:.88rem; min-height:1.6em; }
+.ev-picked strong { color:var(--text); }
+.ev-map { position:relative; display:flex; overflow:auto; max-height:calc(100vh - 120px); min-height:420px; border:1px solid var(--stroke); border-radius:12px; background:var(--ev-paper); }
 .ev-map svg { display:block; flex:0 0 auto; stroke:none; fill:none; }
 .ev-map text { stroke:none; font-family:inherit; }
 .ev-names { position:sticky; left:0; z-index:2; flex:0 0 150px; background:var(--ev-paper); border-right:1px solid var(--stroke); }
@@ -221,4 +225,4 @@ button.t-chip.on { border-color:var(--blue); background:var(--blue-dim); color:v
 .ev-name { fill:var(--text); font-size:15px; font-weight:700; }
 .ev-sub { fill:var(--muted); font-size:10.5px; }
 .ev-tag { fill:var(--soft); font-size:11.5px; }
-@media (max-width: 960px) { .ev-body { grid-template-columns:1fr; } .ev-panel { position:static; max-height:none; } .ev-map { max-height:70vh; } }
+@media (max-width: 960px) { .ev-map { max-height:70vh; } }
