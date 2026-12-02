@@ -1,0 +1,16 @@
+# 人物页样例（原型，2026-12-02）
+#
+# 每个人物以 OpenAlex 作者 ID 为准。OpenAlex 把同一个人拆成多个 ID 时，
+# 把这些 ID 都列在 openalex 下，构建时会合并；同名的不同人不要合并。
+# 研究谱系写在 data/people/<slug>.notes.yml：AI 起草，人工审核后把 reviewed 改为 true。
+schemaVersion: 1
+people:
+- slug: david-baker
+  name: David Baker
+  nameZh: 大卫·贝克
+  openalex: [A5053192926]
+  note: 2024 年诺贝尔化学奖得主（计算蛋白质设计）。
+- slug: george-karniadakis
+  name: George Em Karniadakis
+  openalex: [A5009658255]
+  note: 物理信息神经网络（PINN）与科学机器学习方向。
