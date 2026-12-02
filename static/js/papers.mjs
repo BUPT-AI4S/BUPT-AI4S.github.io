@@ -320,6 +320,7 @@ function renderResults(snapshot){
   const sortLabels=en?['Default (catalog order)','Published: newest first','Published: oldest first','Title A–Z','Citations: highest first']:['默认（收录顺序）','发表日期：最新优先','发表日期：最早优先','标题 A–Z','被引次数从高到低'];[...sort.options].forEach((o,i)=>o.textContent=sortLabels[i]);
   const scope=snapshot?preview.scope:papers.some(p=>p.classificationStatus==='source-provided')?'source':papers.some(p=>p.imported)?'imported':papers.some(p=>p.sample)?'sample':'';
   $('collection-scope').textContent=scope==='source'?tr('研究方向沿用来源分类，未映射至现有类别的论文仍保留；来源日期不等同于发表日期。','Research areas follow source classifications; papers without a matching category are retained. Source dates are not necessarily publication dates.'):scope==='imported'?tr('批量导入数据的研究方向为规则初分，尚未逐篇人工复核；来源日期不等同于发表日期。','Imported research areas are rule-based and not individually reviewed; source dates are not necessarily publication dates.'):scope==='sample'?tr('包含测试样例；收录数仅代表本站文献库。','Includes test entries; counts reflect this collection only.'):tr('收录数仅代表本站文献库。','Counts reflect this collection only.');
+  if(sort.value==='citations')$('collection-scope').textContent+=tr(' 被引次数来自 OpenAlex，属于不完全统计：只覆盖 OpenAlex 收录并能匹配上的论文，没有数据的论文排在最后。',' Citation counts come from OpenAlex and are incomplete: only papers OpenAlex indexes and that match are counted; papers without data are listed last.');
 }
 for(const [key,el] of Object.entries(fields))el.addEventListener(key==='q'?'input':'change',key==='q'?()=>{
   clearTimeout(searchTimer);++renderRevision;

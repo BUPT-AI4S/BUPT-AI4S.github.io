@@ -21,7 +21,7 @@ async function openCatalog() {
   $('catalog-search').hidden = false;
   $('paper-skip').href = '#paper-list';
   $('papers-all-tab').setAttribute('aria-current','page');
-  await import('./papers.mjs?v=20261201-years');
+  await import('./papers.mjs?v=20261202-authors');
 }
 
 async function openRankings(years) {
@@ -34,8 +34,8 @@ async function openRankings(years) {
     if (className) el.className = className;
     return el;
   };
-  const cache = new Map();
-  let data, limit = 20, revision = 0;
+  const cache = new Map(), tagCache = new Map();
+  let data, tagData, limit = 20, revision = 0;
   let area = params.get('hotArea') || 'all';
   let tag = params.get('tag') || '';
   let sortBy = params.get('hotSort') === 'monthly' ? 'monthly' : 'total';
@@ -65,19 +65,29 @@ async function openRankings(years) {
     areaSelect.replaceChildren(...Object.keys(groups).map(key => new Option(
       key === 'all' ? tr('全部学科','All fields') : DISCIPLINES[key]?.[tr(0,1)] || key,key)));
     areaSelect.value = area;
+    const entryOf = id => data.entries[id] || tagData?.entries[id];
     const counts = new Map();
-    for (const id of areaIds) {
-      for (const key of data.entries[id].tags || []) counts.set(key,(counts.get(key) || 0) + 1);
+    if (tagData) {
+      // Tag counts cover every paper of the year with citation data, not just this top list.
+      for (const [key,info] of Object.entries(tagData.tags)) counts.set(key,info.n);
+    } else {
+      for (const id of areaIds) for (const key of data.entries[id].tags || []) counts.set(key,(counts.get(key) || 0) + 1);
     }
-    if (!counts.has(tag)) tag = '';
-    const labels = key => data.tagLabels?.[key]?.[tr(0,1)] || key;
+    if (!counts.has(tag) && tagData !== undefined) tag = '';
+    const labels = key => (data.tagLabels?.[key] || tagData?.tagLabels?.[key])?.[tr(0,1)] || key;
     const options = [...counts].sort(([a,n],[b,m]) => m - n || labels(a).localeCompare(labels(b),lang));
     tagSelect.replaceChildren(new Option(tr('全部标签','All tags'),''),
       ...options.map(([key,count]) => new Option(`${labels(key)} (${format(count)})`,key)));
+    if (tag && !counts.has(tag)) tagSelect.add(new Option(labels(tag),tag));
     tagSelect.value = tag;
     tagSelect.disabled = !counts.size;
-    const ids = tag ? areaIds.filter(id => data.entries[id].tags?.includes(tag)) : areaIds;
-    $('hot-list-title').textContent = tr('完整榜单','Full ranking');
+    const tagRanking = tag && tagData?.tags[tag];
+    const ids = tagRanking
+      ? tagRanking[sortBy === 'monthly' ? 'monthly' : 'total'].filter(id => area === 'all' || entryOf(id).disciplines?.includes(area))
+      : tag ? areaIds.filter(id => data.entries[id].tags?.includes(tag)) : areaIds;
+    $('hot-list-title').textContent = tagRanking
+      ? tr(`「${labels(tag)}」${sortBy === 'monthly' ? '月均被引' : '被引'}前 ${ids.length} 篇（该标签共 ${format(tagRanking.n)} 篇有被引数据）`,`Top ${ids.length} in “${labels(tag)}” by ${sortBy === 'monthly' ? 'citations per month' : 'citations'} (${format(tagRanking.n)} papers with citation data)`)
+      : tr('完整榜单','Full ranking');
     const context = new URLSearchParams(location.search);
     context.set('tab','hot'); context.set('hotYear',data.year); context.set('hotArea',area);
     if (sortBy === 'monthly') context.set('hotSort','monthly');
@@ -85,7 +95,7 @@ async function openRankings(years) {
     if (tag) context.set('tag',tag);
     else context.delete('tag');
     function paperRow(id, index, featured) {
-      const paper = data.entries[id];
+      const paper = entryOf(id);
       const row = node(featured ? 'article' : 'li', '', featured ? 'hot-card hot-podium' : 'hot-card');
       const rank = node('span',`#${index+1}`,'hot-rank');
       const heading = node(featured ? 'h2' : 'h3');
@@ -95,6 +105,12 @@ async function openRankings(years) {
       const info = node('div','','hot-paper-info');
       const authors = paper.author ? paper.author + (paper.authorCount > 1 ? tr(' 等',' et al.') : '') : '';
       info.append(heading,node('p',[paper.venue,authors].filter(Boolean).join(' · '),'hot-meta'));
+      if (paper.lead?.name) {
+        const lead = node('p','','hot-lead');
+        lead.append(node('span',paper.lead.role === 'corresponding' ? tr('通讯作者','Corresponding') : tr('末位作者','Last author'),'hot-lead-role'),
+          document.createTextNode(' ' + paper.lead.name + (paper.lead.inst ? ' · ' + paper.lead.inst : '')));
+        info.append(lead);
+      }
       const excerpt = tr(paper.abstractZh || paper.abstract,paper.abstract || paper.abstractZh);
       if (excerpt) info.append(node('p',excerpt,'hot-excerpt'));
       if (paper.dataUrl && excerpt) {
@@ -129,9 +145,23 @@ async function openRankings(years) {
     }
     $('hot-featured').replaceChildren(...ids.slice(0,3).map((id,i) => paperRow(id,i,true)));
     $('hot-list').replaceChildren(...ids.slice(3,limit).map((id,i) => paperRow(id,i+3,false)));
-    $('hot-list-title').hidden = ids.length <= 3;
+    $('hot-list-title').hidden = ids.length <= 3 && !tagRanking;
     more.hidden = limit >= ids.length;
     more.textContent = tr(`再看 ${Math.min(20,ids.length-limit)} 篇`,`Show ${Math.min(20,ids.length-limit)} more`);
+    $('hot-footnote').textContent = tr(
+      `说明：被引次数来自 OpenAlex（快照日期 ${date}），属于不完全统计，只覆盖 OpenAlex 收录并能和本站论文匹配上的论文，与谷歌学术等来源的数字会有出入。通讯作者和机构同样来自 OpenAlex；没有标记通讯作者时显示末位作者，可能存在同名或机构缺失。`,
+      `Note: citation counts come from OpenAlex (snapshot ${date}) and are incomplete: only papers OpenAlex indexes and that match this collection are counted, so numbers differ from sources such as Google Scholar. Corresponding authors and institutions also come from OpenAlex; when none is marked the last author is shown, and names or affiliations may be ambiguous or missing.`);
+  }
+  async function loadTags(year, request) {
+    if (tagCache.has(year)) { tagData = tagCache.get(year); return; }
+    tagData = undefined;
+    try {
+      const result = await read(`data/paper-rankings/${year}-tags.json`);
+      tagCache.set(year,result);
+      if (request === revision) { tagData = result; render(); }
+    } catch {
+      if (request === revision) { tagData = null; render(); }
+    }
   }
   async function changeYear() {
     const request = ++revision, year = yearSelect.value;
@@ -147,7 +177,10 @@ async function openRankings(years) {
       limit = 20;
       $('hot-status').textContent = '';
       $('hot-content').hidden = false;
+      if (tagCache.has(year)) tagData = tagCache.get(year);
+      else tagData = undefined;
       render();
+      loadTags(year,request);
     } catch {
       if (request === revision) $('hot-status').textContent = tr('榜单暂时无法加载，请刷新页面重试。','Could not load the ranking. Reload to retry.');
     }
