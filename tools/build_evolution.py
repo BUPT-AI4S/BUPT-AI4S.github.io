@@ -112,6 +112,7 @@ def main():
         return d if d[:4] == year and len(d) == 10 else f'{year}-07-01'
     kinds = {n['paper']: n for n in spec['nodes']}
     notes = {(e['from'], e['to']): e['note'] for e in spec.get('edgeNotes', [])}
+    tags = {(e['from'], e['to']): e.get('tag') for e in spec.get('edgeNotes', [])}
     for (a, b) in notes:
         if (a, b) not in cites:
             raise ValueError(f'edge note for a link that is not a citation: {a} -> {b}')
@@ -120,7 +121,7 @@ def main():
     for cited, citing in kept:
         kind = 'review' if labels.get(citing) == 'review' else 'evaluate' if labels.get(citing) == 'evaluate' else 'builds'
         edges.append({'from': citing, 'to': cited, 'kind': kind, 'spc': spc[(cited, citing)],
-                      'main': (cited, citing) in on_path, **({'note': notes[(citing, cited)]} if (citing, cited) in notes else {})})
+                      'main': (cited, citing) in on_path, **({'note': notes[(citing, cited)], 'tag': tags[(citing, cited)]} if (citing, cited) in notes else {})})
     nodes = []
     for pid in ids:
         p, n = by_id[pid], kinds[pid]

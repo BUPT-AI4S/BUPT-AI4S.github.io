@@ -423,67 +423,89 @@ nodes:
 edgeNotes:
 - from: import-2024-nature-ceac4e731e83
   to: import-2024-natsynth-305cf44e88b4
+  tag: 延续机器人化学家
   note: 移动机器人化学家延续了机器人 AI 化学家的思路，从固定任务走向探索性合成。
 - from: import-2024-nature-ceac4e731e83
   to: import-2024-j-d2d0663714-8fa50f64f772
+  tag: 借鉴流动优化
   note: 探索性合成中借鉴了流动与自动化优化的经验。
 - from: import-2024-j-d2d0663714-db5be3f97729
   to: import-2024-j-0a94e1dd0b-9ae950d3484d
+  tag: 基于 ChemOS 编排
   note: 异步闭环发现建立在 ChemOS 2.0 编排架构之上。
 - from: import-2024-ncomms-b48b17ac981c
   to: import-2024-j-0a94e1dd0b-9ae950d3484d
+  tag: 扩展到多实验室
   note: 分布式知识图谱把 ChemOS 式的编排扩展到多个实验室。
 - from: import-2025-nchem-8df7d874a22d
   to: import-2024-nature-3769cb652d45
+  tag: 借鉴闭环得知识
   note: COF 的迭代实验—学习循环借鉴闭环迁移得到知识的思路。
 - from: import-2025-natchemeng-060e6d074601
   to: import-2024-nature-3769cb652d45
+  tag: 承接可解释目标
   note: 自适应决策界面承接「从闭环中得到人可用知识」的目标。
 - from: import-2025-natchemeng-060e6d074601
   to: import-2025-natcatal-0d830a81b1a6
+  tag: 落实人在环讨论
   note: 把催化领域对人在环角色的讨论落实为决策界面。
 - from: import-2025-natcatal-38abe0fd45d8
   to: import-2024-nature-ceac4e731e83
+  tag: 以移动机器人为参照
   note: 人—AI—机器人催化研究以移动机器人化学家为参照。
 - from: import-2025-natcatal-38abe0fd45d8
   to: import-2024-ncomms-88dd5242ad9a
+  tag: 纳入大模型平台
   note: 把大模型合成平台纳入人机协作的催化工作流。
 - from: import-2026-j-4143d04801-7fdf5cc9e3f1
   to: import-2025-nature-a9b8914f3271
+  tag: 参照多模态平台
   note: 智能体机器人盒子参照多模态机器人平台的设计。
 - from: import-2026-j-4143d04801-7fdf5cc9e3f1
   to: import-2024-j-d2d0663714-dce3a65e2d1b
+  tag: 承接逆向设计
   note: 钙钛矿电池制备承接逆向设计空穴材料的工作。
 - from: import-2026-nature-e6fe960c0188
   to: import-2024-j-d2d0663714-dce3a65e2d1b
+  tag: 同属光伏材料线
   note: 可复现的钙钛矿闭环与逆向设计工作同属光伏材料线。
 - from: import-2025-iclr-25fbe7a129e2
   to: import-2025-natbiomedeng-2374d7a42c22
+  tag: 生物实验智能体对照
   note: BioDiscoveryAgent 把 CRISPR-GPT 作为相关的生物实验设计智能体引用。
 - from: import-2025-icml-9773c8ec5cb8
   to: import-2025-iclr-25fbe7a129e2
+  tag: 相关智能体
   note: 自动证伪假设的智能体以 BioDiscoveryAgent 为相关工作。
 - from: import-2026-nature-42c6ea046a26
   to: import-2025-j-4607bc7c42-67d9bdecdbad
+  tag: 引用验证案例
   note: 合作科学家系统引用了 AI 复现细菌基因转移机制的验证案例。
 - from: import-2025-natrevchem-1ace2f60deb8
   to: import-2026-commschem-74fe77f9d74c
+  tag: 讨论执行风险
   note: 安全综述讨论了用大模型执行文献合成步骤带来的风险。
 - from: import-2026-icml-7e71650c276e
   to: import-2024-nature-ceac4e731e83
+  tag: 以真实平台为场景
   note: SafeLab 以移动机器人化学家等真实平台为评测场景的参照。
 - from: import-2026-iclr-c4c8601518a1
   to: import-2026-nature-42c6ea046a26
+  tag: 评测合作科学家
   note: HeurekaBench 以合作科学家系统为评测对象之一。
 - from: import-2026-iclr-71c4fa2d466b
   to: import-2026-nature-42c6ea046a26
+  tag: 对比参照
   note: NewtonBench 把合作科学家类系统作为对比参照。
 - from: import-2026-nature-54b49e79eb90
   to: import-2024-ncomms-11c4cdcb36a5
+  tag: 承接电解液平台
   note: 少量实验预测电池寿命承接了高通量加主动学习的电解液平台。
 - from: import-2026-ncomms-7c22cad9a0da
   to: import-2024-ncomms-11c4cdcb36a5
+  tag: 沿用问题设定
   note: 深度主动学习电解液沿用了高通量电解液平台的问题设定。
 - from: import-2026-natrevchem-1db824e9413d
   to: import-2025-natcatal-38abe0fd45d8
+  tag: 列为近期方向
   note: 回顾综述把人—AI—机器人协作列为近期方向。

@@ -10,95 +10,161 @@ const LANE_COLOR = ['var(--ev1)', 'var(--ev2)', 'var(--ev3)', 'var(--ev4)', 'var
 const KIND = { builds: ['承接', 'Builds on'], review: ['综述归纳', 'Review'], evaluate: ['评测对照', 'Evaluation'] };
 const ROLE = { corresponding: ['通讯作者', 'Corresponding'], last: ['末位作者', 'Last author'] };
 
-let data, byId, laneIndex, sel = { type: 'overview' }, onlyMain = false, layout;
+let data, byId, laneIndex, sel = { type: 'overview' }, onlyMain = false, layout, zoom = 0.7;
 
+// Card layout: papers placed by date along wide lanes; key papers are cards, others small tags.
 function computeLayout() {
-  // Fit the time axis to the map column; narrow screens scroll inside the map instead.
-  const avail = (document.querySelector('.t-shell')?.clientWidth || 1100) - 340 - 196 - 40 - 6;
-  const left = 196, right = 40, span = Math.max(560, Math.min(1080, avail)), rowH = 34, lanePad = 18, top = 34;
+  const span = 2520, padX = 28, top = 40, rowH = 64, lanePad = 14;
   const t0 = Date.parse('2024-01-01'), t1 = Date.parse('2027-01-01');
-  const xOf = d => left + (Date.parse(d) - t0) / (t1 - t0) * span;
+  const xOf = d => padX + (Date.parse(d) - t0) / (t1 - t0) * span;
   const pos = new Map(), lanes = [];
   let y = top;
   data.lanes.forEach((lane, li) => {
     const items = data.nodes.filter(n => n.lane === lane.id).sort((a, b) => a.date.localeCompare(b.date));
     const rowsEnd = [];
     for (const n of items) {
-      const x = xOf(n.date), w = 16 + n.label.length * 12.5;
-      let row = rowsEnd.findIndex(end => end < x - 8);
-      if (row < 0) { row = rowsEnd.length; rowsEnd.push(0); }
+      const w = n.primary ? Math.min(220, Math.max(128, n.label.length * 15 + 30)) : Math.min(170, n.label.length * 12.4 + 24);
+      const h = n.primary ? 50 : 28;
+      let x = xOf(n.date);
+      let row = rowsEnd.findIndex(end => end + 14 < x);
+      if (row < 0) { row = rowsEnd.length; rowsEnd.push(-Infinity); }
       rowsEnd[row] = x + w;
-      pos.set(n.id, { x, row, li });
+      pos.set(n.id, { x, w, h, row, li });
     }
-    const rows = Math.max(1, rowsEnd.length), h = rows * rowH + lanePad * 2;
-    for (const n of items) { const p = pos.get(n.id); p.y = y + lanePad + p.row * rowH + rowH / 2; }
-    lanes.push({ lane, li, y, h });
-    y += h;
+    const rows = Math.max(1, rowsEnd.length), laneH = rows * rowH + lanePad * 2;
+    for (const n of items) { const p = pos.get(n.id); p.y = y + lanePad + p.row * rowH + (rowH - p.h) / 2; p.cy = p.y + p.h / 2; }
+    lanes.push({ lane, li, y, h: laneH });
+    y += laneH;
   });
-  return { left, right, span, top, width: left + span + right, height: y + 10, xOf, pos, lanes };
+  const width = padX * 2 + span + 160;
+  return { top, width, height: y + 16, xOf, pos, lanes };
 }
-
-function radius(n) { return 4 + Math.min(10, Math.log10(n.citations + 1) * 3.4); }
 
 function svgEl(tag, attrs) { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); return e; }
 
+// Orthogonal route with rounded corners. Normally from the cited card's right edge to the citing card's
+// left edge; when the two overlap in time, from one card's bottom (or top) edge to the other's.
+function route(a, b, offset) {
+  const xa = a.x + a.w, ya = a.cy, xb = b.x, yb = b.cy;
+  if (xb - xa < 30) {
+    const down = b.cy > a.cy;
+    const sx = Math.min(a.x + a.w - 14, Math.max(a.x + 14, b.x + 18)), sy = down ? a.y + a.h : a.y;
+    const ex = Math.min(b.x + b.w - 14, Math.max(b.x + 18, sx)), ey = down ? b.y : b.y + b.h;
+    if (Math.abs(ex - sx) < 2) return { d: `M ${sx} ${sy} V ${ey}`, segs: [[sx, sy, ex, ey]] };
+    const my = (sy + ey) / 2;
+    return { d: `M ${sx} ${sy} V ${my} H ${ex} V ${ey}`, segs: [[sx, sy, sx, my], [sx, my, ex, my], [ex, my, ex, ey]] };
+  }
+  const mid = Math.round(xa + (xb - xa) * 0.5 + offset), r = Math.min(8, Math.abs(yb - ya) / 2, (xb - xa) / 4);
+  if (Math.abs(yb - ya) < 1) return { d: `M ${xa} ${ya} H ${xb}`, segs: [[xa, ya, xb, yb]] };
+  const s = yb > ya ? 1 : -1;
+  return { d: `M ${xa} ${ya} H ${mid - r} Q ${mid} ${ya} ${mid} ${ya + s * r} V ${yb - s * r} Q ${mid} ${yb} ${mid + r} ${yb} H ${xb}`,
+           segs: [[xa, ya, mid, ya], [mid, ya, mid, yb], [mid, yb, xb, yb]] };
+}
+
+// Place a label along the route where it does not cover any card or an earlier label.
+function placeLabel(segs, w, boxes) {
+  const free = (x, y) => boxes.every(b => x + w / 2 < b.x - 4 || x - w / 2 > b.x + b.w + 4 || y + 10 < b.y - 3 || y - 10 > b.y + b.h + 3);
+  const tries = [];
+  for (const [x1, y1, x2, y2] of segs) for (const t of [0.5, 0.3, 0.7, 0.15, 0.85]) tries.push([x1 + (x2 - x1) * t, y1 + (y2 - y1) * t]);
+  return tries.find(([x, y]) => free(x, y)) || null;
+}
+
 function drawMap() {
-  const L = layout, svg = svgEl('svg', { viewBox: `0 0 ${L.width} ${L.height}`, width: L.width, height: L.height, style: `width:${L.width}px;height:${L.height}px;max-width:none`, role: 'group', 'aria-label': tr('演化图', 'Evolution map') });
-  // Lanes and year bands
-  for (const { lane, li, y, h } of L.lanes) {
-    svg.append(svgEl('rect', { x: 0, y, width: L.width, height: h, class: 'ev-lane' + (li % 2 ? ' alt' : '') + (sel.type === 'lane' && sel.id === lane.id ? ' on' : '') }));
-    const g = svgEl('g', { class: 'ev-lane-tag', tabindex: 0, role: 'button', 'aria-label': `${lane.name}：${lane.question}` });
-    g.append(svgEl('rect', { x: 10, y: y + 10, width: 6, height: h - 20, rx: 3, fill: LANE_COLOR[li] }));
-    const t1 = svgEl('text', { x: 26, y: y + 28, class: 'ev-lane-name' }); t1.textContent = lane.name;
-    g.append(t1);
-    const words = lane.question.match(/.{1,12}/g) || [];
-    words.slice(0, 3).forEach((w, k) => { const t = svgEl('text', { x: 26, y: y + 46 + k * 15, class: 'ev-lane-q' }); t.textContent = w; g.append(t); });
-    const pick = () => select({ type: 'lane', id: lane.id });
-    g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-    svg.append(g);
+  const L = layout, W = L.width, H = L.height;
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W * zoom, height: H * zoom, style: `width:${W * zoom}px;height:${H * zoom}px;max-width:none`, role: 'group', 'aria-label': tr('演化图', 'Evolution map') });
+  const defs = svgEl('defs', {});
+  for (const [id, cls] of [['ev-arrow', 'builds'], ['ev-arrow-main', 'main'], ['ev-arrow-review', 'review'], ['ev-arrow-evaluate', 'evaluate']]) {
+    const m = svgEl('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: cls === 'main' ? 13 : 9, markerHeight: cls === 'main' ? 13 : 9, markerUnits: 'userSpaceOnUse', orient: 'auto' });
+    m.append(svgEl('path', { d: 'M 0 1 L 9 5 L 0 9 z', class: 'ev-arrowhead ' + cls })); defs.append(m);
   }
-  for (const y of ['2024', '2025', '2026', '2027']) {
-    const x = L.xOf(`${y}-01-01`);
-    svg.append(svgEl('line', { x1: x, x2: x, y1: L.top - 8, y2: L.height - 10, class: 'ev-year-line' }));
-    if (y !== '2027') { const t = svgEl('text', { x: x + 8, y: L.top - 14, class: 'ev-year' }); t.textContent = y; svg.append(t); }
+  svg.append(defs);
+  for (const { lane, li, y, h } of L.lanes) svg.append(svgEl('rect', { x: 0, y, width: W, height: h, class: 'ev-lane' + (li % 2 ? ' alt' : '') + (sel.type === 'lane' && sel.id === lane.id ? ' on' : '') }));
+  for (const yr of ['2024', '2025', '2026', '2027']) {
+    for (const q of (yr === '2027' ? ['01'] : ['01', '04', '07', '10'])) {
+      const x = L.xOf(`${yr}-${q}-01`), major = q === '01';
+      svg.append(svgEl('line', { x1: x, x2: x, y1: L.top - (major ? 14 : 6), y2: H - 8, class: 'ev-year-line' + (major ? ' major' : '') }));
+      const t = svgEl('text', { x: x + 6, y: L.top - (major ? 20 : 10), class: major ? 'ev-year' : 'ev-quarter' });
+      t.textContent = major ? (yr === '2027' ? '' : yr) : `${Number(q)}月`;
+      svg.append(t);
+    }
   }
-  // Edges
   const focus = sel.type === 'paper' ? sel.id : null, laneFocus = sel.type === 'lane' ? sel.id : null;
-  const edgeLayer = svgEl('g', {});
-  data.edges.forEach((e, i) => {
-    if (onlyMain && !e.main) return;
-    const a = L.pos.get(e.from), b = L.pos.get(e.to);
-    const mx = (a.x + b.x) / 2, d = `M ${b.x} ${b.y} C ${mx} ${b.y}, ${mx} ${a.y}, ${a.x} ${a.y}`;
-    const touches = focus && (e.from === focus || e.to === focus);
-    const inLane = laneFocus && (byId.get(e.from).lane === laneFocus || byId.get(e.to).lane === laneFocus);
-    const dim = (focus && !touches) || (laneFocus && !inLane) || (sel.type === 'edge' && sel.i !== i);
-    const path = svgEl('path', { d, class: `ev-edge ${e.kind}${e.main ? ' main' : ''}${touches || (sel.type === 'edge' && sel.i === i) ? ' hot' : ''}${dim ? ' dim' : ''}` });
-    const hit = svgEl('path', { d, class: 'ev-edge-hit', tabindex: -1 });
-    const title = svgEl('title', {}); title.textContent = `${byId.get(e.from).label} → ${byId.get(e.to).label}`;
-    hit.append(title);
-    hit.addEventListener('click', () => select({ type: 'edge', i }));
-    edgeLayer.append(path, hit);
-  });
-  svg.append(edgeLayer);
-  // Nodes
+  const mainNodes = new Set(data.mainPath.flat());
   const near = new Set();
   if (focus) data.edges.forEach(e => { if (e.from === focus) near.add(e.to); if (e.to === focus) near.add(e.from); });
-  const mainNodes = new Set(data.mainPath.flat());
+  const casing = svgEl('g', {}), ink = svgEl('g', {}), labels = svgEl('g', {});
+  // Spread vertical segments that would otherwise sit on top of each other.
+  const used = new Map(), pending = [];
+  data.edges.map((e, i) => ({ e, i })).sort((a, b) => Number(a.e.main) - Number(b.e.main)).forEach(({ e, i }) => {
+    if (onlyMain && !e.main) return;
+    const cited = L.pos.get(e.to), citing = L.pos.get(e.from);
+    const key = Math.round((cited.x + cited.w + citing.x) / 2 / 6);
+    const k = used.get(key) || 0; used.set(key, k + 1);
+    const { d, segs } = route(cited, citing, (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 5);
+    const touches = focus && (e.from === focus || e.to === focus);
+    const chosen = sel.type === 'edge' && sel.i === i;
+    const inLane = laneFocus && (byId.get(e.from).lane === laneFocus || byId.get(e.to).lane === laneFocus);
+    const washed = (focus && !touches) || (laneFocus && !inLane) || (sel.type === 'edge' && !chosen);
+    const cls = e.main ? 'main' : e.kind;
+    const g = svgEl('g', { class: 'ev-edge' + (washed ? ' washed' : '') + (touches || chosen ? ' chosen' : ''), role: 'button', tabindex: -1 });
+    g.append(svgEl('path', { d, class: 'ev-casing' + (e.main ? ' main' : '') }));
+    g.append(svgEl('path', { d, class: 'ev-ink ' + cls, 'marker-end': `url(#${e.main ? 'ev-arrow-main' : e.kind === 'builds' ? 'ev-arrow' : 'ev-arrow-' + e.kind})` }));
+    g.append(svgEl('path', { d, class: 'ev-hit' }));
+    const title = svgEl('title', {}); title.textContent = `${KIND[e.kind][0]}：${byId.get(e.to).label} → ${byId.get(e.from).label}${e.note ? '。' + e.note : ''}`; g.append(title);
+    g.addEventListener('click', () => select({ type: 'edge', i }));
+    (e.main ? ink : casing).append(g);
+    if (e.tag && !washed) pending.push({ e, i, segs, force: touches || chosen });
+  });
+  // Labels: cards first, then labels of selected links, then the rest where they fit.
+  const boxes = data.nodes.map(n => L.pos.get(n.id)).map(p => ({ x: p.x, y: p.y, w: p.w, h: p.h }));
+  pending.sort((a, b) => Number(b.force) - Number(a.force) || Number(b.e.main) - Number(a.e.main));
+  for (const { e, i, segs, force } of pending) {
+    {
+      const text = `${tr(...KIND[e.kind])} · ${e.tag}`;
+      const tw = text.length * 11 + 12;
+      let at = placeLabel(segs, tw, boxes);
+      if (!at && force) { const [x1, y1, x2, y2] = segs[Math.floor(segs.length / 2)]; at = [(x1 + x2) / 2, (y1 + y2) / 2]; }
+      if (!at) continue;
+      const [lx, ly] = at; boxes.push({ x: lx - tw / 2, y: ly - 10, w: tw, h: 20 });
+      const lg = svgEl('g', { class: 'ev-edge-label' + (e.main ? ' main' : ''), role: 'button', tabindex: -1 });
+      lg.append(svgEl('rect', { x: lx - tw / 2, y: ly - 10, width: tw, height: 20, rx: 10 }));
+      const t = svgEl('text', { x: lx, y: ly + 4, 'text-anchor': 'middle' }); t.textContent = text; lg.append(t);
+      lg.addEventListener('click', () => select({ type: 'edge', i }));
+      labels.append(lg);
+    }
+  }
+  svg.append(casing, ink);
   for (const n of data.nodes) {
     const p = L.pos.get(n.id), color = LANE_COLOR[p.li];
-    const dim = (focus && n.id !== focus && !near.has(n.id)) || (laneFocus && n.lane !== laneFocus) || (onlyMain && !mainNodes.has(n.id));
-    const g = svgEl('g', { class: 'ev-node' + (n.id === focus ? ' on' : '') + (dim ? ' dim' : '') + (mainNodes.has(n.id) ? ' main' : ''), tabindex: 0, role: 'button', 'aria-label': `${n.label}，${n.year}，${n.citations} 次被引` });
-    g.append(svgEl('circle', { cx: p.x, cy: p.y, r: radius(n) + 3, class: 'ev-halo' }));
-    g.append(svgEl('circle', { cx: p.x, cy: p.y, r: radius(n), fill: n.primary ? color : 'var(--card-solid)', stroke: color, class: 'ev-dot' }));
-    const t = svgEl('text', { x: p.x + radius(n) + 5, y: p.y + 4, class: 'ev-label' + (n.primary ? ' primary' : '') }); t.textContent = n.label;
-    const title = svgEl('title', {}); title.textContent = `${n.title}（${n.venue} · ${n.date} · ${fmt(n.citations)} ${tr('次被引', 'citations')}）`;
-    g.append(t, title);
+    const washed = (focus && n.id !== focus && !near.has(n.id)) || (laneFocus && n.lane !== laneFocus) || (onlyMain && !mainNodes.has(n.id));
+    const g = svgEl('g', { class: 'ev-paper' + (n.primary ? ' primary' : ' minor') + (n.id === focus ? ' chosen' : '') + (near.has(n.id) ? ' near' : '') + (washed ? ' washed' : '') + (mainNodes.has(n.id) ? ' main' : ''), tabindex: 0, role: 'button', 'aria-label': `${n.label}，${n.date}，${n.citations} 次被引` });
+    g.append(svgEl('rect', { x: p.x, y: p.y, width: p.w, height: p.h, rx: n.primary ? 7 : 6, class: 'ev-box', stroke: color }));
+    if (n.primary) {
+      g.append(svgEl('rect', { x: p.x + 2, y: p.y + 7, width: 3.5, height: p.h - 14, rx: 1.5, fill: color }));
+      const t1 = svgEl('text', { x: p.x + 12, y: p.y + 21, class: 'ev-name' }); t1.textContent = n.label;
+      const venue = n.venue.length > 14 ? n.venue.slice(0, 13) + '…' : n.venue;
+      const t2 = svgEl('text', { x: p.x + 12, y: p.y + 39, class: 'ev-sub' }); t2.textContent = `${n.date.slice(0, 7)} · ${venue}`;
+      g.append(t1, t2);
+    } else {
+      const t1 = svgEl('text', { x: p.x + 10, y: p.y + 18, class: 'ev-tag' }); t1.textContent = n.label; g.append(t1);
+    }
+    const title = svgEl('title', {}); title.textContent = `${n.title}（${n.venue} · ${n.date} · ${fmt(n.citations)} ${tr('次被引', 'citations')}）`; g.append(title);
     const pick = () => select({ type: 'paper', id: n.id });
     g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
     svg.append(g);
   }
-  const box = node('div', null, 'ev-map'); box.append(svg);
-  return box;
+  svg.append(labels);
+  // Lane names in a column that stays put while the map scrolls sideways.
+  const names = node('div', null, 'ev-names'); names.style.height = H * zoom + 'px';
+  for (const { lane, li, y, h } of L.lanes) {
+    const b = node('button', null, 'ev-name-tag' + (sel.type === 'lane' && sel.id === lane.id ? ' on' : '')); b.type = 'button';
+    b.style.top = y * zoom + 'px'; b.style.height = h * zoom + 'px'; b.style.setProperty('--lane', LANE_COLOR[li]);
+    b.append(node('strong', lane.name), node('span', lane.question));
+    b.addEventListener('click', () => select({ type: 'lane', id: lane.id }));
+    names.append(b);
+  }
+  const scroller = node('div', null, 'ev-map'); scroller.append(names, svg);
+  return scroller;
 }
 
 function paperItem(n, extra) {
@@ -156,7 +222,7 @@ function select(next) {
 function render() {
   document.title = `${data.summary.title} · AI4S`;
   const head = node('header', null, 't-head'), h = node('div');
-  h.append(node('h1', data.summary.title), node('p', tr('横轴是发表时间，纵轴是技术路线；连线是论文之间的真实引用（OpenAlex），金色粗线是由引用数据算出的发展主干。', 'Time runs left to right, research lines top to bottom; links are actual citations (OpenAlex), and the thick gold line is the main path computed from them.')));
+  h.append(node('h1', data.summary.title), node('p', tr('横轴是发表时间，纵轴是技术路线；箭头是论文之间的真实引用（OpenAlex），从被引论文指向引用它的论文；金色粗线是由引用数据算出的发展主干，带标签的箭头附有关系说明。', 'Time runs left to right, research lines top to bottom; links are actual citations (OpenAlex), and the thick gold line is the main path computed from them.')));
   head.append(h, node('span', data.reviewed ? tr('已人工审核', 'Reviewed') : tr(`AI 起草 · 待人工审核（${data.drafted}）`, 'AI draft · not yet reviewed'), 't-badge' + (data.reviewed ? ' ok' : '')));
   const tools = node('div', null, 't-tools');
   const toggle = node('button', onlyMain ? tr('显示全部连线', 'Show all links') : tr('只看发展主干', 'Main path only'), 't-more'); toggle.type = 'button';
@@ -167,10 +233,17 @@ function render() {
   for (const [cls, zh, en] of [['main', '发展主干', 'Main path'], ['builds', '承接', 'Builds on'], ['review', '综述归纳', 'Review'], ['evaluate', '评测对照', 'Evaluation']]) {
     const s = node('span'); const i = node('i', null, 'ev-key ' + cls); s.append(i, tr(zh, en)); legend.append(s);
   }
-  legend.append(node('span', tr('实心：代表作　空心：其他　圆越大被引越多', 'Filled: key paper · hollow: other · larger means more cited')));
-  tools.append(toggle, reset, legend);
+  legend.append(node('span', tr('大卡片：代表作　小标签：其他论文　箭头：从被引论文指向引用它的论文', 'Cards: key papers · tags: other papers · arrows point from a cited paper to the one citing it')));
+  const zoomBox = node('div', null, 't-seg'); zoomBox.setAttribute('role', 'group'); zoomBox.setAttribute('aria-label', tr('缩放', 'Zoom'));
+  for (const [z, label] of [[0.45, tr('全览', 'Fit')], [0.7, '70%'], [1, '100%']]) {
+    const b = node('button', label); b.type = 'button'; b.setAttribute('aria-pressed', String(zoom === z));
+    b.addEventListener('click', () => { zoom = z; render(); }); zoomBox.append(b);
+  }
+  tools.append(toggle, reset, zoomBox, legend);
+  const prev = document.querySelector('.ev-map'), keep = prev ? [prev.scrollLeft, prev.scrollTop] : null;
   const body = node('div', null, 'ev-body'); body.append(drawMap(), panel());
   const crumbs = node('nav', null, 't-crumb'); crumbs.append(link(tr('分主题', 'Topics'), 'topics.html'), node('span', '›'), node('span', data.summary.title));
+  requestAnimationFrame(() => { const m = document.querySelector('.ev-map'); if (m && keep) { m.scrollLeft = keep[0]; m.scrollTop = keep[1]; } });
   $('t-content').replaceChildren(crumbs, head, tools, body, node('p', tr(`方法：${data.method}`, 'Method: lines, labels and notes were drafted by Claude from the screened top papers; links come from OpenAlex reference lists. Not yet reviewed.'), 't-foot'));
 }
 
