@@ -34,7 +34,11 @@ async function openRankings(years) {
     if (className) el.className = className;
     return el;
   };
-  const cache = new Map(), tagCache = new Map();
+  const cache = new Map(), tagCache = new Map(), people = new Map();
+  read('data/people/index.json').then(index => {
+    for (const p of index.people) for (const id of p.openalex || []) people.set(id,p.slug);
+    if (people.size) render();
+  }).catch(() => {});
   let data, tagData, limit = 20, revision = 0;
   let area = params.get('hotArea') || 'all';
   let tag = params.get('tag') || '';
@@ -107,8 +111,15 @@ async function openRankings(years) {
       info.append(heading,node('p',[paper.venue,authors].filter(Boolean).join(' · '),'hot-meta'));
       if (paper.lead?.name) {
         const lead = node('p','','hot-lead');
-        lead.append(node('span',paper.lead.role === 'corresponding' ? tr('通讯作者','Corresponding') : tr('末位作者','Last author'),'hot-lead-role'),
-          document.createTextNode(' ' + paper.lead.name + (paper.lead.inst ? ' · ' + paper.lead.inst : '')));
+        lead.append(node('span',paper.lead.role === 'corresponding' ? tr('通讯作者','Corresponding') : tr('末位作者','Last author'),'hot-lead-role'),' ');
+        const profile = people.get(paper.lead.id);
+        if (profile) {
+          const a = node('a',paper.lead.name,'hot-lead-link');
+          a.href = 'person.html?' + new URLSearchParams({ id: profile });
+          a.title = tr('查看人物页','Open profile');
+          lead.append(a);
+        } else lead.append(paper.lead.name);
+        if (paper.lead.inst) lead.append(' · ' + paper.lead.inst);
         info.append(lead);
       }
       const excerpt = tr(paper.abstractZh || paper.abstract,paper.abstract || paper.abstractZh);

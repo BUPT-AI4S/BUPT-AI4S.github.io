@@ -284,3 +284,11 @@ python tools/build_paper_index.py --site
 4. 运行 `node --test tests/paper-rankings.test.mjs`，然后提交 `data/paper-rankings/`。
 
 口径：热度主指标是 OpenAlex `cited_by_count`。月均被引 = 被引数 ÷ 发表至快照的月数（不足 1 个月按 1 个月算）。只有月份的日期按 15 日计，只有年份的按 7 月 1 日计。页面底部注明被引次数和作者信息来自 OpenAlex，属于不完全统计。当前三年快照均为 2026-12-02 抓取，覆盖率约 98%–99%。
+
+### 人物页（原型）
+
+`person.html` 列出样例人物，`person.html?id=<slug>` 显示单个人物：人物卡、研究谱系、合作网络、研究方向和库内论文。热点卡片上的负责人如果有人物页，名字会变成链接。
+
+- `data/people.yml`：人物名单。以 OpenAlex 作者 ID 为准；同一个人被拆成多个 ID 时，把这些 ID 都列上，构建时会合并。
+- `data/people/<slug>.notes.yml`：研究谱系，包括研究线、每篇论文一句话说明它解决了什么问题，以及论文之间的关系（延续、换对象、用到、对比）。AI 起草，人工审核后把 `reviewed` 改为 `true`，页面上的「待人工审核」标记会变成「已人工审核」。
+- 生成：先按上一节抓好引用快照和作者数据，再运行 `python tools/build_people.py`，然后提交 `data/people/`。谱系里引用的论文如果不属于这个人，构建会报错。

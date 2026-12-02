@@ -1,0 +1,93 @@
+# 研究谱系标注：AI 根据库内论文摘要起草，未经人工审核。审核后把 reviewed 改为 true。
+# relation.kind：continues 延续 · retargets 换对象 · builds-on 用到前作的方法 · compares 对比或评测
+reviewed: false
+drafted: 2026-12-02
+summary: >-
+  库内 2024–2026 年的 57 篇论文集中在科学机器学习：一条线是物理信息神经网络（PINN）的训练可靠性，
+  一条线是神经算子（DeepONet 及后续架构）作为偏微分方程的快速替代模型，
+  第三条线是 Kolmogorov-Arnold 网络（KAN）作为新的函数表示。这些方法再落到流体、材料、地震、化学动力学和医学等应用上。
+threads:
+- id: operators
+  name: 神经算子架构
+  summary: 在 DeepONet 基础上不断换骨干（拉普拉斯变换、潜空间、Transformer、状态空间模型），并处理频谱偏差。
+  items:
+  - paper: import-2024-natmachintell-85ea6fc10913
+    problem: 提出拉普拉斯神经算子，更好地处理瞬态响应和非周期信号的微分方程。
+  - paper: import-2024-ncomms-5c2a261f240d
+    problem: 在潜空间里学习算子，让复杂物理系统的实时预测成为可能。
+    relation: {to: import-2024-natmachintell-85ea6fc10913, kind: continues}
+  - paper: import-2025-j-1ba458f82d-98d51ad466c5
+    problem: 证明 Transformer 可以作为神经算子，适用于解不够光滑的微分方程。
+    relation: {to: import-2024-ncomms-5c2a261f240d, kind: continues}
+  - paper: import-2026-j-3991fd2dc7-6b4ffcd980f2
+    problem: 用状态空间模型做神经算子，在动力系统预测上兼顾精度和效率。
+    relation: {to: import-2025-j-1ba458f82d-98d51ad466c5, kind: continues}
+  - paper: import-2026-j-3991fd2dc7-a8c15cd5ca0c
+    problem: 神经算子会忽略高频模态而过度平滑；用高频缩放缓解频谱偏差。
+    relation: {to: import-2024-natmachintell-75662e1e3f2e, kind: continues}
+- id: pinn-training
+  name: PINN 的训练与可靠性
+  summary: 解决 PINN 收敛不稳、高维困难和模型设定错误的问题，并分析其学习动力学。
+  items:
+  - paper: import-2024-j-1ba458f82d-183f63682f8f
+    problem: PINN 的收敛和精度不稳定；用基于残差的注意力给训练点加权。
+  - paper: import-2024-j-3991fd2dc7-bf24df10a600
+    problem: 高维偏微分方程的计算量随维数指数增长；让 PINN 处理上千维的问题。
+  - paper: import-2024-j-1ba458f82d-5822e459f4b2
+    problem: 用 Hutchinson 迹估计降低高维、高阶 PINN 的求导开销。
+    relation: {to: import-2024-j-3991fd2dc7-bf24df10a600, kind: continues}
+  - paper: import-2024-j-ce9a52b1f6-a48205849209
+    problem: 用 PINN 发现方程时，模型设定错误会带来偏差；提出纠正方法。
+  - paper: import-2025-j-1ba458f82d-9a54ee23d4f8
+    problem: 系统比较优化器，找出更适合 PINN 和 KAN 的训练方式。
+    relation: {to: import-2024-j-1ba458f82d-183f63682f8f, kind: continues}
+  - paper: import-2026-j-3991fd2dc7-d8ae4b4cc2e4
+    problem: 从梯度信噪比的角度解释 PINN 训练中的相变、扩散平衡和泛化。
+    relation: {to: import-2025-j-1ba458f82d-9a54ee23d4f8, kind: continues}
+  - paper: import-2025-j-1ba458f82d-3fc35f22734a
+    problem: 输入和输出都带噪声时，给 PINN 和神经算子做不确定性量化。
+- id: kan
+  name: KAN 表示
+  summary: 把 KAN 引入物理信息学习和算子学习，与 MLP 公平对比，再提出改进架构。
+  items:
+  - paper: import-2024-j-1ba458f82d-668ea2748534
+    problem: KAN 刚提出，是否优于 MLP 尚不清楚；在微分方程和算子网络上做全面、可复现的对比。
+  - paper: import-2025-j-3991fd2dc7-19c6c0efc3d2
+    problem: 提出 KKAN，用 MLP 内函数加线性组合的两段式结构，并分析其学习动力学。
+    relation: {to: import-2024-j-1ba458f82d-668ea2748534, kind: continues}
+  - paper: import-2025-j-1ba458f82d-9a54ee23d4f8
+    problem: 优化器的选择对 KAN 同样关键。
+    relation: {to: import-2025-j-3991fd2dc7-19c6c0efc3d2, kind: compares}
+- id: solvers
+  name: 与数值求解器融合
+  summary: 让神经网络和传统数值方法各补所短。
+  items:
+  - paper: import-2024-natmachintell-75662e1e3f2e
+    problem: 神经网络难表示高频成分，松弛法难收敛低频；把两者结合成更快的偏微分方程求解器。
+  - paper: import-2024-npjcompumats-641dfec25ea9
+    problem: 材料模拟的直接数值求解代价高；与神经算子交替使用，跨尺度加速。
+    relation: {to: import-2024-natmachintell-75662e1e3f2e, kind: retargets}
+- id: applications
+  name: 工程与科学应用
+  summary: 把神经算子和 PINN 用作具体领域的快速替代模型或方程发现工具。
+  items:
+  - paper: import-2024-j-5d396d92fa-8c1a75ff164f
+    problem: 用 DeepONet 预测未见翼型的流场，作为形状优化的替代模型。
+  - paper: import-2026-j-ce9a52b1f6-7dcb00db920d
+    problem: Fusion-DeepONet 用更少的数据预测随几何变化的高超声速和超声速流动。
+    relation: {to: import-2024-j-5d396d92fa-8c1a75ff164f, kind: continues}
+  - paper: import-2024-j-1ba458f82d-00d7755c2bee
+    problem: 用可解释的神经算子求解含强激波的黎曼问题。
+    relation: {to: import-2024-j-5d396d92fa-8c1a75ff164f, kind: retargets}
+  - paper: import-2024-j-1ba458f82d-9b8a789cc43f
+    problem: 用扩展的 DeepONet 学习刚性化学动力学的解算子。
+    relation: {to: import-2024-j-5d396d92fa-8c1a75ff164f, kind: retargets}
+  - paper: import-2024-j-1ba458f82d-419714a6a01b
+    problem: En-DeepONet 学习可泛化的程函方程算子，用于实时地震定位。
+    relation: {to: import-2024-j-5d396d92fa-8c1a75ff164f, kind: retargets}
+  - paper: import-2024-j-57011f11e4-688ac248c002
+    problem: 在海上浮式结构的数字孪生中，用神经算子实时预测不规则波浪下的结构响应。
+    relation: {to: import-2024-j-5d396d92fa-8c1a75ff164f, kind: retargets}
+  - paper: import-2024-j-1ba458f82d-e7ab0cf56e20
+    problem: 结合 PINN 和符号回归，从数据中发现阿尔茨海默病 tau 蛋白扩散的反应—扩散模型。
+    relation: {to: import-2024-j-ce9a52b1f6-a48205849209, kind: builds-on}

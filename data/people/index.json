@@ -1,0 +1,28 @@
+{
+ "people": [
+  {
+   "slug": "david-baker",
+   "name": "David Baker",
+   "nameZh": "大卫·贝克",
+   "openalex": [
+    "A5053192926"
+   ],
+   "institution": "Howard Hughes Medical Institute",
+   "papers": 21,
+   "citations": 2292,
+   "hot": 14
+  },
+  {
+   "slug": "george-karniadakis",
+   "name": "George Em Karniadakis",
+   "nameZh": null,
+   "openalex": [
+    "A5009658255"
+   ],
+   "institution": "Brown University",
+   "papers": 57,
+   "citations": 4098,
+   "hot": 38
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+# 研究谱系标注：AI 根据库内论文摘要起草，未经人工审核。审核后把 reviewed 改为 true。
+# relation.kind：continues 延续（同一条线的下一步）· retargets 换对象（方法相同，用到新问题上）
+#                builds-on 用到前作的方法 · compares 对比或评测
+reviewed: false
+drafted: 2026-12-02
+summary: >-
+  库内 2024–2026 年的 21 篇论文围绕一个主线：用深度学习把蛋白质从「预测结构」推进到「按需设计功能」。
+  结构预测工具（RoseTTAFold 系列）提供对复合物的理解，生成模型（RFdiffusion 系列）从骨架级走到原子级，
+  再用于酶、结合蛋白、小分子传感器、膜蛋白和组装材料等具体目标。
+threads:
+- id: prediction
+  name: 结构与相互作用预测
+  summary: RoseTTAFold 系列从单链扩展到核酸复合物和蛋白互作，为后续设计提供结构理解。
+  items:
+  - paper: import-2024-nmeth-88cb79546116
+    problem: 没有同源模板时，蛋白—核酸复合物的结构几乎无法预测；RoseTTAFoldNA 把预测扩展到蛋白—DNA/RNA 复合物。
+  - paper: import-2024-nmicrobiol-825bed22244e
+    problem: 用轻量的 RoseTTAFold2-Lite 在病原菌全蛋白组中筛查蛋白互作并预测复合物结构。
+    relation: {to: import-2024-nmeth-88cb79546116, kind: retargets}
+- id: generative
+  name: 生成式设计方法
+  summary: 扩散模型从序列空间、骨架级逐步走到原子级，能直接摆放催化位点等复杂功能原子。
+  items:
+  - paper: import-2024-nbt-c9fc45f01bae
+    problem: 骨架扩散难以控制序列属性；ProteinGenerator 在序列空间做扩散，实现多构象和带功能约束的设计。
+  - paper: import-2025-nmeth-1b5ed83dd1ef
+    problem: 以往方法要预先指定催化残基的位置；RFdiffusion2 直接从原子级的活性位点描述生成酶骨架。
+    relation: {to: import-2024-nbt-c9fc45f01bae, kind: continues}
+  - paper: import-2026-j-d2d0663714-2e384dc3df6d
+    problem: RFdiffusion3 用自由原子扩散同时满足大量原子级约束，适用于蛋白以外的生物大分子。
+    relation: {to: import-2025-nmeth-1b5ed83dd1ef, kind: continues}
+- id: enzymes
+  name: 从头设计酶
+  summary: 把生成模型用于多步反应的酶，并逐步提高活性位点的预组织程度。
+  items:
+  - paper: import-2025-j-d2d0663714-a1a32a23031d
+    problem: 多步反应的复杂活性位点难以设计；以丝氨酸水解酶为模型，结合 RFdiffusion 与逐步评估活性位点预组织的方法。
+  - paper: import-2025-nature-5fa41effb92b
+    problem: 把同样的思路用到含金属的水解酶，得到催化效率更高的设计。
+    relation: {to: import-2025-j-d2d0663714-a1a32a23031d, kind: retargets}
+- id: binders
+  name: 结合蛋白与治疗应用
+  summary: 针对毒素、致癌蛋白异构体和分子伴侣设计高选择性结合蛋白。
+  items:
+  - paper: import-2025-nature-c8a0c51c6ad2
+    problem: 蛇毒中的三指毒素缺乏好的中和手段；从头设计的结合蛋白可以中和致命毒素。
+  - paper: import-2025-j-0b75c492f7-31f70a72bfae
+    problem: 设计 Hsp70 的激活蛋白，用来溶解细胞内的蛋白凝聚体。
+    relation: {to: import-2025-nature-c8a0c51c6ad2, kind: retargets}
+  - paper: import-2026-j-0b75c492f7-4b70f05a48ef
+    problem: RAS 各异构体只在无序的 C 端有差别，难以区分；设计出只结合特定异构体的蛋白。
+    relation: {to: import-2025-nature-c8a0c51c6ad2, kind: retargets}
+- id: small-molecules
+  name: 小分子结合与传感
+  summary: 设计口袋形状可变的蛋白家族，用于结合并检测任意小分子。
+  items:
+  - paper: import-2024-j-d2d0663714-fbb1b80c0104
+    problem: 用重复单元组成的伪环结构包围中心口袋，设计能结合多种小分子并用于传感的蛋白。
+  - paper: import-2026-ncomms-6a1bda75c0f4
+    problem: 结合深度学习与物理方法，生成口袋几何多样的蛋白家族，按需做小分子传感器。
+    relation: {to: import-2024-j-d2d0663714-fbb1b80c0104, kind: continues}
+- id: membrane
+  name: 膜蛋白
+  summary: 先设计可溶的膜蛋白类似物，再用设计蛋白帮助真实膜蛋白溶解和解析结构。
+  items:
+  - paper: import-2024-nature-6a3b7b5e3d43
+    problem: 复杂折叠很难单靠计算设计；设计出 GPCR 等膜蛋白拓扑的可溶类似物。
+  - paper: import-2026-j-d2d0663714-87712ea42479
+    problem: 膜蛋白疏水表面大，难以表达和解析；用设计蛋白使天然膜蛋白可溶，同时保留其结构。
+    relation: {to: import-2024-nature-6a3b7b5e3d43, kind: continues}
+- id: assemblies
+  name: 组装与材料
+  summary: 把蛋白当作带方向性的「键」，设计规则的组装体和蛋白—无机界面。
+  items:
+  - paper: import-2025-nmat-4cfc3e9c05ec
+    problem: 蛋白形状复杂，难以实现方向性的相互作用；提出以「键」为中心的模块化组装设计。
+  - paper: import-2026-ncomms-57d30d522722
+    problem: 解释设计蛋白在液—固界面上组装时，溶剂力和对称性破缺带来的意外图案。
+    relation: {to: import-2025-nmat-4cfc3e9c05ec, kind: retargets}
