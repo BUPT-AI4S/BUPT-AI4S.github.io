@@ -35,6 +35,18 @@
       s.parentNode.insertBefore(hm, s);
     })();
   </script>
+  <style>
+    .student-showcase-card { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: clamp(20px, 3vw, 36px); align-items: center; }
+    .student-showcase-copy { min-width: 0; }
+    .student-showcase-card h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.55; overflow-wrap: anywhere; }
+    .student-showcase-card .index-pill { font-size: .875rem; }
+    .student-showcase-card .people { margin: 12px 0 20px; }
+    .student-showcase-media { min-width: 0; margin: 0; }
+    .student-showcase-media video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; border: 1px solid var(--stroke); border-radius: 12px; }
+    .student-showcase-media video:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .student-showcase-media figcaption { margin-top: 10px; color: var(--muted); font-size: .875rem; }
+    @media (max-width: 800px) { .student-showcase-card { grid-template-columns: minmax(0, 1fr); } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#about">
@@ -64,6 +76,7 @@
             <a href="#domains"><span class="lang-zh">方向</span><span class="lang-en">Domains</span></a>
             <a href="#team"><span class="lang-zh">团队</span><span class="lang-en">Team</span></a>
             <a href="#assessment"><span class="lang-zh">考核</span><span class="lang-en">Assessment</span></a>
+            <a href="#student-showcase"><span class="lang-zh">学生优秀作品</span><span class="lang-en">Student showcase</span></a>
             <a href="#lectures"><span class="lang-zh">讲义</span><span class="lang-en">Lectures</span></a>
             <a href="#join"><span class="lang-zh">入群</span><span class="lang-en">Join</span></a>
             <a href="#resources"><span class="lang-zh">资料</span><span class="lang-en">Resources</span></a>
@@ -151,6 +164,7 @@
           <span class="lang-en">Course development team: Yuxiang Zhang, Jianhua Yuan, Cheng Yang, Chuan Shi, Guangyu Wang, Yong Liu, Shibiao Xu, Heruge Qu, Jianwang Zhai, Guoshun Nan, Jianhua Zhang</span>
         </p>
         <div class="cta-row">
+          <a class="btn btn-ghost" href="#student-showcase"><span class="lang-zh">学生优秀作品展示</span><span class="lang-en">Student showcase</span></a>
           <a class="btn btn-primary" href="#registration">
             <span class="lang-zh">课程组队报名</span>
             <span class="lang-en">Team registration</span>
@@ -722,6 +736,37 @@
             </a>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="student-showcase" aria-labelledby="student-showcase-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Student Showcase</span>
+          <h2 id="student-showcase-title"><span class="lang-zh">学生优秀作品展示</span><span class="lang-en">Outstanding student projects</span></h2>
+          <p class="lang-zh">展示同学们在科学智能课程中的探索与实践。</p>
+          <p class="lang-en">Explore student work from the AI for Science course.</p>
+        </div>
+        <article class="card student-showcase-card" aria-labelledby="student-project-duan-title">
+          <div class="student-showcase-copy">
+            <span class="index-pill"><span class="lang-zh">优秀课程作业</span><span class="lang-en">Featured course project</span></span>
+            <h3 id="student-project-duan-title"><span class="lang-zh">当大模型成为进化算子——AI数学构造智能体的几何反馈与可信度实证研究</span><span class="lang-en">When Large Language Models Become Evolutionary Operators: An Empirical Study of Geometric Feedback and Trustworthiness in AI Agents for Mathematical Construction</span></h3>
+            <p><span class="lang-zh">小组成员</span><span class="lang-en">Team members</span></p>
+            <div class="people">
+              <span class="person"><span class="lang-zh">段永琦</span><span class="lang-en">Yongqi Duan</span></span>
+              <span class="person"><span class="lang-zh">窦文卓</span><span class="lang-en">Wenzhuo Dou</span></span>
+              <span class="person"><span class="lang-zh">扶茂林</span><span class="lang-en">Maolin Fu</span></span>
+            </div>
+            <a class="btn btn-ghost" href="https://ai4s-course-replay-2026.oss-cn-beijing.aliyuncs.com/%E5%AD%A6%E7%94%9F%E4%BC%98%E7%A7%80%E4%BD%9C%E5%93%81%E5%B1%95%E7%A4%BA%EF%BC%88%E6%AE%B5%E6%B0%B8%E7%90%A6%E7%BB%84%EF%BC%89.mp4" target="_blank" rel="noopener noreferrer"><span class="lang-zh">在新窗口观看</span><span class="lang-en">Watch in a new window</span></a>
+          </div>
+          <figure class="student-showcase-media">
+            <video controls playsinline preload="metadata" aria-labelledby="student-project-duan-title" aria-describedby="student-project-duan-caption">
+              <source src="https://ai4s-course-replay-2026.oss-cn-beijing.aliyuncs.com/%E5%AD%A6%E7%94%9F%E4%BC%98%E7%A7%80%E4%BD%9C%E5%93%81%E5%B1%95%E7%A4%BA%EF%BC%88%E6%AE%B5%E6%B0%B8%E7%90%A6%E7%BB%84%EF%BC%89.mp4" type="video/mp4">
+              <span class="lang-zh">浏览器不支持内嵌视频，请使用“在新窗口观看”链接。</span><span class="lang-en">Use the “Watch in a new window” link if embedded playback is unavailable.</span>
+            </video>
+            <figcaption id="student-project-duan-caption"><span class="lang-zh">作品展示视频 · 段永琦、窦文卓、扶茂林</span><span class="lang-en">Project video · Yongqi Duan, Wenzhuo Dou, Maolin Fu</span></figcaption>
+          </figure>
+        </article>
       </div>
     </section>
 
