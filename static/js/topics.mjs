@@ -27,7 +27,7 @@ function crumbs(...items) {
 function dataNote(data) {
   const dates = [...new Set(Object.values(data.retrievedAt))].join(' / ');
   return node('p', tr(`论文归类：${data.method} 被引次数来自 OpenAlex（截至 ${dates}），属于不完全统计；团队以通讯作者（没有标记时取末位作者）代表。`,
-    `Papers were assigned by keyword recall and then screened by Claude reading titles; not yet reviewed by people. Citations from OpenAlex (as of ${dates}), incomplete. A team is represented by its corresponding (or last) author.`), 't-note');
+    `Papers were assigned by keyword recall and then screened by Claude reading titles. Citations from OpenAlex (as of ${dates}), incomplete. A team is represented by its corresponding (or last) author.`), 't-note');
 }
 function paperRow(p, i) {
   const li = node('li', null, 't-paper');
@@ -98,7 +98,7 @@ async function overview() {
     const list = node('div', null, 'f-list');
     index.topics.forEach((t, i) => list.append(fieldCard(t, maps[t.id], i)));
     $('t-content').replaceChildren(crumbs([tr('热点论文', 'Top cited'), 'papers.html?tab=hot'], tr('研究领域', 'Fields')), head, list,
-      node('p', tr('说明：现状和技术路线由 Claude 根据本站收录的热点论文起草，尚未人工审核；论文数为每年经判别确认的热点候选论文。', 'Note: summaries and research lines were drafted by Claude from the top papers in this collection and are not yet reviewed; counts are screened top papers per year.'), 't-foot'));
+      node('p', tr('说明：现状和技术路线由 Claude 根据本站收录的热点论文整理；论文数为每年经判别确认的热点候选论文。', 'Note: summaries and research lines were written by Claude from the top papers in this collection; counts are screened top papers per year.'), 't-foot'));
   };
   render();
   document.addEventListener('ai4s-language-change', render);
@@ -196,7 +196,7 @@ async function detail() {
     document.title = `${s.zh} · ${tr('领域现状与演进', 'State of the field')} · AI4S`;
     const head = node('header', null, 't-head'), h = node('div');
     h.append(node('h1', tr(`${s.zh}：领域现状与演进`, `${s.en}: state of the field`)), node('p', s.definition));
-    head.append(h, node('span', note?.reviewed ? tr('已人工审核', 'Reviewed') : tr(`AI 起草 · 待人工审核${note?.drafted ? '（' + note.drafted + '）' : ''}`, 'AI draft · not yet reviewed'), 't-badge' + (note?.reviewed ? ' ok' : '')));
+    head.append(h);
     const parts = [crumbs([tr('分主题', 'Topics'), 'topics.html'], [data.zh, 'topic.html?' + new URLSearchParams({ id: data.id, sub: s.id })], tr('现状与演进', 'State of the field')), head];
     if (note) {
       const status = node('section', null, 't-status'); status.append(node('span', tr('现状', 'Where it stands'), 't-label'), node('p', note.status));
@@ -226,8 +226,8 @@ async function detail() {
     }
     years.append(grid); parts.push(years);
     if (note?.open?.length) { const o = node('section', null, 't-section'); o.append(node('h2', tr('开放问题与趋势', 'Open questions'))); const ul = node('ul', null, 't-open'); for (const q of note.open) ul.append(node('li', q)); o.append(ul); parts.push(o); }
-    parts.push(node('p', tr('说明：现状与时间线由 AI 根据本站收录论文起草，审核前仅供参考，引用的论文都可以点开核对；热点对比按被引次数（OpenAlex）排序，属于不完全统计。',
-      'Note: the overview and timeline are an AI draft based on papers in this collection, for reference until reviewed; every cited paper can be opened. The comparison is ranked by OpenAlex citations, which are incomplete.'), 't-foot'));
+    parts.push(node('p', tr('说明：现状与时间线根据本站收录论文整理，引用的论文都可以点开；热点对比按被引次数（OpenAlex）排序，属于不完全统计。',
+      'Note: the overview and timeline are based on papers in this collection; every cited paper can be opened. The comparison is ranked by OpenAlex citations, which are incomplete.'), 't-foot'));
     $('t-content').replaceChildren(...parts);
   };
   render();

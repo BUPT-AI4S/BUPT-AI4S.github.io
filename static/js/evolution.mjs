@@ -363,11 +363,12 @@ function pTiles(sec) {
   (sec.items || []).forEach(it => { const [name, desc] = splitHead(it.text); const d = node('div', null, 'pm-tile'); d.append(node('strong', name), node('p', desc), chipRow(it.papers)); box.append(d); });
   return pSection(sec, '', box);
 }
+// Columns that leave no half-empty last row: 6 → 3×2, 8 → 4×2, 5 → 3+2.
+const evenCols = n => n <= 4 ? n : n % 4 === 0 ? 4 : 3;
 function pResults(sec) {
   const rows = (sec.items || []).map(it => ({ it, n: byId.get((it.papers || [])[0]) })).sort((a, b) => (a.n?.date || '').localeCompare(b.n?.date || ''));
   const max = Math.max(1, ...rows.map(r => r.n?.citations || 0));
-  const ol = node('ol', null, 'pm-results'), n = rows.length;
-  ol.style.setProperty('--cols', n <= 4 ? n : n % 3 === 0 || n === 5 ? 3 : 4);
+  const ol = node('ol', null, 'pm-results'); ol.style.setProperty('--cols', evenCols(rows.length));
   rows.forEach(({ it, n }) => {
     const li = node('li'); li.append(node('span', n ? n.year : '', 'pm-year'));
     const body = node('div'); body.append(node('p', it.text.replace(/（[^）]*\d{4}）。?$/, '。')));
@@ -381,7 +382,7 @@ function pResults(sec) {
   return pSection(sec, '', ol);
 }
 function pTeams(sec) {
-  const ul = node('ul', null, 'pm-teams');
+  const ul = node('ul', null, 'pm-teams'); ul.style.setProperty('--cols', evenCols((sec.items || []).length));
   (sec.items || []).forEach(it => {
     const [who, focus] = splitHead(it.text), m = who.match(/^(.*?)（(.*)）$/);
     const li = node('li'); const id = node('div', null, 'pm-who'); id.append(node('strong', m ? m[1] : who), node('span', m ? m[2] : ''));
@@ -477,6 +478,16 @@ function popover(z) {
   } else if (sel.type === 'lane') {
     const ln = layout.lanes.find(l => l.lane.id === sel.id);
     left = namesW + 12; top = ln.y * z + 8;
+  } else if (sel.type === 'stage') {
+    // Sit just below (or above) the stage's own line so its highlighted papers stay visible.
+    const { lane, st } = stageOf(sel.id), ln = layout.lanes.find(l => l.lane.id === lane.id), [a] = stageSpan(st);
+    left = namesW + layout.xOf(`${a}-01-01`) * z + 6;
+    if (left + W > contentW - 8) left = contentW - W - 8;
+    const below = (ln.y + ln.h) * z + 6;
+    if (contentH - below >= 400 || ln.y * z < 400) top = below;
+    else { top = ln.y * z - 6; box.style.transform = 'translateY(-100%)'; }
+    box.style.left = Math.max(namesW + 6, left) + 'px'; box.style.top = top + 'px'; box.style.width = W + 'px';
+    return box;
   } else {
     const [x, y] = sel.at || [layout.width / 2, layout.height / 2];
     left = namesW + x * z + 14; top = y * z - 20;
@@ -543,12 +554,15 @@ function details(asPopover) {
       node('p', e.note || tr(`「${a.label}」（${a.year}）引用了「${b.label}」（${b.year}）。`, `“${a.label}” (${a.year}) cites “${b.label}” (${b.year}).`), 'ev-text'));
     const ul = node('ul', null, 'ev-list'); ul.append(paperItem(a), paperItem(b)); box.append(ul);
   } else {
-    box.append(node('span', tr('领域现状', 'Where the field stands'), 't-label'), node('p', data.summary.now, 'ev-text'), node('p', data.summary.trend, 'ev-text'),
-      node('span', tr('发展主干（由引用数据计算）', 'Main path (computed from citations)'), 't-label'));
+    box.classList.add('ev-overview');
+    const story = node('div'), path = node('div');
+    story.append(node('span', tr('演进脉络', 'How the field moved'), 't-label'), ...String(data.summary.trend || '').split('\n').filter(Boolean).map(t => node('p', t, 'ev-text')));
+    path.append(node('span', tr('发展主干（由引用数据计算）', 'Main path (computed from citations)'), 't-label'));
     const ol = node('ol', null, 'ev-list ev-path');
     const chain = [data.mainPath[0]?.[1], ...data.mainPath.map(([citing]) => citing)].filter(Boolean);
     chain.forEach(id => ol.append(paperItem(byId.get(id))));
-    box.append(ol, node('p', tr('主干是引用网络中「被经过次数」最多的一条链（主路径分析），表示知识最主要的流动方向。点路线名、论文或箭头，详情会显示在它旁边。', 'The main path is the chain of citation links traversed most often (main path analysis). Click a line name, paper or link for details.'), 't-note'));
+    box.append(story, path);
+    path.append(ol, node('p', tr('主干是引用网络中「被经过次数」最多的一条链（主路径分析），表示知识最主要的流动方向。点路线名、论文或箭头，详情会显示在它旁边。', 'The main path is the chain of citation links traversed most often (main path analysis). Click a line name, paper or link for details.'), 't-note'));
   }
   return box;
 }
@@ -561,13 +575,8 @@ function select(next) {
 
 function render() {
   document.title = `${data.summary.title} · AI4S`;
-  const head = node('header', null, 't-head ev-head'), h = node('div', null, 'ev-head-title'), cols = node('div', null, 'ev-head-cols');
-  for (const [zh, en, text] of [['现状', 'Now', data.summary.now], ['三年变化', 'Over three years', data.summary.trend]]) {
-    if (!text) continue; const c = node('div'); c.append(node('span', tr(zh, en), 't-label'), node('p', text)); cols.append(c);
-  }
-  h.append(node('h1', data.summary.title));
-  head.append(h, cols);
-  h.append(node('span', data.reviewed ? tr('已人工审核', 'Reviewed') : tr(`AI 起草 · 待人工审核（${data.drafted}）`, 'AI draft · not yet reviewed'), 't-badge' + (data.reviewed ? ' ok' : '')));
+  const head = node('header', null, 't-head ev-head');
+  head.append(node('h1', data.summary.title), node('p', data.summary.now));
   const tools = node('div', null, 't-tools');
   const toggle = node('div', null, 't-seg'); toggle.setAttribute('role', 'group'); toggle.setAttribute('aria-label', tr('显示哪些连线', 'Links shown'));
   for (const [m, zh, en] of [['key', '关键关系', 'Key links'], ['all', '全部引用', 'All citations'], ['main', '只看主干', 'Main path only']]) {
@@ -598,7 +607,7 @@ function render() {
   const crumbs = node('nav', null, 't-crumb'); crumbs.append(link(tr('研究领域', 'Fields'), 'topics.html'), node('span', '›'), node('span', data.summary.title));
   requestAnimationFrame(() => { const m = document.querySelector('.ev-map'); if (m && keep) { m.scrollLeft = keep[0]; m.scrollTop = keep[1]; } });
   const intro = [primerSection(), guide()].filter(Boolean);
-  $('t-content').replaceChildren(crumbs, head, ...intro, tools, body, node('p', tr(`方法：${data.method}`, 'Method: lines, labels and notes were drafted by Claude from the screened top papers; links come from OpenAlex reference lists. Not yet reviewed.'), 't-foot'));
+  $('t-content').replaceChildren(crumbs, head, ...intro, tools, body, node('p', tr(`方法：${data.method}`, 'Method: lines, labels and notes were drafted by Claude from the screened top papers; links come from OpenAlex reference lists.'), 't-foot'));
 }
 
 async function start() {
