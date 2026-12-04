@@ -254,40 +254,151 @@ function stageList(lane) {
   }
   return ol;
 }
-// Field primer: short knowledge cards above the map, plus the stages of every line.
+// Field primer above the map. Layout borrows from topic pages such as Our World in Data:
+// key points first, then each part in the form that suits it, with details on demand.
+let primerModule = 0;
+const chipRow = ids => { const p = node('span', null, 'ev-chips'); (ids || []).forEach(id => { const c = paperChip(id); if (c) p.append(c); }); return p; };
+const splitHead = text => { const i = text.indexOf('：'); return i < 0 ? [text, ''] : [text.slice(0, i), text.slice(i + 1)]; };
+function pSection(sec, cls, ...kids) {
+  const s = node('section', null, 'pm-sec ' + (cls || '')); s.id = 'pm-' + sec.id;
+  s.append(node('h3', sec.title)); if (sec.body) s.append(node('p', sec.body, 'pm-lead')); s.append(...kids.filter(Boolean));
+  return s;
+}
+function pLoop(sec) {
+  const items = sec.items || [], ring = items.slice(0, 3), hub = items[3];
+  const W = 300, H = 270, cx = 150, cy = 140, R = 96;
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, style: `width:${W}px;height:${H}px;max-width:100%`, class: 'pm-loop', role: 'group', 'aria-label': sec.title });
+  const defs = svgEl('defs', {}); const m = svgEl('marker', { id: 'pm-arrow', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto' });
+  m.append(svgEl('path', { d: 'M0 1 L9 5 L0 9z', class: 'pm-arrowhead' })); defs.append(m); svg.append(defs);
+  const at = k => { const a = -Math.PI / 2 + k * 2 * Math.PI / ring.length; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
+  ring.forEach((_, k) => {
+    const a0 = -Math.PI / 2 + k * 2 * Math.PI / ring.length + 0.42, a1 = -Math.PI / 2 + (k + 1) * 2 * Math.PI / ring.length - 0.42;
+    svg.append(svgEl('path', { d: `M ${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)} A ${R} ${R} 0 0 1 ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)}`, class: 'pm-arc', 'marker-end': 'url(#pm-arrow)' }));
+  });
+  const nodeG = (k, x, y, r, label, hubCls) => {
+    const g = svgEl('g', { class: 'pm-node' + hubCls + (primerModule === k ? ' on' : ''), tabindex: 0, role: 'button', 'aria-pressed': String(primerModule === k) });
+    g.append(svgEl('circle', { cx: x, cy: y, r }));
+    const t = svgEl('text', { x, y: y + 5, 'text-anchor': 'middle' }); t.textContent = label; g.append(t);
+    const pick = () => { primerModule = k; const sec2 = document.getElementById('pm-' + sec.id); sec2.replaceWith(pLoop(sec)); };
+    g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    return g;
+  };
+  ring.forEach((it, k) => { const [x, y] = at(k); svg.append(nodeG(k, x, y, 36, splitHead(it.text)[0].split('与')[0].slice(0, 4), '')); });
+  if (hub) svg.append(nodeG(3, cx, cy, 30, splitHead(hub.text)[0].split('与')[0].slice(0, 4), ' hub'));
+  const cur = items[primerModule] || items[0], [name, desc] = splitHead(cur.text);
+  const detail = node('div', null, 'pm-loop-detail');
+  detail.append(node('span', primerModule === 3 ? tr('贯穿全程', 'Throughout') : tr(`第 ${primerModule + 1} 步`, `Step ${primerModule + 1}`), 'pm-step'), node('h4', name), node('p', desc), chipRow(cur.papers));
+  const steps = node('ol', null, 'pm-steps');
+  items.forEach((it, k) => { const b = node('button', splitHead(it.text)[0], k === primerModule ? 'on' : ''); b.type = 'button'; b.addEventListener('click', () => { primerModule = k; document.getElementById('pm-' + sec.id).replaceWith(pLoop(sec)); }); const li = node('li'); li.append(b); steps.append(li); });
+  detail.append(steps);
+  const row = node('div', null, 'pm-loop-row'); row.append(svg, detail);
+  return pSection(sec, 'wide', row);
+}
+function pSpectrum(sec) {
+  const ol = node('ol', null, 'pm-spectrum');
+  (sec.items || []).forEach((it, k) => { const [name, desc] = splitHead(it.text); const li = node('li'); li.append(node('span', String(k + 1), 'pm-dot'), node('strong', name), node('p', desc), chipRow(it.papers)); ol.append(li); });
+  const scale = node('div', null, 'pm-scale'); scale.append(node('span', tr('人参与多', 'More human')), node('span', tr('自主程度 →', 'Autonomy →')), node('span', tr('机器自主多', 'More machine')));
+  return pSection(sec, 'wide', scale, ol);
+}
+function pMatrix() {
+  const lanes = data.lanes.filter(l => l.stages?.length); if (!lanes.length) return null;
+  const years = ['2024', '2025', '2026'], grid = node('div', null, 'pm-matrix');
+  grid.append(node('span', '', 'pm-mh'), ...years.map(y => node('span', y, 'pm-mh')));
+  lanes.forEach(l => {
+    const li = data.lanes.indexOf(l), row = li + 2;
+    const b = node('button', l.name, 'pm-mlane'); b.type = 'button'; b.style.gridRow = row; b.style.setProperty('--lane', LANE_COLOR[li]);
+    b.addEventListener('click', () => { select({ type: 'lane', id: l.id }); document.querySelector('.ev-map')?.scrollIntoView({ block: 'nearest' }); });
+    grid.append(b);
+    l.stages.forEach(st => {
+      const ys = String(st.period).match(/\d{4}/g) || ['2024'], a = years.indexOf(ys[0]), z = years.indexOf(ys[ys.length - 1]);
+      const c = node('div', null, 'pm-cell'); c.style.gridRow = row; c.style.gridColumn = `${a + 2} / ${z + 3}`; c.style.setProperty('--lane', LANE_COLOR[li]);
+      c.append(node('em', st.period), node('strong', st.title)); c.title = st.body;
+      c.addEventListener('mouseenter', () => highlight(st.papers || [])); c.addEventListener('mouseleave', () => highlight(null));
+      grid.append(c);
+    });
+  });
+  const s = node('section', null, 'pm-sec wide'); s.id = 'pm-stages';
+  s.append(node('h3', tr('演进路线', 'How each line evolved')), node('p', tr('每一行是一条技术路线，格子是这条路线在那几年的主要做法。鼠标停在格子上，下方演化图会标出相应论文；点路线名看详细阶段。', 'Each row is a research line; hover a cell to mark its papers on the map, click a line for details.'), 'pm-lead'), grid);
+  return s;
+}
+function pTiles(sec) {
+  const box = node('div', null, 'pm-tiles');
+  (sec.items || []).forEach(it => { const [name, desc] = splitHead(it.text); const d = node('div', null, 'pm-tile'); d.append(node('strong', name), node('p', desc), chipRow(it.papers)); box.append(d); });
+  return pSection(sec, '', box);
+}
+function pResults(sec) {
+  const rows = (sec.items || []).map(it => ({ it, n: byId.get((it.papers || [])[0]) })).sort((a, b) => (a.n?.date || '').localeCompare(b.n?.date || ''));
+  const max = Math.max(1, ...rows.map(r => r.n?.citations || 0));
+  const ol = node('ol', null, 'pm-results');
+  rows.forEach(({ it, n }) => {
+    const li = node('li'); li.append(node('span', n ? n.year : '', 'pm-year'));
+    const body = node('div'); body.append(node('p', it.text.replace(/（[^）]*\d{4}）。?$/, '。')));
+    if (n) {
+      const meta = node('p', null, 'pm-meta'); const bar = node('i'); bar.style.width = Math.max(4, n.citations / max * 100) + '%';
+      const track = node('span', null, 'pm-bar'); track.append(bar);
+      meta.append(node('span', `${n.venue}`), track, node('span', `${fmt(n.citations)} ${tr('次被引', 'cites')}`)); body.append(meta);
+    }
+    body.append(chipRow(it.papers)); li.append(body); ol.append(li);
+  });
+  return pSection(sec, '', ol);
+}
+function pTeams(sec) {
+  const ul = node('ul', null, 'pm-teams');
+  (sec.items || []).forEach(it => {
+    const [who, focus] = splitHead(it.text), m = who.match(/^(.*?)（(.*)）$/);
+    const li = node('li'); const id = node('div', null, 'pm-who'); id.append(node('strong', m ? m[1] : who), node('span', m ? m[2] : ''));
+    const tags = node('div', null, 'pm-tags'); focus.replace(/。$/, '').split('、').forEach(f => tags.append(node('span', f)));
+    li.append(id, tags, chipRow(it.papers)); ul.append(li);
+  });
+  return pSection(sec, '', ul);
+}
+function pOpen(sec) {
+  const box = node('div', null, 'pm-open'); (sec.items || []).forEach(it => { const d = node('div'); d.append(node('strong', it.text), chipRow(it.papers)); box.append(d); });
+  return pSection(sec, 'pm-callout', box);
+}
+function pGeneric(sec) {
+  const kids = [];
+  if (sec.items?.length) { const ul = node('ul', null, 'ev-items'); sec.items.forEach(it => { const li = node('li'); li.append(node('span', it.text), chipRow(it.papers)); ul.append(li); }); kids.push(ul); }
+  return pSection(sec, '', ...kids);
+}
 function primerSection() {
   if (!data.primer?.length) return null;
-  const box = node('details', null, 'ev-primer'); box.id = 'primer'; box.open = primerOpen;
-  box.addEventListener('toggle', () => { primerOpen = box.open; });
+  const by = Object.fromEntries(data.primer.map(s => [s.id, s]));
   const name = data.summary.title.split('：')[0];
-  const sum = node('summary'); sum.append(node('strong', tr(`领域知识卡片：读懂${name}`, `Field primer: ${name}`)), node('span', tr('定义、架构、工作模式、应用、代表成果、团队和演进', 'definition, architecture, modes, uses, results, teams and stages'), 'ev-primer-sub'));
-  const grid = node('div', null, 'ev-primer-grid');
+  const wrap = node('section', null, 'pm'); wrap.id = 'primer';
+  // Top band: definition, numbers and key points stay visible.
+  const top = node('div', null, 'pm-top'), def = node('div', null, 'pm-def');
+  def.append(node('span', tr('领域知识卡片', 'Field primer'), 'pm-kicker'), node('h2', tr(`什么是${name}`, `What is ${name}`)));
+  if (by.definition) def.append(node('p', by.definition.body));
+  const stats = node('div', null, 'pm-stats');
+  for (const [v, zh, en] of [[data.nodes.length, '篇热点论文', 'top papers'], [data.lanes.length, '条技术路线', 'research lines'], [data.edges.length, '条引用关系', 'citation links'], [fmt(Math.max(...data.nodes.map(n => n.citations))), '最高被引', 'most cited']]) {
+    const d = node('div'); d.append(node('strong', String(v)), node('span', tr(zh, en))); stats.append(d);
+  }
+  def.append(stats);
+  top.append(def);
+  if (by.insights) {
+    const ins = node('div', null, 'pm-insights'); ins.append(node('span', by.insights.title, 'pm-kicker'));
+    const ol = node('ol'); by.insights.items.forEach(it => { const li = node('li'); li.append(node('p', it.text), chipRow(it.papers)); ol.append(li); }); ins.append(ol);
+    top.append(ins);
+  }
+  const more = node('details', null, 'pm-more'); more.open = primerOpen;
+  more.addEventListener('toggle', () => { primerOpen = more.open; });
+  const sum = node('summary'); sum.append(node('span', tr('展开完整知识卡片', 'Show the full primer'), 'pm-open-label'), node('span', tr('背景、架构、工作模式、演进、应用、成果、团队与挑战', 'background, architecture, modes, stages, uses, results, teams, challenges'), 'pm-sub'));
+  more.append(sum);
+  const render = { background: sec => { const el = pGeneric(sec); el.classList.add('wide', 'pm-bg'); return el; }, modules: pLoop, mode: pSpectrum, scenes: pTiles, results: pResults, teams: pTeams, open: pOpen };
+  const parts = [];
   for (const sec of data.primer) {
-    const card = node('section', null, 'ev-card'); card.append(node('h3', sec.title));
-    if (sec.body) card.append(node('p', sec.body, 'ev-text'));
-    if (sec.items?.length) {
-      const ul = node('ul', null, 'ev-items');
-      for (const it of sec.items) { const li = node('li'); li.append(node('span', it.text)); const chips = node('span', null, 'ev-chips'); (it.papers || []).forEach(id => { const c = paperChip(id); if (c) chips.append(c); }); li.append(chips); ul.append(li); }
-      card.append(ul);
-    }
-    grid.append(card);
+    if (sec.id === 'definition' || sec.id === 'insights') continue;
+    parts.push((render[sec.id] || pGeneric)(sec));
+    if (sec.id === 'mode') parts.push(pMatrix());
   }
-  if (data.lanes.some(l => l.stages?.length)) {
-    const card = node('section', null, 'ev-card wide'); card.append(node('h3', tr('演进路线', 'How each line evolved')));
-    const ul = node('ul', null, 'ev-lines');
-    data.lanes.forEach((l, i) => {
-      if (!l.stages?.length) return;
-      const li = node('li'); li.style.setProperty('--lane', LANE_COLOR[i]);
-      const b = node('button', l.name, 'ev-line-name'); b.type = 'button'; b.addEventListener('click', () => select({ type: 'lane', id: l.id }));
-      const path = node('span', null, 'ev-line-path');
-      l.stages.forEach((st, k) => { if (k) path.append(node('i', '→')); const s = node('span'); s.append(node('em', st.period + ' '), st.title); path.append(s); });
-      li.append(b, path); ul.append(li);
-    });
-    card.append(ul, node('p', tr('点路线名，在图上看这条路线的详细阶段。', 'Click a line to see its stages on the map.'), 't-note'));
-    grid.append(card);
-  }
-  box.append(sum, grid);
-  return box;
+  if (!by.mode) parts.push(pMatrix());
+  const body = node('div', null, 'pm-body'), toc = node('nav', null, 'pm-toc'); toc.setAttribute('aria-label', tr('知识卡片目录', 'Primer contents'));
+  parts.filter(Boolean).forEach(p => { const a = link(p.querySelector('h3').textContent, '#' + p.id); toc.append(a); });
+  const flow = node('div', null, 'pm-flow'); flow.append(...parts.filter(Boolean));
+  body.append(toc, flow); more.append(body);
+  wrap.append(top, more);
+  return wrap;
 }
 
 function guide() {
