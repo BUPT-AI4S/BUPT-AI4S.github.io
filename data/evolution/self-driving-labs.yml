@@ -8,37 +8,195 @@ summary:
   title: 自驱动实验室：2024–2026 演化图
   now: 自驱动实验室已经从「把一个反应自动化」走到「多平台、多智能体协作」。闭环平台仍是主体，但新增长点来自三处：大模型智能体接手实验规划，人机协作和可解释成为明确目标，以及安全与评测开始系统化。闭环方法也正在从化学和材料扩展到生命科学和制药。
   trend: 2024 年平台与实验决策占绝大多数；2025 年大模型智能体和人机协作快速出现；2026 年评测基准集中涌现，平台更强调低成本和可复现。
+primer:
+- {id: definition, title: 定义, body: 由机器人、自动化仪器和算法组成「设计—执行—分析—决策」闭环，在少量人工干预下自主开展实验的系统。它和高通量实验的区别在于：高通量是一次做很多实验，自驱动实验室会根据上一轮结果决定下一轮做什么。}
+- {id: background, title: 提出背景, body: 化学和材料的候选空间极大，靠人工逐个试错太慢。2020 年前后，移动机器人化学家等工作证明机器人可以连续多天自主做实验、自己选择下一组条件，「自驱动实验室」的说法随之流行。本站收录的论文从 2024 年开始，下面的内容都基于这些论文。}
+- id: modules
+  title: 模块架构
+  body: 一个自驱动实验室通常由四部分组成，由编排软件把它们连成闭环。
+  items:
+  - text: 设计与决策：用贝叶斯优化、主动学习或大模型智能体决定下一组实验。
+    papers: [import-2024-nchem-f2b8cded2316, import-2025-iclr-25fbe7a129e2]
+  - text: 执行：机器人、流动化学和微流控平台完成合成与测试。
+    papers: [import-2024-nature-ceac4e731e83, import-2024-ncomms-931303f29271]
+  - text: 分析：在线表征和计算机视觉自动读出结果，并发现异常。
+    papers: [import-2024-ncomms-9ee055330e35, import-2025-commschem-bf8d96d5b7d6]
+  - text: 编排：调度软件统一管理仪器、数据和流程，也能把多个实验室连在一起。
+    papers: [import-2024-j-0a94e1dd0b-9ae950d3484d, import-2024-ncomms-b48b17ac981c]
+- id: mode
+  title: 工作模式
+  body: 闭环程度有高有低：从人在关键节点做决定，到人只设定目标、其余全部交给系统；规模上从单个实验室发展到多个地点异步协作。近两年「人在闭环中」被当作一种明确的设计，而不只是过渡阶段。
+  items:
+  - text: 人在环：人提供先验和判断，机器负责搜索。
+    papers: [import-2024-j-0a94e1dd0b-b72886c79e90, import-2025-natcatal-0d830a81b1a6]
+  - text: 多地点异步闭环：不同城市的实验室分工完成同一个发现任务。
+    papers: [import-2024-j-d2d0663714-db5be3f97729]
+  - text: 智能体驱动：大模型规划实验，并直接操作机器人和仪器。
+    papers: [import-2026-j-0a94e1dd0b-c4dcb7115e9d, import-2026-npjcompumats-ee02faa3a5ce]
+- id: scenes
+  title: 应用场景
+  items:
+  - text: 化学合成与催化：光催化、电催化、均相催化、探索性合成。
+    papers: [import-2024-j-d2d0663714-8fa50f64f772, import-2025-nature-a9b8914f3271]
+  - text: 能源材料：电池电解液、钙钛矿太阳能电池。
+    papers: [import-2024-ncomms-11c4cdcb36a5, import-2026-nature-e6fe960c0188]
+  - text: 物理与器件：量子比特调谐、薄膜外延生长。
+    papers: [import-2026-natelectron-8a9ca10a2cf9, import-2026-ncomms-074207762bb0]
+  - text: 生命科学与制药：蛋白工程、疫苗递送、药物制剂。
+    papers: [import-2024-natchemeng-79d853e2193c, import-2026-ncomms-66250c51860a]
+- id: results
+  title: 代表成果
+  items:
+  - text: 移动机器人在普通实验室里自主完成探索性合成（Nature 2024）。
+    papers: [import-2024-nature-ceac4e731e83]
+  - text: 流动光催化反应的自优化、强化和放大一体完成。
+    papers: [import-2024-j-d2d0663714-8fa50f64f772]
+  - text: 自驱动实验室自主探索蛋白质适应度景观。
+    papers: [import-2024-natchemeng-79d853e2193c]
+  - text: 智能体自动设计基因编辑实验（CRISPR-GPT）。
+    papers: [import-2025-natbiomedeng-2374d7a42c22]
+  - text: 合作科学家系统在多个领域加速科学发现，是本领域被引最多的论文。
+    papers: [import-2026-nature-42c6ea046a26]
+  - text: 自主闭环制备出可复现的钙钛矿太阳能电池（Nature 2026）。
+    papers: [import-2026-nature-e6fe960c0188]
+- id: teams
+  title: 主要团队
+  body: 按本站收录论文的通讯作者整理，只列部分代表团队。
+  items:
+  - text: Andrew Cooper（利物浦大学）：移动机器人与探索性合成。
+    papers: [import-2024-nature-ceac4e731e83, import-2024-nchem-f2b8cded2316]
+  - text: Alán Aspuru-Guzik（多伦多大学）：编排软件、多地点异步闭环、实验室安全。
+    papers: [import-2024-j-0a94e1dd0b-9ae950d3484d, import-2024-j-d2d0663714-db5be3f97729, import-2025-natrevchem-1ace2f60deb8]
+  - text: Timothy Noël（阿姆斯特丹大学）：流动化学、光催化与低成本平台。
+    papers: [import-2024-j-d2d0663714-8fa50f64f772, import-2026-natsynth-60a17fbd0c2f]
+  - text: Milad Abolhasani（北卡罗来纳州立大学）：流动与微流控自主实验、人机协作催化。
+    papers: [import-2025-natchemeng-ce73a0edf82b, import-2025-natcatal-38abe0fd45d8]
+  - text: 罗毅 Yi Luo（中国科学技术大学）：机器人 AI 化学家。
+    papers: [import-2024-natsynth-305cf44e88b4]
+  - text: 莫一鸣 Yiming Mo（浙江大学）：大模型驱动的化学合成平台。
+    papers: [import-2024-ncomms-88dd5242ad9a]
+- id: open
+  title: 还没解决的
+  body: 平台成本高、结果难复现；无人值守时的安全问题；智能体能力缺少统一的评测方法。2026 年的低成本平台、可复现闭环和一批评测基准都在回应这些问题。
+  items:
+  - text: 安全运行
+    papers: [import-2025-natrevchem-1ace2f60deb8]
+  - text: 评测基准
+    papers: [import-2026-iclr-71c4fa2d466b, import-2026-icml-7e71650c276e]
 lanes:
 - id: platform
   name: 平台与编排
   question: 怎样把设计、执行和分析连成一个闭环？
   now: 闭环平台已经覆盖合成、催化、电化学、光伏材料等多个方向，形态从固定工位扩展到移动机器人、微流控和分布式多实验室协作。
   evolution: 2024 年的代表工作是统一的编排架构（ChemOS 2.0）、跨地点的异步闭环和移动机器人做探索性合成；2025 年出现通用的实验编排系统和多模态机器人平台；2026 年强调低成本、易搭建和结果可复现。
+  stages:
+  - period: '2024'
+    title: 从单个工位到多地点联网
+    body: 平台先解决「怎么统一调度」：ChemOS 2.0 给出统一的编排架构，动态知识图谱和异步闭环把不同城市的实验室连成一个系统；移动机器人则直接走进普通实验室做探索性合成。
+    papers: [import-2024-j-0a94e1dd0b-9ae950d3484d, import-2024-ncomms-b48b17ac981c, import-2024-j-d2d0663714-db5be3f97729, import-2024-nature-ceac4e731e83]
+  - period: '2025'
+    title: 通用编排，多模态平台
+    body: 编排系统开始做成通用的基础软件，平台同时接入多种表征手段，用来发现多元素电催化剂；流动化学被用来提高每次实验拿到的数据量。
+    why: 单个平台只能做一类实验，想换体系就要重搭，于是转向通用的编排层和能接入多种仪器的平台。
+    papers: [import-2025-icra-14c641158a0e, import-2025-nature-a9b8914f3271, import-2025-natchemeng-ce73a0edf82b]
+  - period: '2026'
+    title: 低成本、可复现
+    body: 重点从「能不能做到」变成「别人能不能搭起来、结果能不能复现」：出现灵活的低成本自驱动实验室和可复现的钙钛矿电池闭环，并扩展到电化学、均相催化等体系。
+    why: 早期平台多为单个课题组定制，成本高、难以复制，别人很难验证结果。
+    papers: [import-2026-natsynth-60a17fbd0c2f, import-2026-nature-e6fe960c0188, import-2026-ncomms-24063876699e, import-2026-natrevchem-1db824e9413d]
 - id: decision
   name: 实验决策
   question: 下一组实验该做什么？
   now: 贝叶斯优化和主动学习是选择下一组实验的主流方法，正在从单目标、连续参数扩展到带约束的多目标问题和小样本场景。
   evolution: 2024 年以闭环贝叶斯优化指导光催化、催化剂和电解液开发为主；2025–2026 年更多结合迁移学习、深度主动学习和少量实验预测长期性能（如电池寿命），并用于量子比特调谐等新场景。
+  stages:
+  - period: '2024'
+    title: 闭环贝叶斯优化成为标配
+    body: 用贝叶斯优化或主动学习决定下一组实验，已在光催化、电解液、催化剂和钙钛矿空穴材料上跑通，并开始处理带约束的多目标问题。
+    papers: [import-2024-j-d2d0663714-8fa50f64f772, import-2024-ncomms-11c4cdcb36a5, import-2024-nchem-f2b8cded2316, import-2024-npjcompumats-d9d781cb83fc, import-2024-j-d2d0663714-dce3a65e2d1b]
+  - period: 2025–2026
+    title: 用更少的实验，回答更难的问题
+    body: 方法转向少样本和知识迁移：用少量实验预测电池循环寿命，用深度主动学习加迁移快速找电解液；优化对象也扩展到荧光框架材料、药物释放曲线和量子比特调谐。
+    why: 很多目标（如寿命）一次实验要做很久，只靠逐次试验太慢，需要复用已有数据和知识。
+    papers: [import-2026-nature-54b49e79eb90, import-2026-ncomms-7c22cad9a0da, import-2025-nchem-8df7d874a22d, import-2026-natelectron-8a9ca10a2cf9]
 - id: human
   name: 人机协作与可解释
   question: 人在闭环里做什么？机器能否给出人能用的规律？
   now: 完全自主之外，「人在闭环中」成为明确的研究对象：人提供先验、在关键节点决策，系统则被要求把结果转化为人能理解和复用的规律。
   evolution: 2024 年出现人机协作发现超常材料性能、闭环迁移得到化学知识等工作；2025 年催化领域系统讨论人的角色并给出人—AI—机器人协作范例；2026 年出现能输出可读生长规律的自驱动外延实验。
+  stages:
+  - period: '2024'
+    title: 人给判断，机器负责搜索
+    body: 人在关键节点给出判断（如相图测绘），机器负责大范围搜索；闭环迁移的工作则让优化过程顺带产出可解释的化学知识。
+    papers: [import-2024-j-0a94e1dd0b-b72886c79e90, import-2024-ncomms-420d7390e931, import-2024-nature-3769cb652d45]
+  - period: '2025'
+    title: 把人的角色说清楚
+    body: 催化领域开始系统讨论「人在闭环里做什么」，并给出人、AI 与机器人分工协作的范例；也出现专门为人设计的自适应决策界面。
+    why: 完全自主难以落地，研究者需要明确人在哪些环节不可替代、怎样和系统配合。
+    papers: [import-2025-natcatal-0d830a81b1a6, import-2025-natcatal-38abe0fd45d8, import-2025-natchemeng-060e6d074601, import-2025-aaai-b9c17afa2338]
+  - period: '2026'
+    title: 机器给出人能用的规律
+    body: 系统不只给出最优条件，还要输出人能理解、能复用的规律，例如自驱动外延实验总结出的可读生长规律。
+    papers: [import-2026-ncomms-074207762bb0]
 - id: agent
   name: 大模型智能体
   question: 模型能否自己规划和执行实验？
   now: 大模型智能体已经能检索文献、写实验方案、设计基因编辑和扰动实验，并开始接入仪器和机器人；「合作科学家」类系统获得大量关注。
   evolution: 2024 年是面向材料和化学合成的单个智能体；2025 年扩展到生物实验设计、研究助理和自动化假设检验；2026 年走向多智能体加机器人的协作平台、在工作中学习操作仪器，以及合作科学家系统。
+  stages:
+  - period: '2024'
+    title: 单个智能体，面向化学和材料
+    body: 大模型智能体组合知识库和工具，服务材料科学问答，或打通化学合成开发的各个环节。
+    papers: [import-2024-emnlp-592074d656c0, import-2024-ncomms-88dd5242ad9a]
+  - period: '2025'
+    title: 进入生物，像研究助理一样工作
+    body: 智能体开始设计基因编辑和遗传扰动实验，完成从文献到报告的整套研究流程，并能自动检验假设、复现实验发现。
+    why: 生物实验设计依赖大量文献知识，正好是大模型擅长的部分。
+    papers: [import-2025-emnlp-805a449c3bf2, import-2025-natbiomedeng-2374d7a42c22, import-2025-iclr-25fbe7a129e2, import-2025-icml-9773c8ec5cb8]
+  - period: '2026'
+    title: 多智能体，接上机器人和仪器
+    body: 多个智能体分工并直接驱动机器人和高端仪器，在工作中学习操作；「合作科学家」类系统在多个领域加速发现，受到大量关注。
+    why: 只会写方案的智能体离真实实验还差一步，下一步是让它自己动手。
+    papers: [import-2026-j-0a94e1dd0b-c4dcb7115e9d, import-2026-npjcompumats-ee02faa3a5ce, import-2026-nature-42c6ea046a26]
 - id: trust
   name: 感知、安全与评测
   question: 自主到什么程度才可信？
   now: 可信度成为瓶颈：机器需要「看懂」实验现场、发现异常，系统需要安全规范，智能体需要可复现的评测基准。
   evolution: 2024 年以计算机视觉自动表征和无偏数据集为主；2025 年出现实验室异常检测、现场检查推理模块和自驱动实验室安全综述；2026 年集中出现科学规律发现、合作科学家、科研工具使用和具身安全的评测基准。
+  stages:
+  - period: 2024–2025
+    title: 先让机器看懂现场
+    body: 用计算机视觉自动完成表征，用视频检测实验室异常，并为异常检测建立数据集和检查推理模块。
+    papers: [import-2024-ncomms-9ee055330e35, import-2025-j-a6cfe198b1-fb938aac6990, import-2025-sdata-b3dbc2684323, import-2025-commschem-bf8d96d5b7d6]
+  - period: '2025'
+    title: 安全进入视野
+    body: 出现系统讨论自驱动实验室如何安全运行的综述，同时开始评测大模型做优化、做物理发现的能力。
+    why: 无人值守运行越来越多，出了问题谁来发现、怎么避免，成为必须回答的问题。
+    papers: [import-2025-natrevchem-1ace2f60deb8, import-2025-emnlp-23f6db4b5f1f, import-2025-neurips-1eec587f8716]
+  - period: '2026'
+    title: 评测基准集中出现
+    body: 针对科学规律发现、合作科学家、科研工具使用和具身安全的基准在同一年密集出现。
+    why: 智能体进入闭环后，需要可复现的方式判断它到底行不行。
+    papers: [import-2026-iclr-71c4fa2d466b, import-2026-iclr-c4c8601518a1, import-2026-icml-f1d376ddd0fe, import-2026-icml-7e71650c276e]
 - id: bio
   name: 走向生命科学与制药
   question: 闭环能否进入生物与药物研发？
   now: 闭环方法正从化学和材料扩展到蛋白质工程、核酸疫苗递送、疾病表型调控和制剂开发，制药行业开始讨论自驱动实验室的落地。
   evolution: 2024 年的代表是自主导航蛋白适应度景观和基于蛋白语言模型的定向进化；2025 年主动学习用于转录组驱动的疾病调控筛选；2026 年出现片剂制剂数据工厂、器官芯片平台和面向生物制药的路线讨论。
+  stages:
+  - period: '2024'
+    title: 从蛋白工程和递送配方切入
+    body: 闭环先在边界清楚的问题上落地：自主探索蛋白质适应度景观，优化 mRNA 疫苗的脂质纳米粒配方。
+    papers: [import-2024-natchemeng-79d853e2193c, import-2024-j-165d67ba72-59c726d71508, import-2024-nchem-e983c7353a41]
+  - period: '2025'
+    title: 模型加少量实验，深入到细胞
+    body: 蛋白语言模型配合少量实验完成定向进化；主动学习基于转录组寻找疾病表型的调控因子。
+    why: 生物实验慢且贵，需要用模型先缩小范围，再用少量实验验证。
+    papers: [import-2025-j-d2d0663714-81559f76bbec, import-2025-j-d2d0663714-22b44847f718, import-2025-commschem-401f0160b5db]
+  - period: '2026'
+    title: 走向制剂和产业
+    body: 出现片剂数据工厂、纳米粒高通量平台和器官芯片平台，并开始讨论自驱动实验室进入生物制药行业的路径。
+    papers: [import-2026-ncomms-66250c51860a, import-2026-j-a7e6c8a427-7a8444d5fe6e, import-2026-j-6d145c9546-c62b084e09ac, import-2026-natsynth-03156f7b0d7d]
 nodes:
 - paper: import-2024-natsynth-305cf44e88b4
   lane: platform

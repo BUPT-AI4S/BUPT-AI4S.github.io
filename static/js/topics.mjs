@@ -51,6 +51,7 @@ function fieldCard(t, evo, i) {
   title.append(node('span', String(i + 1).padStart(2, '0'), 'f-no'), node('h2', t.zh), node('p', t.en, 'f-en'));
   const links = node('div', null, 'f-links');
   if (evo) links.append(link(tr('查看演化图 →', 'Evolution map →'), 'evolution.html?' + new URLSearchParams({ id: t.id }), 'f-go'));
+  if (evo?.primer) links.append(link(tr('读知识卡片', 'Field primer'), 'evolution.html?' + new URLSearchParams({ id: t.id, card: 1 }), 'f-alt'));
   else links.append(node('span', tr('演化图整理中', 'Evolution map in progress'), 'f-wip'));
   links.append(link(tr('热点论文与团队', 'Top papers & teams'), 'topic.html?' + new URLSearchParams({ id: t.id }), 'f-alt'));
   head.append(title, links);
@@ -60,7 +61,11 @@ function fieldCard(t, evo, i) {
     const now = node('div', null, 'f-now'); now.append(node('span', tr('现状', 'Where it stands'), 'f-label'), node('p', evo.summary.now)); main.append(now);
     main.append(node('span', tr(`${evo.lanes.length} 条技术路线`, `${evo.lanes.length} research lines`), 'f-label'));
     const ul = node('ul', null, 'f-lanes');
-    for (const l of evo.lanes) { const li = node('li'); li.append(node('strong', l.name), node('span', l.question)); ul.append(li); }
+    for (const l of evo.lanes) {
+      const li = node('li'); li.append(node('strong', l.name), node('span', l.question));
+      if (l.stages?.length) { const st = node('span', null, 'f-stages'); l.stages.forEach((x, k) => { if (k) st.append(node('i', '→')); st.append(node('b', x.title)); }); li.append(st); }
+      ul.append(li);
+    }
     main.append(ul);
   } else {
     main.append(node('span', tr(`${t.subtopics.length} 个细分方向`, `${t.subtopics.length} subtopics`), 'f-label'));

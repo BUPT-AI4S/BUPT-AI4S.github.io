@@ -38,3 +38,19 @@ test('evolution page loads its script', async () => {
   assert.ok(html.includes('id="t-content"') && html.includes('data-page="evolution"'));
   assert.match(html, /src="static\/js\/evolution\.mjs\?v=[\w-]+"/);
 });
+
+test('line stages and field primers point at papers on the map', async () => {
+  const { topics } = await read('data/evolution/index.json');
+  for (const topic of topics) {
+    const d = await read(`data/evolution/${topic}.json`);
+    const laneOf = new Map(d.nodes.map(n => [n.id, n.lane]));
+    for (const lane of d.lanes) for (const st of lane.stages || []) {
+      assert.ok(st.period && st.title && st.body, `${topic}/${lane.id}`);
+      for (const id of st.papers || []) assert.equal(laneOf.get(id), lane.id, `${topic}/${lane.id}: ${id}`);
+    }
+    for (const sec of d.primer || []) {
+      assert.ok(sec.title && (sec.body || sec.items?.length), `${topic}/${sec.id}`);
+      for (const it of sec.items || []) for (const id of it.papers || []) assert.ok(laneOf.has(id), `${topic}/${sec.id}: ${id}`);
+    }
+  }
+});

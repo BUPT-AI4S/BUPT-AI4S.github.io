@@ -229,3 +229,76 @@ button.t-chip.on { border-color:var(--blue); background:var(--blue-dim); color:v
 .ev-pop .ev-list { font-size:.84rem; }
 .ev-close { position:absolute; top:6px; right:8px; width:28px; height:28px; border:0; border-radius:6px; background:transparent; color:var(--muted); font-size:1.2rem; line-height:1; cursor:pointer; }
 .ev-close:hover { background:var(--chip-bg); color:var(--text); }
+
+/* Legend swatches, lists and the panel under the map */
+.t-legend i.ev-key, .ev-guide i.ev-key { display:inline-block; width:26px; height:0; border-radius:0; margin-right:7px; vertical-align:middle; background:none; border-top:2px solid var(--ev-builds); }
+.ev-key.main { border-top:4.5px solid var(--evmain) !important; }
+.ev-key.review { border-top:2px dotted var(--muted) !important; }
+.ev-key.evaluate { border-top:2px dashed var(--amber) !important; }
+.ev-guide i.ev-key.k-axes { width:14px; height:14px; border:0; border-left:2px solid var(--muted); border-bottom:2px solid var(--muted); }
+.ev-guide i.ev-key.k-card { width:22px; height:13px; border:1.6px solid var(--ev1); border-radius:4px; background:var(--ev-card); }
+.ev-list { margin:0; padding-left:1.2em; display:grid; gap:5px; line-height:1.45; }
+.ev-list span { color:var(--muted); font-size:.78rem; font-variant-numeric:tabular-nums; }
+.ev-jump { font:inherit; padding:0; border:0; background:none; color:var(--text); font-weight:600; cursor:pointer; text-align:left; }
+.ev-jump:hover { color:var(--blue); text-decoration:underline; }
+.ev-mini { color:var(--soft); font-size:.8rem; margin-top:2px; }
+.ev-q { color:var(--soft); }
+.ev-title { color:var(--text); font-weight:600; text-decoration:none; line-height:1.45; }
+.ev-title:hover { text-decoration:underline; }
+.ev-meta { color:var(--muted); font-size:.82rem; }
+.ev-links { display:flex; flex-wrap:wrap; gap:6px 16px; }
+.ev-text { color:var(--text); line-height:1.7; }
+.ev-panel { display:grid; gap:8px; max-width:80ch; padding:16px 18px; border:1px solid var(--stroke); border-radius:12px; background:var(--card-solid); }
+
+/* How to read the map */
+.ev-guide { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:8px 20px; padding:12px 16px; border-radius:10px; background:var(--chip-bg); font-size:.84rem; color:var(--soft); line-height:1.55; }
+.ev-guide p { display:flex; align-items:baseline; gap:2px; }
+.ev-guide i.ev-key { flex:0 0 auto; position:relative; top:-3px; }
+
+/* Stages in the line card */
+.ev-stages { list-style:none; margin:0; padding:0 0 0 14px; display:grid; gap:12px; border-left:2px solid var(--stroke); }
+.ev-stages li { position:relative; display:grid; gap:4px; padding:6px 8px; border-radius:8px; }
+.ev-stages li::before { content:""; position:absolute; left:-21px; top:12px; width:10px; height:10px; border-radius:50%; background:var(--card-solid); border:2.5px solid var(--blue); }
+.ev-stages li:hover { background:var(--chip-bg); }
+.ev-stage-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; }
+.ev-stage-head strong { font-size:.95rem; color:var(--text); }
+.ev-period { font-size:.74rem; font-weight:700; color:var(--blue); background:var(--blue-dim); border-radius:6px; padding:1px 7px; font-variant-numeric:tabular-nums; }
+.ev-why { font-size:.82rem; color:var(--muted); line-height:1.55; }
+.ev-chips { display:flex; flex-wrap:wrap; gap:5px; }
+.ev-chip { font:inherit; font-size:.76rem; padding:2px 8px; border-radius:999px; border:1px solid var(--stroke); background:var(--card-solid); color:var(--soft); cursor:pointer; line-height:1.45; }
+.ev-chip:hover { border-color:var(--blue); color:var(--blue); }
+.ev-more summary { cursor:pointer; color:var(--blue); font-size:.84rem; font-weight:600; }
+.ev-more .ev-list { margin-top:6px; }
+.ev-map.has-hi .ev-paper:not(.hi) { opacity:.15; }
+.ev-map.has-hi .ev-paper.hi .ev-box { stroke-width:3; fill:var(--ev-card-hot); }
+
+/* Field primer */
+.ev-primer { border:1px solid var(--stroke); border-radius:14px; background:var(--card-solid); }
+.ev-primer > summary { cursor:pointer; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; padding:14px 18px; list-style:none; }
+.ev-primer > summary::-webkit-details-marker { display:none; }
+.ev-primer > summary::before { content:"▸"; color:var(--blue); font-weight:700; transition:transform .15s; }
+.ev-primer[open] > summary::before { transform:rotate(90deg); }
+.ev-primer > summary strong { font-size:1.08rem; color:var(--text); }
+.ev-primer-sub { color:var(--muted); font-size:.84rem; }
+.ev-primer-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:12px; padding:0 18px 18px; }
+.ev-card { display:grid; gap:8px; align-content:start; padding:14px 16px; border:1px solid var(--stroke); border-radius:10px; background:var(--bg); min-width:0; }
+.ev-card.wide { grid-column:1 / -1; }
+.ev-card h3 { font-size:1rem; }
+.ev-card .ev-text { font-size:.9rem; }
+.ev-items { margin:0; padding-left:1.1em; display:grid; gap:8px; font-size:.88rem; line-height:1.6; color:var(--text); }
+.ev-items li > span:first-child { margin-right:6px; }
+.ev-items .ev-chips { display:inline-flex; vertical-align:middle; }
+.ev-lines { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.ev-lines li { display:grid; grid-template-columns:150px minmax(0,1fr); gap:4px 12px; align-items:baseline; padding-left:10px; border-left:4px solid var(--lane); }
+.ev-line-name { font:inherit; font-weight:700; font-size:.9rem; color:var(--text); background:none; border:0; padding:0; text-align:left; cursor:pointer; }
+.ev-line-name:hover { color:var(--blue); text-decoration:underline; }
+.ev-line-path { display:flex; flex-wrap:wrap; gap:4px 8px; font-size:.86rem; color:var(--soft); }
+.ev-line-path i { color:var(--muted); font-style:normal; }
+.ev-line-path em { font-style:normal; color:var(--muted); font-variant-numeric:tabular-nums; }
+@media (max-width: 640px) {
+  .ev-lines li { grid-template-columns:1fr; }
+  .ev-primer-grid { grid-template-columns:1fr; padding:0 12px 12px; }
+}
+.f-stages { display:flex; flex-wrap:wrap; gap:2px 6px; margin-top:4px; font-size:.78rem; color:var(--soft); }
+.f-stages b { font-weight:600; }
+.f-stages i { font-style:normal; color:var(--muted); }

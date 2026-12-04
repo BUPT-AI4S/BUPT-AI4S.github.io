@@ -10,7 +10,7 @@ const LANE_COLOR = ['var(--ev1)', 'var(--ev2)', 'var(--ev3)', 'var(--ev4)', 'var
 const KIND = { builds: ['承接', 'Builds on'], review: ['综述归纳', 'Review'], evaluate: ['评测对照', 'Evaluation'] };
 const ROLE = { corresponding: ['通讯作者', 'Corresponding'], last: ['末位作者', 'Last author'] };
 
-let data, byId, laneIndex, sel = { type: 'overview' }, edgeMode = 'key', layout, zoom = 'fit';
+let data, byId, laneIndex, sel = { type: 'overview' }, edgeMode = 'key', layout, zoom = 'fit', primerOpen = params.get('card') === '1';
 // 'fit' scales the map to the page width (the lane column takes 150px).
 const scale = () => zoom === 'fit' ? Math.max(0.4, Math.min(1, ((document.querySelector('.t-shell')?.clientWidth || 1200) - 154) / layout.width)) : zoom;
 
@@ -146,7 +146,7 @@ function drawMap() {
   for (const n of data.nodes) {
     const p = L.pos.get(n.id), color = LANE_COLOR[p.li];
     const washed = (focus && n.id !== focus && !near.has(n.id)) || (laneFocus && n.lane !== laneFocus) || (edgeMode === 'main' && !focus && !mainNodes.has(n.id));
-    const g = svgEl('g', { class: 'ev-paper' + (n.primary ? ' primary' : ' minor') + (n.id === focus ? ' chosen' : '') + (near.has(n.id) ? ' near' : '') + (washed ? ' washed' : '') + (mainNodes.has(n.id) ? ' main' : ''), tabindex: 0, role: 'button', 'aria-label': `${n.label}${n.name ? '（' + n.name + '）' : ''}，${n.date}，${n.citations} 次被引` });
+    const g = svgEl('g', { class: 'ev-paper' + (n.primary ? ' primary' : ' minor') + (n.id === focus ? ' chosen' : '') + (near.has(n.id) ? ' near' : '') + (washed ? ' washed' : '') + (mainNodes.has(n.id) ? ' main' : ''), 'data-id': n.id, tabindex: 0, role: 'button', 'aria-label': `${n.label}${n.name ? '（' + n.name + '）' : ''}，${n.date}，${n.citations} 次被引` });
     g.append(svgEl('rect', { x: p.x, y: p.y, width: p.w, height: p.h, rx: n.primary ? 7 : 6, class: 'ev-box', stroke: color }));
     if (n.primary) {
       g.append(svgEl('rect', { x: p.x + 2, y: p.y + 7, width: 3.5, height: p.h - 14, rx: 1.5, fill: color }));
@@ -227,6 +227,81 @@ function exportSvg() {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+// Papers of a stage light up on the map while the pointer is over the stage.
+function highlight(ids) {
+  const map = document.querySelector('.ev-map'); if (!map) return;
+  map.classList.toggle('has-hi', !!ids);
+  map.querySelectorAll('.ev-paper').forEach(g => g.classList.toggle('hi', !!ids && ids.includes(g.dataset.id)));
+}
+function paperChip(id) {
+  const n = byId.get(id); if (!n) return null;
+  const b = node('button', n.label, 'ev-chip'); b.type = 'button'; b.title = n.title;
+  b.addEventListener('click', () => { select({ type: 'paper', id }); document.querySelector('.ev-map')?.scrollIntoView({ block: 'nearest' }); });
+  return b;
+}
+function stageList(lane) {
+  const ol = node('ol', null, 'ev-stages');
+  for (const st of lane.stages) {
+    const li = node('li'), head = node('p', null, 'ev-stage-head');
+    head.append(node('span', st.period, 'ev-period'), node('strong', st.title));
+    li.append(head);
+    if (st.why) li.append(node('p', tr('为什么变：', 'Why it changed: ') + st.why, 'ev-why'));
+    li.append(node('p', st.body, 'ev-text'));
+    const chips = node('p', null, 'ev-chips'); (st.papers || []).forEach(id => { const c = paperChip(id); if (c) chips.append(c); }); li.append(chips);
+    li.addEventListener('mouseenter', () => highlight(st.papers || []));
+    li.addEventListener('mouseleave', () => highlight(null));
+    ol.append(li);
+  }
+  return ol;
+}
+// Field primer: short knowledge cards above the map, plus the stages of every line.
+function primerSection() {
+  if (!data.primer?.length) return null;
+  const box = node('details', null, 'ev-primer'); box.id = 'primer'; box.open = primerOpen;
+  box.addEventListener('toggle', () => { primerOpen = box.open; });
+  const name = data.summary.title.split('：')[0];
+  const sum = node('summary'); sum.append(node('strong', tr(`领域知识卡片：读懂${name}`, `Field primer: ${name}`)), node('span', tr('定义、架构、工作模式、应用、代表成果、团队和演进', 'definition, architecture, modes, uses, results, teams and stages'), 'ev-primer-sub'));
+  const grid = node('div', null, 'ev-primer-grid');
+  for (const sec of data.primer) {
+    const card = node('section', null, 'ev-card'); card.append(node('h3', sec.title));
+    if (sec.body) card.append(node('p', sec.body, 'ev-text'));
+    if (sec.items?.length) {
+      const ul = node('ul', null, 'ev-items');
+      for (const it of sec.items) { const li = node('li'); li.append(node('span', it.text)); const chips = node('span', null, 'ev-chips'); (it.papers || []).forEach(id => { const c = paperChip(id); if (c) chips.append(c); }); li.append(chips); ul.append(li); }
+      card.append(ul);
+    }
+    grid.append(card);
+  }
+  if (data.lanes.some(l => l.stages?.length)) {
+    const card = node('section', null, 'ev-card wide'); card.append(node('h3', tr('演进路线', 'How each line evolved')));
+    const ul = node('ul', null, 'ev-lines');
+    data.lanes.forEach((l, i) => {
+      if (!l.stages?.length) return;
+      const li = node('li'); li.style.setProperty('--lane', LANE_COLOR[i]);
+      const b = node('button', l.name, 'ev-line-name'); b.type = 'button'; b.addEventListener('click', () => select({ type: 'lane', id: l.id }));
+      const path = node('span', null, 'ev-line-path');
+      l.stages.forEach((st, k) => { if (k) path.append(node('i', '→')); const s = node('span'); s.append(node('em', st.period + ' '), st.title); path.append(s); });
+      li.append(b, path); ul.append(li);
+    });
+    card.append(ul, node('p', tr('点路线名，在图上看这条路线的详细阶段。', 'Click a line to see its stages on the map.'), 't-note'));
+    grid.append(card);
+  }
+  box.append(sum, grid);
+  return box;
+}
+
+function guide() {
+  const box = node('div', null, 'ev-guide');
+  for (const [cls, zh, en] of [
+    ['k-axes', '横轴是发表时间，每一行是一条技术路线（左侧路线名可点开看分阶段总结）。', 'Time runs left to right; each row is a research line (click its name for the stages).'],
+    ['builds', '蓝色箭头是真实引用：从被引论文指向引用它的论文，表示后者在前者基础上继续做。', 'Blue arrows are citations, from the cited paper to the one building on it.'],
+    ['main', '金色粗线是「发展主干」：在这张引用网络里被最多引用路径经过的一条链，代表知识最主要的流动方向。', 'The thick gold line is the main path: the chain most citation paths pass through.'],
+    ['k-card', '大卡片是代表作，小标签是其他论文；点任何一篇，会显示它和图中哪些论文相连。', 'Cards are key papers, tags are others; click one to see its links.']]) {
+    const p = node('p'); p.append(node('i', null, 'ev-key ' + cls), tr(zh, en)); box.append(p);
+  }
+  return box;
+}
+
 function paperItem(n, extra) {
   const li = node('li'); const b = node('button', n.label, 'ev-jump'); b.type = 'button'; b.addEventListener('click', () => select({ type: 'paper', id: n.id }));
   li.append(b, node('span', ` ${n.year} · ${fmt(n.citations)} ${tr('次被引', 'cites')}`));
@@ -260,7 +335,7 @@ function popover(z) {
   }
   box.style.left = Math.max(namesW + 6, left) + 'px';
   box.style.top = Math.max(6, Math.min(top, contentH - 120)) + 'px';
-  box.style.width = W + 'px';
+  box.style.width = (sel.type === 'lane' ? Math.min(460, contentW - namesW - 18) : W) + 'px';
   return box;
 }
 
@@ -291,11 +366,15 @@ function details(asPopover) {
   } else if (which === 'lane') {
     const lane = data.lanes.find(l => l.id === sel.id), li = laneIndex.get(lane.id);
     const kind = node('span', tr('技术路线', 'Research line'), 't-label'); kind.style.color = LANE_COLOR[li];
-    box.append(kind, node('h3', lane.name), node('p', lane.question, 'ev-q'), node('span', tr('现状', 'Where it stands'), 't-label'), node('p', lane.now, 'ev-text'),
-      node('span', tr('演进', 'How it evolved'), 't-label'), node('p', lane.evolution, 'ev-text'));
-    const ul = node('ul', null, 'ev-list');
-    data.nodes.filter(n => n.lane === lane.id).sort((a, b) => a.date.localeCompare(b.date)).forEach(n => ul.append(paperItem(n)));
-    box.append(node('span', tr('按时间排列的论文', 'Papers in order'), 't-label'), ul);
+    box.classList.add('ev-pop-lane');
+    box.append(kind, node('h3', lane.name), node('p', lane.question, 'ev-q'));
+    if (lane.stages?.length) box.append(node('span', tr('演进阶段', 'Stages'), 't-label'), stageList(lane));
+    else box.append(node('span', tr('演进', 'How it evolved'), 't-label'), node('p', lane.evolution, 'ev-text'));
+    box.append(node('span', tr('现状', 'Where it stands'), 't-label'), node('p', lane.now, 'ev-text'));
+    const all = data.nodes.filter(n => n.lane === lane.id).sort((a, b) => a.date.localeCompare(b.date));
+    const more = node('details', null, 'ev-more'); more.append(node('summary', tr(`这条路线的全部 ${all.length} 篇论文`, `All ${all.length} papers in this line`)));
+    const ul = node('ul', null, 'ev-list'); all.forEach(n => ul.append(paperItem(n))); more.append(ul);
+    box.append(more);
   } else if (which === 'edge') {
     const e = data.edges[sel.i], a = byId.get(e.from), b = byId.get(e.to);
     box.append(node('span', tr(...KIND[e.kind]) + (e.main ? tr(' · 发展主干', ' · main path') : ''), 't-label'), node('h3', `${a.label} → ${b.label}`),
@@ -321,7 +400,7 @@ function select(next) {
 function render() {
   document.title = `${data.summary.title} · AI4S`;
   const head = node('header', null, 't-head'), h = node('div');
-  h.append(node('h1', data.summary.title), node('p', tr('横轴是发表时间，纵轴是技术路线；箭头是论文之间的真实引用（OpenAlex），从被引论文指向引用它的论文；金色粗线是由引用数据算出的发展主干，带标签的箭头附有关系说明。', 'Time runs left to right, research lines top to bottom; links are actual citations (OpenAlex), and the thick gold line is the main path computed from them.')));
+  h.append(node('h1', data.summary.title), node('p', data.summary.now));
   head.append(h, node('span', data.reviewed ? tr('已人工审核', 'Reviewed') : tr(`AI 起草 · 待人工审核（${data.drafted}）`, 'AI draft · not yet reviewed'), 't-badge' + (data.reviewed ? ' ok' : '')));
   const tools = node('div', null, 't-tools');
   const toggle = node('div', null, 't-seg'); toggle.setAttribute('role', 'group'); toggle.setAttribute('aria-label', tr('显示哪些连线', 'Links shown'));
@@ -350,9 +429,10 @@ function render() {
   if (pickedName) picked.append(tr('已选：', 'Selected: '), node('strong', pickedName), tr('。按 Esc 或点空白处关闭。', '. Press Esc or click empty space to close.'));
   else picked.append(tr(`当前显示${shown}；点一篇论文会显示它的全部引用。点路线名、论文或箭头，详情会显示在旁边。`, `Showing ${shown}; click a paper to see all its citations. Details open next to what you click.`));
   const body = node('div', null, 'ev-body'); body.append(picked, drawMap(), panel());
-  const crumbs = node('nav', null, 't-crumb'); crumbs.append(link(tr('分主题', 'Topics'), 'topics.html'), node('span', '›'), node('span', data.summary.title));
+  const crumbs = node('nav', null, 't-crumb'); crumbs.append(link(tr('研究领域', 'Fields'), 'topics.html'), node('span', '›'), node('span', data.summary.title));
   requestAnimationFrame(() => { const m = document.querySelector('.ev-map'); if (m && keep) { m.scrollLeft = keep[0]; m.scrollTop = keep[1]; } });
-  $('t-content').replaceChildren(crumbs, head, tools, body, node('p', tr(`方法：${data.method}`, 'Method: lines, labels and notes were drafted by Claude from the screened top papers; links come from OpenAlex reference lists. Not yet reviewed.'), 't-foot'));
+  const intro = [primerSection(), guide()].filter(Boolean);
+  $('t-content').replaceChildren(crumbs, head, ...intro, tools, body, node('p', tr(`方法：${data.method}`, 'Method: lines, labels and notes were drafted by Claude from the screened top papers; links come from OpenAlex reference lists. Not yet reviewed.'), 't-foot'));
 }
 
 async function start() {
@@ -364,6 +444,7 @@ async function start() {
   laneIndex = new Map(data.lanes.map((l, i) => [l.id, i]));
   layout = computeLayout();
   render();
+  if (primerOpen) requestAnimationFrame(() => $('primer')?.scrollIntoView());
   document.addEventListener('ai4s-language-change', render);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel.type !== 'overview') select({ type: 'overview' }); });
   let resizeTimer;

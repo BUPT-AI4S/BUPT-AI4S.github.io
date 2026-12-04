@@ -111,6 +111,16 @@ def main():
         d = (by_id[pid].get('published') or snap[pid].get('publication_date') or '')[:10]
         return d if d[:4] == year and len(d) == 10 else f'{year}-07-01'
     kinds = {n['paper']: n for n in spec['nodes']}
+    for lane in spec['lanes']:
+        for stage in lane.get('stages', []):
+            for pid in stage.get('papers', []):
+                if kinds.get(pid, {}).get('lane') != lane['id']:
+                    raise ValueError(f"stage paper {pid} is not a node of lane {lane['id']}")
+    for section in spec.get('primer', []):
+        for item in section.get('items', []):
+            for pid in item.get('papers', []):
+                if pid not in kinds:
+                    raise ValueError(f'primer paper {pid} is not on the map')
     notes = {(e['from'], e['to']): e['note'] for e in spec.get('edgeNotes', [])}
     tags = {(e['from'], e['to']): e.get('tag') for e in spec.get('edgeNotes', [])}
     for (a, b) in notes:
@@ -130,6 +140,8 @@ def main():
                       'citations': citations.get(pid, 0), 'paradigm': labels.get(pid), **({'lead': leads[pid]} if pid in leads else {}),
                       'url': p.get('paperUrl') or ''})
     data = {k: spec[k] for k in ('topic', 'reviewed', 'drafted', 'method', 'summary', 'lanes')}
+    if spec.get('primer'):
+        data['primer'] = spec['primer']
     data.update(nodes=nodes, edges=edges, mainPath=[[citing, cited] for cited, citing in path])
     (ROOT / f'data/evolution/{topic}.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'{topic}: {len(nodes)} nodes, {len(edges)} citation links, main path of {len(path)} links')
