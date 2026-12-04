@@ -404,3 +404,12 @@ button.t-chip.on { border-color:var(--blue); background:var(--blue-dim); color:v
 .ev-stage-title { fill:var(--text); font-size:20px; font-weight:700; }
 .ev-stage-split { stroke-width:1.2; stroke-dasharray:3 5; opacity:.4; }
 .ev-pop h3 .ev-period { vertical-align:2px; }
+button.pm-cell { font:inherit; text-align:left; cursor:pointer; width:100%; }
+button.pm-cell:focus-visible { outline:2px solid var(--lane); outline-offset:2px; }
+.pm-results { grid-template-columns:repeat(var(--cols, 3), minmax(0,1fr)); }
+@media (max-width: 1100px) { .pm-results { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .pm-results { grid-template-columns:1fr; } }
+.ev-head { display:block; }
+.ev-head-title { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }
+.ev-head-cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:10px 32px; margin-top:10px; }
+.ev-head-cols p { max-width:none; margin-top:4px; line-height:1.7; }

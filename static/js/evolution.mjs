@@ -342,16 +342,20 @@ function pMatrix() {
     const b = node('button', l.name, 'pm-mlane'); b.type = 'button'; b.style.gridRow = row; b.style.setProperty('--lane', LANE_COLOR[li]);
     b.addEventListener('click', () => { select({ type: 'lane', id: l.id }); document.querySelector('.ev-map')?.scrollIntoView({ block: 'nearest' }); });
     grid.append(b);
-    l.stages.forEach(st => {
+    l.stages.forEach((st, k) => {
       const ys = String(st.period).match(/\d{4}/g) || ['2024'], a = years.indexOf(ys[0]), z = years.indexOf(ys[ys.length - 1]);
-      const c = node('div', null, 'pm-cell'); c.style.gridRow = row; c.style.gridColumn = `${a + 2} / ${z + 3}`; c.style.setProperty('--lane', LANE_COLOR[li]);
+      const c = node('button', null, 'pm-cell'); c.type = 'button'; c.style.gridRow = row; c.style.gridColumn = `${a + 2} / ${z + 3}`; c.style.setProperty('--lane', LANE_COLOR[li]);
       c.append(node('em', st.period), node('strong', st.title)); c.title = st.body;
-      c.addEventListener('mouseenter', () => highlight(st.papers || [])); c.addEventListener('mouseleave', () => highlight(null));
+      c.addEventListener('click', () => {
+        const band = layout.lanes.find(r => r.lane.id === l.id), [sy] = stageSpan(st);
+        select({ type: 'stage', id: `${l.id}:${k}`, at: [layout.xOf(`${sy}-01-01`) + 13, band.y + STAGE_H] });
+        requestAnimationFrame(() => document.querySelector('.ev-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      });
       grid.append(c);
     });
   });
   const s = node('section', null, 'pm-sec wide'); s.id = 'pm-stages';
-  s.append(node('h3', tr('演进路线', 'How each line evolved')), node('p', tr('每一行是一条技术路线，格子是这条路线在那几年的主要做法。鼠标停在格子上，下方演化图会标出相应论文；点路线名看详细阶段。', 'Each row is a research line; hover a cell to mark its papers on the map, click a line for details.'), 'pm-lead'), grid);
+  s.append(node('h3', tr('演进路线', 'How each line evolved')), node('p', tr('每一行是一条技术路线，格子是这条路线在那几年的主要做法。点格子跳到下方演化图，看这一阶段的说明和论文；点路线名看整条路线。', 'Each row is a research line; click a cell to jump to that stage on the map, or a line name for the whole line.'), 'pm-lead'), grid);
   return s;
 }
 function pTiles(sec) {
@@ -362,7 +366,8 @@ function pTiles(sec) {
 function pResults(sec) {
   const rows = (sec.items || []).map(it => ({ it, n: byId.get((it.papers || [])[0]) })).sort((a, b) => (a.n?.date || '').localeCompare(b.n?.date || ''));
   const max = Math.max(1, ...rows.map(r => r.n?.citations || 0));
-  const ol = node('ol', null, 'pm-results');
+  const ol = node('ol', null, 'pm-results'), n = rows.length;
+  ol.style.setProperty('--cols', n <= 4 ? n : n % 3 === 0 || n === 5 ? 3 : 4);
   rows.forEach(({ it, n }) => {
     const li = node('li'); li.append(node('span', n ? n.year : '', 'pm-year'));
     const body = node('div'); body.append(node('p', it.text.replace(/（[^）]*\d{4}）。?$/, '。')));
@@ -556,9 +561,13 @@ function select(next) {
 
 function render() {
   document.title = `${data.summary.title} · AI4S`;
-  const head = node('header', null, 't-head'), h = node('div');
-  h.append(node('h1', data.summary.title), node('p', data.summary.now));
-  head.append(h, node('span', data.reviewed ? tr('已人工审核', 'Reviewed') : tr(`AI 起草 · 待人工审核（${data.drafted}）`, 'AI draft · not yet reviewed'), 't-badge' + (data.reviewed ? ' ok' : '')));
+  const head = node('header', null, 't-head ev-head'), h = node('div', null, 'ev-head-title'), cols = node('div', null, 'ev-head-cols');
+  for (const [zh, en, text] of [['现状', 'Now', data.summary.now], ['三年变化', 'Over three years', data.summary.trend]]) {
+    if (!text) continue; const c = node('div'); c.append(node('span', tr(zh, en), 't-label'), node('p', text)); cols.append(c);
+  }
+  h.append(node('h1', data.summary.title));
+  head.append(h, cols);
+  h.append(node('span', data.reviewed ? tr('已人工审核', 'Reviewed') : tr(`AI 起草 · 待人工审核（${data.drafted}）`, 'AI draft · not yet reviewed'), 't-badge' + (data.reviewed ? ' ok' : '')));
   const tools = node('div', null, 't-tools');
   const toggle = node('div', null, 't-seg'); toggle.setAttribute('role', 'group'); toggle.setAttribute('aria-label', tr('显示哪些连线', 'Links shown'));
   for (const [m, zh, en] of [['key', '关键关系', 'Key links'], ['all', '全部引用', 'All citations'], ['main', '只看主干', 'Main path only']]) {
