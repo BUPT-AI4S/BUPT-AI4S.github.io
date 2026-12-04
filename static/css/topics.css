@@ -392,3 +392,15 @@ button.t-chip.on { border-color:var(--blue); background:var(--blue-dim); color:v
 .f-stages { display:flex; flex-wrap:wrap; gap:2px 6px; margin-top:4px; font-size:.78rem; color:var(--soft); }
 .f-stages b { font-weight:600; }
 .f-stages i { font-style:normal; color:var(--muted); }
+
+/* Stage bands on the map */
+.ev-stage { cursor:pointer; }
+.ev-stage-box { fill-opacity:.11; stroke-opacity:.45; stroke-width:1.2; }
+.ev-stage:hover .ev-stage-box, .ev-stage:focus-visible .ev-stage-box { fill-opacity:.2; stroke-opacity:.8; }
+.ev-stage.on .ev-stage-box { fill-opacity:.26; stroke-opacity:1; stroke-width:2; }
+.ev-stage-text { stroke:none; }
+.ev-stage-bg { fill:var(--ev-paper); }
+.ev-stage-period { fill:var(--muted); font-size:16px; font-weight:700; }
+.ev-stage-title { fill:var(--text); font-size:20px; font-weight:700; }
+.ev-stage-split { stroke-width:1.2; stroke-dasharray:3 5; opacity:.4; }
+.ev-pop h3 .ev-period { vertical-align:2px; }

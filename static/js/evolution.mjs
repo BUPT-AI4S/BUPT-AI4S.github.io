@@ -19,6 +19,11 @@ const scale = () => zoom === 'fit' ? Math.max(0.4, Math.min(1, ((document.queryS
 const textW = (s, px) => [...s].reduce((w, c) => w + (c.codePointAt(0) >= 0x2e80 ? px : px * 0.58), 0);
 const subLine = n => n.name ? `${n.name} · ${n.date.slice(0, 7)}` : `${n.date.slice(0, 7)} · ${n.venue.length > 14 ? n.venue.slice(0, 13) + '…' : n.venue}`;
 
+const STAGE_H = 56;
+// Year range of a stage period such as '2024' or '2025–2026'.
+const stageSpan = st => { const ys = String(st.period).match(/\d{4}/g) || ['2024']; return [ys[0], ys[ys.length - 1]]; };
+const stageOf = id => { const [lid, k] = id.split(':'); const lane = data.lanes.find(l => l.id === lid); return { lane, st: lane?.stages?.[Number(k)], k: Number(k) }; };
+
 function computeLayout() {
   const span = 1900, padX = 24, top = 40, rowH = 62, lanePad = 12;
   const t0 = Date.parse('2024-01-01'), t1 = Date.parse('2027-01-01');
@@ -37,9 +42,10 @@ function computeLayout() {
       rowsEnd[row] = x + w;
       pos.set(n.id, { x, w, h, row, li });
     }
-    const rows = Math.max(1, rowsEnd.length), laneH = rows * rowH + lanePad * 2;
-    for (const n of items) { const p = pos.get(n.id); p.y = y + lanePad + p.row * rowH + (rowH - p.h) / 2; p.cy = p.y + p.h / 2; }
-    lanes.push({ lane, li, y, h: laneH });
+    const head = lane.stages?.length ? STAGE_H : 0;
+    const rows = Math.max(1, rowsEnd.length), laneH = head + rows * rowH + lanePad * 2;
+    for (const n of items) { const p = pos.get(n.id); p.y = y + head + lanePad + p.row * rowH + (rowH - p.h) / 2; p.cy = p.y + p.h / 2; }
+    lanes.push({ lane, li, y, h: laneH, head });
     y += laneH;
   });
   const width = padX * 2 + span + 160;
@@ -96,6 +102,33 @@ function drawMap() {
     }
   }
   const focus = sel.type === 'paper' ? sel.id : null, laneFocus = sel.type === 'lane' ? sel.id : null;
+  const stagePapers = sel.type === 'stage' ? new Set(stageOf(sel.id).st?.papers || []) : null;
+  // Stage strips: each line's stages drawn as labelled bands across their years (above links, below cards).
+  const stagesG = svgEl('g', {});
+  for (const { lane, li, y, h, head } of L.lanes) {
+    if (!head) continue;
+    const color = LANE_COLOR[li];
+    lane.stages.forEach((st, k) => {
+      const [a, b] = stageSpan(st), x0 = L.xOf(`${a}-01-01`) + 3, x1 = L.xOf(`${Number(b) + 1}-01-01`) - 3, id = `${lane.id}:${k}`, on = sel.type === 'stage' && sel.id === id;
+      if (k) stagesG.append(svgEl('line', { x1: x0 - 3, x2: x0 - 3, y1: y + 6, y2: y + h - 4, class: 'ev-stage-split', stroke: color }));
+      const g = svgEl('g', { class: 'ev-stage' + (on ? ' on' : ''), tabindex: 0, role: 'button', 'aria-label': `${lane.name}：${st.period} ${st.title}` });
+      g.append(svgEl('rect', { x: x0, y: y + 6, width: x1 - x0, height: STAGE_H - 12, rx: 8, class: 'ev-stage-bg' }));
+      g.append(svgEl('rect', { x: x0, y: y + 6, width: x1 - x0, height: STAGE_H - 12, rx: 8, class: 'ev-stage-box', fill: color, stroke: color }));
+      g.append(svgEl('rect', { x: x0, y: y + 6, width: 5, height: STAGE_H - 12, rx: 2.5, fill: color }));
+      const t = svgEl('text', { x: x0 + 16, y: y + 6 + (STAGE_H - 12) / 2 + 7, class: 'ev-stage-text' });
+      const per = svgEl('tspan', { class: 'ev-stage-period' }); per.textContent = st.period + '  ';
+      const room = x1 - x0 - 30 - textW(st.period + '  ', 16);
+      let title = st.title; while (title.length > 2 && textW(title, 20) > room) title = title.slice(0, -1);
+      const tt = svgEl('tspan', { class: 'ev-stage-title' }); tt.textContent = title === st.title ? title : title.slice(0, -1) + '…';
+      t.append(per, tt); g.append(t);
+      const title2 = svgEl('title', {}); title2.textContent = `${st.title}：${st.body}`; g.append(title2);
+      const pick = () => select({ type: 'stage', id, at: [x0 + 10, y + STAGE_H] });
+      g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      g.addEventListener('mouseenter', () => { if (sel.type !== 'stage') highlight(st.papers || []); });
+      g.addEventListener('mouseleave', () => { if (sel.type !== 'stage') highlight(null); });
+      stagesG.append(g);
+    });
+  }
   const mainNodes = new Set(data.mainPath.flat());
   const near = new Set();
   if (focus) data.edges.forEach(e => { if (e.from === focus) near.add(e.to); if (e.to === focus) near.add(e.from); });
@@ -113,7 +146,7 @@ function drawMap() {
     const touches = focus && (e.from === focus || e.to === focus);
     const chosen = sel.type === 'edge' && sel.i === i;
     const inLane = laneFocus && (byId.get(e.from).lane === laneFocus || byId.get(e.to).lane === laneFocus);
-    const washed = (focus && !touches) || (laneFocus && !inLane) || (sel.type === 'edge' && !chosen);
+    const washed = (focus && !touches) || (laneFocus && !inLane) || (sel.type === 'edge' && !chosen) || (stagePapers && !stagePapers.has(e.from) && !stagePapers.has(e.to));
     const cls = e.main ? 'main' : e.kind;
     const g = svgEl('g', { class: 'ev-edge' + (washed ? ' washed' : '') + (touches || chosen ? ' chosen' : ''), role: 'button', tabindex: -1 });
     g.append(svgEl('path', { d, class: 'ev-casing' + (e.main ? ' main' : '') }));
@@ -142,10 +175,10 @@ function drawMap() {
       labels.append(lg);
     }
   }
-  svg.append(casing, ink);
+  svg.append(casing, ink, stagesG);
   for (const n of data.nodes) {
     const p = L.pos.get(n.id), color = LANE_COLOR[p.li];
-    const washed = (focus && n.id !== focus && !near.has(n.id)) || (laneFocus && n.lane !== laneFocus) || (edgeMode === 'main' && !focus && !mainNodes.has(n.id));
+    const washed = (focus && n.id !== focus && !near.has(n.id)) || (laneFocus && n.lane !== laneFocus) || (stagePapers && !stagePapers.has(n.id)) || (edgeMode === 'main' && !focus && !mainNodes.has(n.id));
     const g = svgEl('g', { class: 'ev-paper' + (n.primary ? ' primary' : ' minor') + (n.id === focus ? ' chosen' : '') + (near.has(n.id) ? ' near' : '') + (washed ? ' washed' : '') + (mainNodes.has(n.id) ? ' main' : ''), 'data-id': n.id, tabindex: 0, role: 'button', 'aria-label': `${n.label}${n.name ? '（' + n.name + '）' : ''}，${n.date}，${n.citations} 次被引` });
     g.append(svgEl('rect', { x: p.x, y: p.y, width: p.w, height: p.h, rx: n.primary ? 7 : 6, class: 'ev-box', stroke: color }));
     if (n.primary) {
@@ -404,7 +437,7 @@ function primerSection() {
 function guide() {
   const box = node('div', null, 'ev-guide');
   for (const [cls, zh, en] of [
-    ['k-axes', '横轴是发表时间，每一行是一条技术路线（左侧路线名可点开看分阶段总结）。', 'Time runs left to right; each row is a research line (click its name for the stages).'],
+    ['k-axes', '横轴是发表时间，每一行是一条技术路线；行首的色带是这条路线各阶段的总结，点色带看这一阶段的说明和论文。', 'Time runs left to right; each row is a research line, and the bands at its top summarise its stages (click one for details).'],
     ['builds', '蓝色箭头是真实引用：从被引论文指向引用它的论文，表示后者在前者基础上继续做。', 'Blue arrows are citations, from the cited paper to the one building on it.'],
     ['main', '金色粗线是「发展主干」：在这张引用网络里被最多引用路径经过的一条链，代表知识最主要的流动方向。', 'The thick gold line is the main path: the chain most citation paths pass through.'],
     ['k-card', '大卡片是代表作，小标签是其他论文；点任何一篇，会显示它和图中哪些论文相连。', 'Cards are key papers, tags are others; click one to see its links.']]) {
@@ -486,6 +519,19 @@ function details(asPopover) {
     const more = node('details', null, 'ev-more'); more.append(node('summary', tr(`这条路线的全部 ${all.length} 篇论文`, `All ${all.length} papers in this line`)));
     const ul = node('ul', null, 'ev-list'); all.forEach(n => ul.append(paperItem(n))); more.append(ul);
     box.append(more);
+  } else if (which === 'stage') {
+    const { lane, st, k } = stageOf(sel.id), li = laneIndex.get(lane.id);
+    const kind = node('span', `${lane.name} · ${tr(`第 ${k + 1}/${lane.stages.length} 阶段`, `Stage ${k + 1} of ${lane.stages.length}`)}`, 't-label'); kind.style.color = LANE_COLOR[li];
+    const h3 = node('h3'); h3.append(node('span', st.period, 'ev-period'), ' ', st.title);
+    box.append(kind, h3);
+    if (st.why) box.append(node('p', tr('为什么变：', 'Why it changed: ') + st.why, 'ev-why'));
+    box.append(node('p', st.body, 'ev-text'), node('span', tr('代表论文（图中已高亮）', 'Key papers (lit on the map)'), 't-label'));
+    const ul = node('ul', null, 'ev-list'); (st.papers || []).forEach(id => { const n = byId.get(id); if (n) ul.append(paperItem(n, n.contribution)); }); box.append(ul);
+    const nav = node('p', null, 'ev-links');
+    if (k > 0) { const b = node('button', tr('← 上一阶段', '← Previous'), 'ev-jump'); b.type = 'button'; b.addEventListener('click', () => select({ type: 'stage', id: `${lane.id}:${k - 1}`, at: sel.at })); nav.append(b); }
+    if (k < lane.stages.length - 1) { const b = node('button', tr('下一阶段 →', 'Next →'), 'ev-jump'); b.type = 'button'; b.addEventListener('click', () => { const [a] = stageSpan(lane.stages[k + 1]); select({ type: 'stage', id: `${lane.id}:${k + 1}`, at: [layout.xOf(`${a}-01-01`) + 13, sel.at[1]] }); }); nav.append(b); }
+    const all = node('button', tr('这条路线的全部阶段', 'All stages of this line'), 'ev-jump'); all.type = 'button'; all.addEventListener('click', () => select({ type: 'lane', id: lane.id })); nav.append(all);
+    box.append(nav);
   } else if (which === 'edge') {
     const e = data.edges[sel.i], a = byId.get(e.from), b = byId.get(e.to);
     box.append(node('span', tr(...KIND[e.kind]) + (e.main ? tr(' · 发展主干', ' · main path') : ''), 't-label'), node('h3', `${a.label} → ${b.label}`),
@@ -534,7 +580,7 @@ function render() {
   tools.append(toggle, reset, zoomBox, save, legend);
   const prev = document.querySelector('.ev-map'), keep = prev ? [prev.scrollLeft, prev.scrollTop] : null;
   const picked = node('p', null, 'ev-picked');
-  const pickedName = sel.type === 'paper' ? byId.get(sel.id).label : sel.type === 'lane' ? data.lanes.find(l => l.id === sel.id).name
+  const pickedName = sel.type === 'paper' ? byId.get(sel.id).label : sel.type === 'lane' ? data.lanes.find(l => l.id === sel.id).name : sel.type === 'stage' ? `${stageOf(sel.id).lane.name} · ${stageOf(sel.id).st.title}`
     : sel.type === 'edge' ? `${byId.get(data.edges[sel.i].to).label} → ${byId.get(data.edges[sel.i].from).label}` : null;
   const shown = edgeMode === 'all' ? tr('全部引用', 'all citations') : edgeMode === 'main' ? tr('发展主干', 'the main path') : tr('发展主干和带说明的关键关系', 'the main path and annotated links');
   if (pickedName) picked.append(tr('已选：', 'Selected: '), node('strong', pickedName), tr('。按 Esc 或点空白处关闭。', '. Press Esc or click empty space to close.'));
