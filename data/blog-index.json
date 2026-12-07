@@ -760,6 +760,39 @@
       "titleEn": "Autonomous Laboratories (IV): Dry–Wet Loops in the Life Sciences",
       "summaryEn": "Explore how autonomous laboratories use functional measurements to update computational designs and validate experimental results in enzyme engineering, metabolic engineering, cell culture and tissue fabrication.",
       "collection": "labs"
+    },
+    {
+      "id": "autonomous-labs-5-editorial",
+      "articleId": "autonomous-labs-5",
+      "dataUrl": "data/blog/articles/autonomous-labs-5.json",
+      "title": "自主实验室（五）｜药物研发中的干湿闭环",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "以表型筛选、脂质载体选择和纳米制剂为例，介绍实验测量如何决定药物研发的下一轮实验。",
+      "categories": [
+        "labs"
+      ],
+      "keywords": [
+        "自主实验室",
+        "药物研发",
+        "干湿闭环",
+        "表型筛选",
+        "药物递送",
+        "纳米制剂"
+      ],
+      "order": 20,
+      "links": [
+        {
+          "label": "原始论文",
+          "url": "https://doi.org/10.1038/s42004-026-02066-8"
+        }
+      ],
+      "titleEn": "Autonomous Laboratories (V): Dry–Wet Loops in Drug Research and Development",
+      "summaryEn": "Explore how experimental measurements guide the next round of drug research through phenotypic screening, lipid carrier selection and nanoparticle formulation.",
+      "collection": "labs"
     }
   ]
 }

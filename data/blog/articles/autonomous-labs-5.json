@@ -1,0 +1,285 @@
+{
+  "id": "autonomous-labs-5",
+  "title": "自主实验室（五）｜药物研发中的干湿闭环",
+  "subtitle": "",
+  "byline": "BUPT Reasoning · AI4S 专栏",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "先看全貌"
+    },
+    {
+      "type": "paragraph",
+      "text": "先看下图中的一次迭代：计算端选择原料组合，实验端完成合成、纯化与细胞表型测量；测得的细胞变化再成为反应组合的评分依据，影响下一批实验。本期沿着这条主线，继续讨论药物递送中脂质分子与制备条件的选择。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/autonomous-labs-5/image1.png",
+      "caption": "图 1｜表型驱动的分子发现如何连接计算与实验。图源：Piticari 等，Communications Chemistry（2026），文献 [1]，原文图 1C。反应产物的表型评分返回计算端，用于设计后续反应批次。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "本篇论文"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文全名：[1] Algorithm-driven, phenotype-directed bioactive molecular discovery"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Amalia-Sofia Piticari、Samuel D. Griggs、Laura Crawford、Joss Whittle 等"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：英国罗莎琳德·富兰克林研究所、利兹大学、马克斯·普朗克分子生理学研究所等"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：Communications Chemistry，2026，9：267；2026 年 5 月 16 日 正式发表"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://doi.org/10.1038/s42004-026-02066-8"
+    },
+    {
+      "type": "paragraph",
+      "text": "仓库地址：https://doi.org/10.5281/zenodo.19735945"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文全名：[2] TechBio 3.0 closes the drug discovery loop with multimodal AI and generative chemistry"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Krish Ramadurai、Abhirup Banerjee"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：牛津大学工程科学系生物医学工程研究所"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：npj Drug Discovery，2026，3：42；综述；2026 年 10 月 9 日 发表"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://doi.org/10.1038/s44386-026-00078-x"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文全名：[3] LUMI-lab: A foundation model-driven autonomous platform enabling discovery of ionizable lipid designs for mRNA delivery"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Yue Xu、Haotian Cui、Kuan Pang、Gen Li 等"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：多伦多大学药学院、计算机科学系与 Vector Institute 等"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：Cell，2026，189(6)：1620–1635.e25；2026 年 2 月 24 日 在线发表"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://doi.org/10.1016/j.cell.2026.01.012"
+    },
+    {
+      "type": "paragraph",
+      "text": "仓库地址：https://github.com/bowenli-lab/LUMI-lab"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文全名：[4] Autonomous Lipid Nanoparticle Engineering"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Peter Sagmeister、Aniket Udepurkar、Cedric Devos、Joy I. Ren 等"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：麻省理工学院化学工程系"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：ACS Nano，2026，20(40)：27497–27507；2026 年 9 月 25 日 在线发表"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://doi.org/10.1021/acsnano.6c15600"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文全名：[5] Artificial intelligence and machine learning in nanoparticle drug delivery systems"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Magdalini Panagiotakopoulou、Anita Goren、Daniel Reker、Avi Schroeder 等"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：纪念斯隆凯特琳癌症中心、多伦多大学、杜克大学、以色列理工学院等"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：Nature Reviews Bioengineering；综述；2026 年 9 月 17 日 在线发表"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://doi.org/10.1038/s44222-026-00495-7"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "研究要点"
+    },
+    {
+      "type": "paragraph",
+      "text": "药物研发中的干湿闭环，需要把实验反馈与具体目标对应起来。细胞表型可以改变下一批反应，转染表现可以指导脂质分子选择，粒径测量则用于调整制备条件。它们优化的是不同问题；研究者仍需设定评价目标，并用后续实验确认功能与作用原因。"
+    },
+    {
+      "type": "paragraph",
+      "text": "本期进入药物研发，关注两个相连的问题：怎样找到具有生物活性的分子，以及怎样让有效成分被合适的载体递送。"
+    },
+    {
+      "type": "paragraph",
+      "text": "药物发现中的计算方法可以预测分子与靶点的相互作用，也可以根据已有实验结果选择候选。表型筛选则直接观察分子作用于细胞后产生的变化，例如细胞形态和内部结构的改变。这种实验能够为后续分子选择提供功能信息。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "01药物发现与表型筛选"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "1.1让细胞表型决定下一批反应"
+    },
+    {
+      "type": "paragraph",
+      "text": "Piticari 等人的研究将分子合成与细胞表型筛选结合。研究中的 PlatePicker 算法先从可执行的原料组合中选择一批反应。实验平台随后完成合成和产物处理，再通过 Cell Painting 检测细胞变化。Cell Painting 利用染色和成像，将细胞的不同特征转成可比较的数据[1]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "首先，算法设计候选反应。 算法从预先构建的虚拟反应空间中，选择合适的底物与共反应物组合，形成待执行的反应批次。这里的算法不只是分析已有数据，还会决定接下来应该做哪些实验。"
+    },
+    {
+      "type": "paragraph",
+      "text": "随后，实验平台执行合成并处理产物。 系统按照算法提出的组合执行反应，批量处理不同原料组合，并对反应产物进行定量和纯化。研究并不要求在表型筛选前解析所有产物的结构，而是在识别出有用的表型信号后，进一步研究相关命中分子[1]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "接着，细胞实验提供表型数据。 研究人员利用 Cell Painting 等方法，观察不同反应产物引起的细胞形态变化，从中识别具有潜在生物活性的候选分子。研究者预先设定的评分方式，决定了哪些变化会被视为值得继续探索的信号。"
+    },
+    {
+      "type": "paragraph",
+      "text": "最后，实验结果改变下一轮反应选择。 算法根据已发现的活性分子及其对应反应组合，调整候选空间中的评分，并据此设计下一轮反应。细胞实验因此直接影响后续化学实验，而不是只在所有分子合成完成后进行一次评价[1]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "这个案例也说明，计算端不一定需要复杂的生成模型。只要实测结果能够改变候选评分和下一轮实验选择，就可以形成有效反馈。评价系统时，需要具体检查反馈改变了哪些反应或分子的优先顺序。研究中，作者还对命中分子开展后续细胞实验与微管蛋白聚合实验，进一步确认其微管蛋白调节活性[1]。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "1.2把实验反馈接入生成式分子设计"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ramadurai 和 Banerjee 的 TechBio 3.0 综述进一步讨论了如何把这类反馈扩展到生成式分子设计。文章先介绍分子结构、三维信息和细胞反应等数据，再讨论生成模型怎样设计候选，最后分析实验反馈、应用案例和现有困难[2]。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/autonomous-labs-5/image2.png",
+      "caption": "图 2｜多模态数据、生成式设计与实验反馈的关系。图源：Ramadurai 与 Banerjee，npj Drug Discovery（2026），文献 [2]，原文图 3。"
+    },
+    {
+      "type": "paragraph",
+      "text": "在这一框架中，计算端综合已有数据提出候选，并考虑活性、毒性和其他性质。实验端完成合成与生物检测，新数据再更新模型的预测和不确定性，帮助选择下一批分子[2]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "药物发现还需要避免把容易获得的实验评分直接当成最终目标。细胞出现明显变化，可能代表有用的生物作用，也可能与非特异性损伤有关。因此，下一轮选择既需要考虑是否出现目标效果，也需要逐步加入能够区分不同原因的实验。反馈指标越接近真正的研究目标，计算端的选择才越有意义。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "02药物递送与纳米制剂"
+    },
+    {
+      "type": "paragraph",
+      "text": "具有生物活性的成分，还需要到达合适的位置并发挥作用。递送研究因此把设计对象扩展到载体分子和制剂。例如，脂质纳米颗粒可以包载核酸，但颗粒能够制成，并不保证核酸进入细胞后能够有效发挥作用。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2.1根据细胞转染表现选择脂质分子"
+    },
+    {
+      "type": "paragraph",
+      "text": "Xu 等人的 LUMI-lab 以用于 mRNA 递送的可离子化脂质为设计对象。平台将分子基础模型、主动学习与机器人实验结合。计算端利用预训练得到的分子表示和已有功能数据，选择下一批脂质候选；实验端随后合成脂质、制备纳米颗粒，并在细胞中检测 mRNA 转染表现[3]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "细胞实验结果返回后，模型利用这些数据更新，主动学习算法再选择新的脂质，进入下一轮合成、制剂和测试。 因此，反馈改变的是载体分子的选择。论文报告合成和筛选了超过 1,700 种脂质纳米颗粒，并获得了在人支气管细胞中递送表现更好的候选[3]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "LUMI-lab 的多轮选择主要由细胞实验提供反馈，优选候选之后再进行动物验证。两者承担不同任务：细胞筛选帮助较快比较候选，动物实验进一步检查体内表现。研究目标、候选范围与验证安排，仍需要由研究人员确定。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2.2用粒径反馈调整制备条件"
+    },
+    {
+      "type": "paragraph",
+      "text": "与选择载体分子相比，制剂研究还需要回答另一个问题：同一种材料在不同制备条件下，能否稳定得到符合要求的颗粒？"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sagmeister 等人的《Autonomous Lipid Nanoparticle Engineering》针对这一问题建立了自主工艺开发平台。计算端选择制备参数，实验端按这些参数生产颗粒，并通过在线动态光散射（DLS）测量粒径。新测量结果随后参与优化，指导下一次制备条件的选择。平台结合自动实验设计、动态参数扫描和贝叶斯优化，探索制备参数与颗粒质量属性的关系[4]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "这项研究把颗粒尺寸相关指标作为反馈，用于寻找满足要求的生产条件。与 LUMI-lab 相比，两者改变的对象不同：LUMI-lab 根据细胞递送表现选择脂质分子，这个平台根据粒径测量调整制备工艺。它们可以支持同一类产品研发，但需要分别评价各自完成的任务。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2.3区分制备质量、细胞功能和体内表现"
+    },
+    {
+      "type": "paragraph",
+      "text": "Panagiotakopoulou 等人的综述为这些不同任务提供了较完整的分类。文章从纳米颗粒的配方设计讲到临床前评价，既讨论脂质颗粒，也讨论聚合物和其他自组装颗粒[5]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "在制备阶段，模型可以预测粒径和药物包封情况；在细胞实验阶段，需要评价摄取、转染和毒性；进入动物研究后，还需要分析颗粒在不同器官和组织中的分布。每个阶段需要的实验数据不同，也决定了干湿闭环能够优化什么[5]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "综述还指出，模型选择受到数据规模限制。纳米制剂研究常常只有较少样本，树模型和高斯过程等方法具有实际价值，深度学习则更依赖规模较大且记录一致的数据。因此，平台建设需要同时考虑实验能产生多少可靠数据，以及这些数据是否足以支持所选择的模型[5]。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "03让反馈对应真正的研发目标"
+    },
+    {
+      "type": "paragraph",
+      "text": "从这些研究可以看出，药物研发中的实验反馈需要与正在解决的问题对应。表型筛选影响下一批化学反应，细胞递送表现影响载体分子选择，粒径测量影响制备参数。它们共享设计、实验与反馈的过程，却没有一个可以直接替代其他阶段的评分。"
+    },
+    {
+      "type": "paragraph",
+      "text": "制备质量、细胞功能和体内表现，需要逐层获得实验依据。 粒径符合要求，是后续评价的基础；细胞中的递送效果改善，则提供了进一步开展体内研究的理由。研究者需要持续检查实验评分与原来目标的关系，并通过后续验证确认：系统优化出的变化，是否确实推进了要解决的生物学与制剂问题。"
+    },
+    {
+      "type": "paragraph",
+      "text": "本文依据相关研究进行解读与整理，图表版权归原作者所有，如需引用请以原论文为准。"
+    }
+  ]
+}
