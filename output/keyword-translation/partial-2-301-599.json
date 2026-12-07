@@ -1,0 +1,1497 @@
+[
+  {
+    "id": "keyword-d19732435139884b",
+    "nameEn": "Image Editing",
+    "nameZh": "图像编辑"
+  },
+  {
+    "id": "keyword-ae2891cd2c8d6e27",
+    "nameEn": "Image Fusion",
+    "nameZh": "图像融合"
+  },
+  {
+    "id": "keyword-612bd3010bd5f5cc",
+    "nameEn": "Image Generation",
+    "nameZh": "图像生成"
+  },
+  {
+    "id": "keyword-61455096c84c1f7b",
+    "nameEn": "Image Reconstruction",
+    "nameZh": "图像重建"
+  },
+  {
+    "id": "keyword-6ac7c088cc5cfd6e",
+    "nameEn": "Image registration",
+    "nameZh": "图像配准"
+  },
+  {
+    "id": "keyword-1ca14a8d5663eab1",
+    "nameEn": "image segmentation",
+    "nameZh": "图像分割"
+  },
+  {
+    "id": "keyword-b79d7ccb4ce052a1",
+    "nameEn": "Image synthesis",
+    "nameZh": "图像合成"
+  },
+  {
+    "id": "keyword-83a14530d2af4054",
+    "nameEn": "Image-on-Scalar Regression",
+    "nameZh": "图像对标量回归"
+  },
+  {
+    "id": "keyword-5553f361b456bf3c",
+    "nameEn": "Image-text pairs generation",
+    "nameZh": "图文对生成"
+  },
+  {
+    "id": "keyword-ec3d00212250fb99",
+    "nameEn": "Imagination",
+    "nameZh": "想象"
+  },
+  {
+    "id": "keyword-91899cfac20ae35e",
+    "nameEn": "imaging knowledge-informed",
+    "nameZh": "成像知识引导"
+  },
+  {
+    "id": "keyword-8b6c880974ce2892",
+    "nameEn": "Imaging system evaluation",
+    "nameZh": "成像系统评估"
+  },
+  {
+    "id": "keyword-4256fbeec836cff4",
+    "nameEn": "Imbalanced datasets",
+    "nameZh": "不平衡数据集"
+  },
+  {
+    "id": "keyword-855cd2f8c5923e6b",
+    "nameEn": "Imitation Learning",
+    "nameZh": "模仿学习"
+  },
+  {
+    "id": "keyword-4201e480054ce795",
+    "nameEn": "immunogenicity prediction",
+    "nameZh": "免疫原性预测"
+  },
+  {
+    "id": "keyword-4b79b44d3ae1c020",
+    "nameEn": "immunology",
+    "nameZh": "免疫学"
+  },
+  {
+    "id": "keyword-362532a16191579b",
+    "nameEn": "Immunomics",
+    "nameZh": "免疫组学"
+  },
+  {
+    "id": "keyword-74ec5c284447cfb2",
+    "nameEn": "implicit functions",
+    "nameZh": "隐式函数"
+  },
+  {
+    "id": "keyword-fc5fd55274107b2d",
+    "nameEn": "Implicit neural representations",
+    "nameZh": "隐式神经表示"
+  },
+  {
+    "id": "keyword-2b71abd44018e21f",
+    "nameEn": "Implicit neural representations",
+    "nameZh": "隐式神经表示"
+  },
+  {
+    "id": "keyword-11364922dfbd23f8",
+    "nameEn": "Implicit neural representations",
+    "nameZh": "隐式神经表示"
+  },
+  {
+    "id": "keyword-f6f65547a35092e3",
+    "nameEn": "Implicit Representations",
+    "nameZh": "隐式表示"
+  },
+  {
+    "id": "keyword-56dd89dad4acdf78",
+    "nameEn": "importance sampling",
+    "nameZh": "重要性采样"
+  },
+  {
+    "id": "keyword-a1cf590504619ce5",
+    "nameEn": "improved sampling",
+    "nameZh": "改进采样"
+  },
+  {
+    "id": "keyword-2929cc96246bd97a",
+    "nameEn": "improved structure generative modeling",
+    "nameZh": "改进结构生成建模"
+  },
+  {
+    "id": "keyword-2779d5d54e00f893",
+    "nameEn": "in vivo",
+    "nameZh": "体内"
+  },
+  {
+    "id": "keyword-24d82d2d67b39e3a",
+    "nameEn": "In-Context Learning",
+    "nameZh": "上下文学习"
+  },
+  {
+    "id": "keyword-fea4cdc080a9449e",
+    "nameEn": "Incomplete Modalities",
+    "nameZh": "不完整模态"
+  },
+  {
+    "id": "keyword-12d1a149533c45bf",
+    "nameEn": "Incomplete Multimodal Learning",
+    "nameZh": "不完整多模态学习"
+  },
+  {
+    "id": "keyword-ae914ce2e2667a65",
+    "nameEn": "incremental learning",
+    "nameZh": "增量学习"
+  },
+  {
+    "id": "keyword-94fcff15fa988554",
+    "nameEn": "inductive bias",
+    "nameZh": "归纳偏置"
+  },
+  {
+    "id": "keyword-c2cf0f15079daaaa",
+    "nameEn": "Inductive Logic Programming",
+    "nameZh": "归纳逻辑编程"
+  },
+  {
+    "id": "keyword-f676449cbf61ed14",
+    "nameEn": "inertial frame",
+    "nameZh": "惯性参考系"
+  },
+  {
+    "id": "keyword-925733dafd743699",
+    "nameEn": "inference",
+    "nameZh": "推断"
+  },
+  {
+    "id": "keyword-16e35e5f1f245797",
+    "nameEn": "inference of diffusion process",
+    "nameZh": "扩散过程推断"
+  },
+  {
+    "id": "keyword-ee15376654efda15",
+    "nameEn": "inference strategies",
+    "nameZh": "推断策略"
+  },
+  {
+    "id": "keyword-9d7787394d655407",
+    "nameEn": "inference-time scaling",
+    "nameZh": "推理时扩展"
+  },
+  {
+    "id": "keyword-fa5647de1d73689d",
+    "nameEn": "infilling",
+    "nameZh": "填补"
+  },
+  {
+    "id": "keyword-fe36611983938579",
+    "nameEn": "infinite-width neural networks",
+    "nameZh": "无限宽神经网络"
+  },
+  {
+    "id": "keyword-5c312b44aa82209f",
+    "nameEn": "information bottleneck",
+    "nameZh": "信息瓶颈"
+  },
+  {
+    "id": "keyword-10dfb1a8fa7793a6",
+    "nameEn": "information geometry",
+    "nameZh": "信息几何"
+  },
+  {
+    "id": "keyword-ef9270c16c59f350",
+    "nameEn": "information maximization",
+    "nameZh": "信息最大化"
+  },
+  {
+    "id": "keyword-f87ad6c4fd9105ae",
+    "nameEn": "Information Theory",
+    "nameZh": "信息论"
+  },
+  {
+    "id": "keyword-9866efc16c1ed3dd",
+    "nameEn": "Informative priors",
+    "nameZh": "信息性先验"
+  },
+  {
+    "id": "keyword-0d900a108f93fc15",
+    "nameEn": "informed machine learning",
+    "nameZh": "知识引导的机器学习"
+  },
+  {
+    "id": "keyword-02031f6a149830a2",
+    "nameEn": "inorganic crystals",
+    "nameZh": "无机晶体"
+  },
+  {
+    "id": "keyword-27e96ccf355461cc",
+    "nameEn": "inpainting",
+    "nameZh": "图像修复"
+  },
+  {
+    "id": "keyword-a05103e6ada13799",
+    "nameEn": "Input Convex Neural Networks",
+    "nameZh": "输入凸神经网络"
+  },
+  {
+    "id": "keyword-dec8f1e8bbe66eaa",
+    "nameEn": "Implicit neural representations",
+    "nameZh": "隐式神经表示"
+  },
+  {
+    "id": "keyword-4645a57cfdecead2",
+    "nameEn": "Instance segmentation",
+    "nameZh": "实例分割"
+  },
+  {
+    "id": "keyword-6138418b7d6ff1c0",
+    "nameEn": "Integer Relations",
+    "nameZh": "整数关系"
+  },
+  {
+    "id": "keyword-4c4910223fe3247d",
+    "nameEn": "Integrated Learning",
+    "nameZh": "集成学习"
+  },
+  {
+    "id": "keyword-606064b5632a1f3d",
+    "nameEn": "intensity conservation",
+    "nameZh": "强度守恒"
+  },
+  {
+    "id": "keyword-3a596e60345f9517",
+    "nameEn": "Interpretability",
+    "nameZh": "可解释性"
+  },
+  {
+    "id": "keyword-40a9a74c6170dadd",
+    "nameEn": "Interactive Graph Information Bottleneck",
+    "nameZh": "交互式图信息瓶颈"
+  },
+  {
+    "id": "keyword-61022c2f4ab4cf60",
+    "nameEn": "Interactive Theorem Proving",
+    "nameZh": "交互式定理证明"
+  },
+  {
+    "id": "keyword-dfb9afcaa5a72d33",
+    "nameEn": "interatomic potential",
+    "nameZh": "原子间势"
+  },
+  {
+    "id": "keyword-9013b15e2169e662",
+    "nameEn": "interestingness",
+    "nameZh": "趣味性"
+  },
+  {
+    "id": "keyword-9dc739f2fffec4ea",
+    "nameEn": "Interleaved Image-Text Comprehension",
+    "nameZh": "交错图文理解"
+  },
+  {
+    "id": "keyword-31452c6365937965",
+    "nameEn": "Interpolation",
+    "nameZh": "插值"
+  },
+  {
+    "id": "keyword-57edc3b6adf83918",
+    "nameEn": "Interpolation",
+    "nameZh": "插值"
+  },
+  {
+    "id": "keyword-28aafeeb04ffd57d",
+    "nameEn": "Interpretability",
+    "nameZh": "可解释性"
+  },
+  {
+    "id": "keyword-2cae87928f6a4995",
+    "nameEn": "Interpretability Analysis and world model.",
+    "nameZh": "可解释性分析与世界模型"
+  },
+  {
+    "id": "keyword-970a11fca6acc49d",
+    "nameEn": "Interpretability",
+    "nameZh": "可解释性"
+  },
+  {
+    "id": "keyword-f64bccce2235ee0e",
+    "nameEn": "Interpretable Latent Embeddings",
+    "nameZh": "可解释潜在嵌入"
+  },
+  {
+    "id": "keyword-31e2e7e984b2142b",
+    "nameEn": "interpretation for Transformers",
+    "nameZh": "Transformer解释"
+  },
+  {
+    "id": "keyword-77f4c0b60ee93a5c",
+    "nameEn": "Interventions",
+    "nameZh": "干预"
+  },
+  {
+    "id": "keyword-34c40ab135f41c11",
+    "nameEn": "Interventions",
+    "nameZh": "干预"
+  },
+  {
+    "id": "keyword-1313b9e56795229d",
+    "nameEn": "intra-modal retrieval",
+    "nameZh": "模态内检索"
+  },
+  {
+    "id": "keyword-f0bc464dc0dee393",
+    "nameEn": "intracortical brain-computer interfaces",
+    "nameZh": "皮层内脑机接口"
+  },
+  {
+    "id": "keyword-ecaefc183aca9dd5",
+    "nameEn": "intracranial eeg",
+    "nameZh": "颅内脑电"
+  },
+  {
+    "id": "keyword-1f8ff997de8bb917",
+    "nameEn": "Intrinsic",
+    "nameZh": "内在性"
+  },
+  {
+    "id": "keyword-658475035c6c9c39",
+    "nameEn": "intrinsic motivation",
+    "nameZh": "内在动机"
+  },
+  {
+    "id": "keyword-e52da16bce3e0b1b",
+    "nameEn": "Invariance",
+    "nameZh": "不变性"
+  },
+  {
+    "id": "keyword-e9162d5612ba8ea2",
+    "nameEn": "invariance alignment",
+    "nameZh": "不变性对齐"
+  },
+  {
+    "id": "keyword-5d5c40eaa92b6375",
+    "nameEn": "invariance and symmetry",
+    "nameZh": "不变性与对称性"
+  },
+  {
+    "id": "keyword-3ac497a057731f9b",
+    "nameEn": "invariance manifold",
+    "nameZh": "不变流形"
+  },
+  {
+    "id": "keyword-00ed444e9e7384ae",
+    "nameEn": "Invariant learning",
+    "nameZh": "不变性学习"
+  },
+  {
+    "id": "keyword-88b16fb25cb2679a",
+    "nameEn": "Invariant Networks",
+    "nameZh": "不变网络"
+  },
+  {
+    "id": "keyword-2c06510f47136ba9",
+    "nameEn": "invariant point attention",
+    "nameZh": "不变点注意力"
+  },
+  {
+    "id": "keyword-e2bbd7a11d77c5a8",
+    "nameEn": "Inverse Design",
+    "nameZh": "逆向设计"
+  },
+  {
+    "id": "keyword-ee25fce6b489af2a",
+    "nameEn": "inverse folding",
+    "nameZh": "逆折叠"
+  },
+  {
+    "id": "keyword-56175e867dd442b0",
+    "nameEn": "inverse folding models",
+    "nameZh": "逆折叠模型"
+  },
+  {
+    "id": "keyword-9d8221701b1d9d19",
+    "nameEn": "inverse graphics",
+    "nameZh": "逆图形学"
+  },
+  {
+    "id": "keyword-4816e3126f58c744",
+    "nameEn": "Inverse Imaging Problems",
+    "nameZh": "逆成像问题"
+  },
+  {
+    "id": "keyword-ae5ffdfd2dbf271e",
+    "nameEn": "inverse mapping",
+    "nameZh": "逆映射"
+  },
+  {
+    "id": "keyword-1d18ddaaf44ba3cf",
+    "nameEn": "inverse modeling",
+    "nameZh": "逆向建模"
+  },
+  {
+    "id": "keyword-75d866b2445224c0",
+    "nameEn": "Inverse Molecular Design",
+    "nameZh": "分子逆向设计"
+  },
+  {
+    "id": "keyword-eee054be8e033ef1",
+    "nameEn": "Inverse Noise learning",
+    "nameZh": "逆噪声学习"
+  },
+  {
+    "id": "keyword-84eb7542cde07da0",
+    "nameEn": "Inverse PDE problems",
+    "nameZh": "偏微分方程反问题"
+  },
+  {
+    "id": "keyword-f2b6ad66958aeb68",
+    "nameEn": "Inverse Planning",
+    "nameZh": "逆向规划"
+  },
+  {
+    "id": "keyword-c600283051d4de1f",
+    "nameEn": "Inverse problems",
+    "nameZh": "反问题"
+  },
+  {
+    "id": "keyword-e8327f3c2b6c9b1d",
+    "nameEn": "Inverse problems",
+    "nameZh": "反问题"
+  },
+  {
+    "id": "keyword-f95ed1920224223b",
+    "nameEn": "Inverse Reinforcement Learning",
+    "nameZh": "逆强化学习"
+  },
+  {
+    "id": "keyword-0f9a5cf4b80a781e",
+    "nameEn": "Inverse Rendering",
+    "nameZh": "逆渲染"
+  },
+  {
+    "id": "keyword-1e634bd3ccdadc07",
+    "nameEn": "ions",
+    "nameZh": "离子"
+  },
+  {
+    "id": "keyword-530a480b6d3e1335",
+    "nameEn": "Irrational Number",
+    "nameZh": "无理数"
+  },
+  {
+    "id": "keyword-d31dbfbf479dc368",
+    "nameEn": "Irregular Time Points",
+    "nameZh": "不规则时间点"
+  },
+  {
+    "id": "keyword-1d282ccc00820fe5",
+    "nameEn": "Irregular Time Series",
+    "nameZh": "不规则时间序列"
+  },
+  {
+    "id": "keyword-b829ac13718561bb",
+    "nameEn": "irregularly-sampled dynamical systems",
+    "nameZh": "不规则采样动力系统"
+  },
+  {
+    "id": "keyword-e4b6821f52125855",
+    "nameEn": "Isometric regularization",
+    "nameZh": "等距正则化"
+  },
+  {
+    "id": "keyword-6c1658ae2a0fc993",
+    "nameEn": "iterative",
+    "nameZh": "迭代"
+  },
+  {
+    "id": "keyword-be18a2948e8a5286",
+    "nameEn": "iterative inference",
+    "nameZh": "迭代推断"
+  },
+  {
+    "id": "keyword-d8e06116f5a0b327",
+    "nameEn": "Iterative Methods",
+    "nameZh": "迭代方法"
+  },
+  {
+    "id": "keyword-bbf50be70845a983",
+    "nameEn": "iterative PDE solvers",
+    "nameZh": "迭代偏微分方程求解器"
+  },
+  {
+    "id": "keyword-a152431365757c45",
+    "nameEn": "Iterative Solvers",
+    "nameZh": "迭代求解器"
+  },
+  {
+    "id": "keyword-a0d777bd6f1ee145",
+    "nameEn": "Jacobian matrix",
+    "nameZh": "雅可比矩阵"
+  },
+  {
+    "id": "keyword-8087ea71e9b55f3f",
+    "nameEn": "Jacobian matrix",
+    "nameZh": "雅可比矩阵"
+  },
+  {
+    "id": "keyword-cd2b21c0dbe41b98",
+    "nameEn": "Joint alignment",
+    "nameZh": "联合对齐"
+  },
+  {
+    "id": "keyword-0ab57fa5aa3e8ac3",
+    "nameEn": "Jump diffusion",
+    "nameZh": "跳跃扩散"
+  },
+  {
+    "id": "keyword-3414ef0c7ed73c61",
+    "nameEn": "kernel gradient flow",
+    "nameZh": "核梯度流"
+  },
+  {
+    "id": "keyword-a1b3cac40c0dc93d",
+    "nameEn": "Kernel Methods",
+    "nameZh": "核方法"
+  },
+  {
+    "id": "keyword-e308763fced99a74",
+    "nameEn": "kernel parameters",
+    "nameZh": "核参数"
+  },
+  {
+    "id": "keyword-e98f56f907c45b8a",
+    "nameEn": "kernels",
+    "nameZh": "核函数"
+  },
+  {
+    "id": "keyword-91f060a9ad4b39eb",
+    "nameEn": "keyboard",
+    "nameZh": "键盘"
+  },
+  {
+    "id": "keyword-ebda0a0b15268cc4",
+    "nameEn": "keystroke",
+    "nameZh": "按键"
+  },
+  {
+    "id": "keyword-b857b70ab82b0e59",
+    "nameEn": "Large language models",
+    "nameZh": "大语言模型"
+  },
+  {
+    "id": "keyword-f347cdaa5c981381",
+    "nameEn": "Khatri-Rao neural operator",
+    "nameZh": "Khatri-Rao神经算子"
+  },
+  {
+    "id": "keyword-120659d18bc3f53d",
+    "nameEn": "Kinetic Equation Prediction",
+    "nameZh": "动力学方程预测"
+  },
+  {
+    "id": "keyword-d76065ec1a68509f",
+    "nameEn": "Knowledge Distillation",
+    "nameZh": "知识蒸馏"
+  },
+  {
+    "id": "keyword-cba164bbf86ac85a",
+    "nameEn": "Knowledge Elicitation",
+    "nameZh": "知识获取"
+  },
+  {
+    "id": "keyword-0071e48609dfd9e6",
+    "nameEn": "Knowledge graphs",
+    "nameZh": "知识图谱"
+  },
+  {
+    "id": "keyword-d049237643c0c86e",
+    "nameEn": "Knowledge graphs",
+    "nameZh": "知识图谱"
+  },
+  {
+    "id": "keyword-93d81a4b408926c9",
+    "nameEn": "knowledge guided machine learning",
+    "nameZh": "知识引导机器学习"
+  },
+  {
+    "id": "keyword-1707b272966e6743",
+    "nameEn": "Kohn-Sham DFT",
+    "nameZh": "Kohn-Sham密度泛函理论"
+  },
+  {
+    "id": "keyword-a9b9940f20918bd7",
+    "nameEn": "Kolmogorov-Arnold networks",
+    "nameZh": "Kolmogorov-Arnold网络"
+  },
+  {
+    "id": "keyword-9b10349bce2bc69a",
+    "nameEn": "Kolmogorov-Arnold networks",
+    "nameZh": "Kolmogorov-Arnold网络"
+  },
+  {
+    "id": "keyword-648e49443df412f6",
+    "nameEn": "Kolmogorov-Arnold Representation Theorem",
+    "nameZh": "Kolmogorov-Arnold表示定理"
+  },
+  {
+    "id": "keyword-ad66bd940d79ba2b",
+    "nameEn": "Koopman operators",
+    "nameZh": "Koopman算子"
+  },
+  {
+    "id": "keyword-5981f595561d71b9",
+    "nameEn": "Koopman Operator Theory",
+    "nameZh": "Koopman算子理论"
+  },
+  {
+    "id": "keyword-b34a494056e1c323",
+    "nameEn": "Koopman operators",
+    "nameZh": "Koopman算子"
+  },
+  {
+    "id": "keyword-6d93e701828af4c4",
+    "nameEn": "Koopman representation learning",
+    "nameZh": "Koopman表示学习"
+  },
+  {
+    "id": "keyword-f6345c87714287d6",
+    "nameEn": "Koopman Theory",
+    "nameZh": "Koopman理论"
+  },
+  {
+    "id": "keyword-15511e523f4b2984",
+    "nameEn": "Kronecker",
+    "nameZh": "克罗内克积"
+  },
+  {
+    "id": "keyword-11ba7a8dbfc8a6f5",
+    "nameEn": "Kuramoto model",
+    "nameZh": "Kuramoto模型"
+  },
+  {
+    "id": "keyword-662810903e6a46dc",
+    "nameEn": "land cover mapping",
+    "nameZh": "土地覆盖制图"
+  },
+  {
+    "id": "keyword-41c888250e52d3ac",
+    "nameEn": "Langevin dynamics",
+    "nameZh": "朗之万动力学"
+  },
+  {
+    "id": "keyword-a4ef304ba42a200b",
+    "nameEn": "Language",
+    "nameZh": "语言"
+  },
+  {
+    "id": "keyword-178b04b6ed28f613",
+    "nameEn": "Language Agent",
+    "nameZh": "语言智能体"
+  },
+  {
+    "id": "keyword-66af42558c1c57ee",
+    "nameEn": "language decoder",
+    "nameZh": "语言解码器"
+  },
+  {
+    "id": "keyword-5eff592cc497fccb",
+    "nameEn": "Language models",
+    "nameZh": "语言模型"
+  },
+  {
+    "id": "keyword-ed6d6aeb2ecd2f0c",
+    "nameEn": "Language Model Fine-Tuning",
+    "nameZh": "语言模型微调"
+  },
+  {
+    "id": "keyword-cfbbe02335c8cf66",
+    "nameEn": "language model watermarking",
+    "nameZh": "语言模型水印"
+  },
+  {
+    "id": "keyword-9a20eec779c2f227",
+    "nameEn": "language modeling",
+    "nameZh": "语言建模"
+  },
+  {
+    "id": "keyword-442e56863b7e9cf8",
+    "nameEn": "Language models",
+    "nameZh": "语言模型"
+  },
+  {
+    "id": "keyword-fddb5ed1e3ac225f",
+    "nameEn": "Language Models for Biology",
+    "nameZh": "生物学语言模型"
+  },
+  {
+    "id": "keyword-bb10b6fc618d4dd9",
+    "nameEn": "language-interfaced regression",
+    "nameZh": "语言接口回归"
+  },
+  {
+    "id": "keyword-8c56219e304ef8b8",
+    "nameEn": "Language models",
+    "nameZh": "语言模型"
+  },
+  {
+    "id": "keyword-8b60effc036fb083",
+    "nameEn": "Laplacian",
+    "nameZh": "拉普拉斯算子"
+  },
+  {
+    "id": "keyword-fa230b2b971cc23b",
+    "nameEn": "Large Brainwave Foundation Models",
+    "nameZh": "大型脑电基础模型"
+  },
+  {
+    "id": "keyword-9c26adb26ee86916",
+    "nameEn": "Large language models",
+    "nameZh": "大语言模型"
+  },
+  {
+    "id": "keyword-f65ff568e3051408",
+    "nameEn": "Large language model agents",
+    "nameZh": "大语言模型智能体"
+  },
+  {
+    "id": "keyword-3e6d81a1a791c50d",
+    "nameEn": "Large language models",
+    "nameZh": "大语言模型"
+  },
+  {
+    "id": "keyword-e906321b80386d22",
+    "nameEn": "Large language models",
+    "nameZh": "大语言模型"
+  },
+  {
+    "id": "keyword-dc5d71240cfb93c5",
+    "nameEn": "Large language models",
+    "nameZh": "大语言模型"
+  },
+  {
+    "id": "keyword-aca583f5073e5432",
+    "nameEn": "Large model",
+    "nameZh": "大模型"
+  },
+  {
+    "id": "keyword-d1e7197fb462111f",
+    "nameEn": "Large Molecular Language Model",
+    "nameZh": "大型分子语言模型"
+  },
+  {
+    "id": "keyword-8e72ab5e0c68d49e",
+    "nameEn": "large molecule",
+    "nameZh": "大分子"
+  },
+  {
+    "id": "keyword-02815176833240af",
+    "nameEn": "Large multimodal models",
+    "nameZh": "大型多模态模型"
+  },
+  {
+    "id": "keyword-099daee833b08fec",
+    "nameEn": "Large multimodal models",
+    "nameZh": "大型多模态模型"
+  },
+  {
+    "id": "keyword-f8ffa77f7f4c518b",
+    "nameEn": "Large Reasoning Models",
+    "nameZh": "大推理模型"
+  },
+  {
+    "id": "keyword-c5b316d4b8cd7c56",
+    "nameEn": "large-eddy simulation",
+    "nameZh": "大涡模拟"
+  },
+  {
+    "id": "keyword-3a7d62398f20c551",
+    "nameEn": "large-scale",
+    "nameZh": "大规模"
+  },
+  {
+    "id": "keyword-1eb82a81c7e5bbcf",
+    "nameEn": "large-scale industrial dataset",
+    "nameZh": "大规模工业数据集"
+  },
+  {
+    "id": "keyword-f42f0591b23737dc",
+    "nameEn": "Large-scale simulation",
+    "nameZh": "大规模模拟"
+  },
+  {
+    "id": "keyword-d0346e497a83ea89",
+    "nameEn": "latent",
+    "nameZh": "潜在变量"
+  },
+  {
+    "id": "keyword-2d5ebc66867324f2",
+    "nameEn": "latent confounders",
+    "nameZh": "潜在混杂因素"
+  },
+  {
+    "id": "keyword-306a7c93265250be",
+    "nameEn": "Latent Diffusion",
+    "nameZh": "潜在扩散"
+  },
+  {
+    "id": "keyword-c4740c32648ba6a9",
+    "nameEn": "Latent diffusion models",
+    "nameZh": "潜在扩散模型"
+  },
+  {
+    "id": "keyword-3798f73c541ce64f",
+    "nameEn": "Latent diffusion models",
+    "nameZh": "潜在扩散模型"
+  },
+  {
+    "id": "keyword-eec9c8cf7ccc674f",
+    "nameEn": "Latent dynamical system",
+    "nameZh": "潜在动力系统"
+  },
+  {
+    "id": "keyword-9fc56f8348a7d0ea",
+    "nameEn": "latent dynamics",
+    "nameZh": "潜在动力学"
+  },
+  {
+    "id": "keyword-140d1a8d18dff9a3",
+    "nameEn": "latent dynamics forecasting",
+    "nameZh": "潜在动力学预测"
+  },
+  {
+    "id": "keyword-478ece9f353ec841",
+    "nameEn": "latent SDEs",
+    "nameZh": "潜在随机微分方程"
+  },
+  {
+    "id": "keyword-ae8f9598baab07df",
+    "nameEn": "Latent Space",
+    "nameZh": "潜在空间"
+  },
+  {
+    "id": "keyword-c33ea49d6af9cbc8",
+    "nameEn": "Latent Space Imputation",
+    "nameZh": "潜在空间填补"
+  },
+  {
+    "id": "keyword-a1af25ea440dccce",
+    "nameEn": "latent space models",
+    "nameZh": "潜在空间模型"
+  },
+  {
+    "id": "keyword-69c3ef3745a6f4c0",
+    "nameEn": "latent variable modelling",
+    "nameZh": "潜变量建模"
+  },
+  {
+    "id": "keyword-28e353ea00bae049",
+    "nameEn": "Latent Variable Models",
+    "nameZh": "潜变量模型"
+  },
+  {
+    "id": "keyword-e665fb41ee5c1dba",
+    "nameEn": "lateral inhibition",
+    "nameZh": "侧抑制"
+  },
+  {
+    "id": "keyword-a15489be3db1ab43",
+    "nameEn": "layer normalisation",
+    "nameZh": "层归一化"
+  },
+  {
+    "id": "keyword-3a5ed0719e49c2d4",
+    "nameEn": "layeredges",
+    "nameZh": "层边缘"
+  },
+  {
+    "id": "keyword-14c0e3d3f1f8bd2b",
+    "nameEn": "Layout-Aware Optimization",
+    "nameZh": "布局感知优化"
+  },
+  {
+    "id": "keyword-49b6fb85b15360e2",
+    "nameEn": "Leaky Integrate-and-Fire Model",
+    "nameZh": "漏电积分发放模型"
+  },
+  {
+    "id": "keyword-92e89a1ed0d39215",
+    "nameEn": "Lean theorem prover",
+    "nameZh": "Lean定理证明器"
+  },
+  {
+    "id": "keyword-60ce08d01713d95a",
+    "nameEn": "Lean 4",
+    "nameZh": "Lean 4"
+  },
+  {
+    "id": "keyword-02a1af90c1a562ce",
+    "nameEn": "Lean theorem prover",
+    "nameZh": "Lean证明助手"
+  },
+  {
+    "id": "keyword-0eb0e70b4a92179f",
+    "nameEn": "Lean theorem prover",
+    "nameZh": "Lean定理证明器"
+  },
+  {
+    "id": "keyword-ad42ea02847260a0",
+    "nameEn": "Lean theorem prover",
+    "nameZh": "Lean定理证明器"
+  },
+  {
+    "id": "keyword-fad2dcf0ce75eb25",
+    "nameEn": "Lean 4",
+    "nameZh": "Lean 4"
+  },
+  {
+    "id": "keyword-aa785325e5330bf6",
+    "nameEn": "learnable activation functions",
+    "nameZh": "可学习激活函数"
+  },
+  {
+    "id": "keyword-043609c43e0969d1",
+    "nameEn": "Learned Simulation",
+    "nameZh": "学习型模拟"
+  },
+  {
+    "id": "keyword-edd95740e339e6aa",
+    "nameEn": "learning",
+    "nameZh": "学习"
+  },
+  {
+    "id": "keyword-077872135c76f453",
+    "nameEn": "learning abstractions for planning",
+    "nameZh": "规划抽象学习"
+  },
+  {
+    "id": "keyword-70cb6c438a39d66d",
+    "nameEn": "Learning and Memory",
+    "nameZh": "学习与记忆"
+  },
+  {
+    "id": "keyword-1da64ebaabdee171",
+    "nameEn": "learning dynamical systems",
+    "nameZh": "动力系统学习"
+  },
+  {
+    "id": "keyword-2f67ea6b185a0f60",
+    "nameEn": "Learning dynamics",
+    "nameZh": "学习动力学"
+  },
+  {
+    "id": "keyword-1b61e80b5c2722e7",
+    "nameEn": "learning efficiency",
+    "nameZh": "学习效率"
+  },
+  {
+    "id": "keyword-3fb4001c2c3e4b29",
+    "nameEn": "learning rule",
+    "nameZh": "学习规则"
+  },
+  {
+    "id": "keyword-18b713cce4802d85",
+    "nameEn": "learning rule inference",
+    "nameZh": "学习规则推断"
+  },
+  {
+    "id": "keyword-daf34b1e0088a452",
+    "nameEn": "Learning stability",
+    "nameZh": "学习稳定性"
+  },
+  {
+    "id": "keyword-bcc49782844f0b62",
+    "nameEn": "Learning Theory",
+    "nameZh": "学习理论"
+  },
+  {
+    "id": "keyword-5ebc25eefda9f132",
+    "nameEn": "Learning to Optimize",
+    "nameZh": "学习优化"
+  },
+  {
+    "id": "keyword-3d473feab56a422e",
+    "nameEn": "learning to rank",
+    "nameZh": "学习排序"
+  },
+  {
+    "id": "keyword-c83053e61f5d7706",
+    "nameEn": "learning to simulate",
+    "nameZh": "学习模拟"
+  },
+  {
+    "id": "keyword-e6a0565726cf8f5d",
+    "nameEn": "Learning-based optimization proxy",
+    "nameZh": "基于学习的优化代理"
+  },
+  {
+    "id": "keyword-576bad0a42b59131",
+    "nameEn": "least squares support vector machines (LS-SVMs)",
+    "nameZh": "最小二乘支持向量机"
+  },
+  {
+    "id": "keyword-336e9288c294543d",
+    "nameEn": "Legendre Transformation",
+    "nameZh": "勒让德变换"
+  },
+  {
+    "id": "keyword-c88134c0ca1d3489",
+    "nameEn": "level set estimation",
+    "nameZh": "水平集估计"
+  },
+  {
+    "id": "keyword-e7809a546fb817ca",
+    "nameEn": "Lie algebra",
+    "nameZh": "李代数"
+  },
+  {
+    "id": "keyword-27a618f81c88ec90",
+    "nameEn": "Lie groups",
+    "nameZh": "李群"
+  },
+  {
+    "id": "keyword-5049e5d63800b033",
+    "nameEn": "Lie groups",
+    "nameZh": "李群"
+  },
+  {
+    "id": "keyword-623306ac567eefa8",
+    "nameEn": "Lie point symmetries",
+    "nameZh": "李点对称性"
+  },
+  {
+    "id": "keyword-02e3e3e48eae9a93",
+    "nameEn": "Lie theory",
+    "nameZh": "李理论"
+  },
+  {
+    "id": "keyword-f52e956b1f915a66",
+    "nameEn": "Lie transformations",
+    "nameZh": "李变换"
+  },
+  {
+    "id": "keyword-aa4d12f5b7bca691",
+    "nameEn": "life science",
+    "nameZh": "生命科学"
+  },
+  {
+    "id": "keyword-e7aaf7e3f6bfe232",
+    "nameEn": "Lifelong Learning",
+    "nameZh": "终身学习"
+  },
+  {
+    "id": "keyword-bb8d5400e66fbf80",
+    "nameEn": "Ligand Binding Site Detection",
+    "nameZh": "配体结合位点检测"
+  },
+  {
+    "id": "keyword-a8d7e0883d5b6be1",
+    "nameEn": "Ligand Binding Site Prediction",
+    "nameZh": "配体结合位点预测"
+  },
+  {
+    "id": "keyword-521cb6fc07aad2da",
+    "nameEn": "Ligand-Protein Graph",
+    "nameZh": "配体-蛋白质图"
+  },
+  {
+    "id": "keyword-d2443d63f89974b2",
+    "nameEn": "lightsheet microscopy",
+    "nameZh": "光片显微成像"
+  },
+  {
+    "id": "keyword-6da711ebb82d9b08",
+    "nameEn": "Likelihood Modeling",
+    "nameZh": "似然建模"
+  },
+  {
+    "id": "keyword-4b40d46aca450f1c",
+    "nameEn": "likelihood-free inference",
+    "nameZh": "无似然推断"
+  },
+  {
+    "id": "keyword-7f2fe580edb35154",
+    "nameEn": "linear",
+    "nameZh": "线性"
+  },
+  {
+    "id": "keyword-22adc69a11ae6efd",
+    "nameEn": "Linear Dynamical Systems",
+    "nameZh": "线性动力系统"
+  },
+  {
+    "id": "keyword-7070e93a564b7422",
+    "nameEn": "Linear Mixing Models",
+    "nameZh": "线性混合模型"
+  },
+  {
+    "id": "keyword-110e5c13948682db",
+    "nameEn": "linear neural networks",
+    "nameZh": "线性神经网络"
+  },
+  {
+    "id": "keyword-36feea8f8e406bcf",
+    "nameEn": "linear probing",
+    "nameZh": "线性探测"
+  },
+  {
+    "id": "keyword-abce82ecdd94fb98",
+    "nameEn": "linear programming",
+    "nameZh": "线性规划"
+  },
+  {
+    "id": "keyword-9f6183312a353732",
+    "nameEn": "Linear Regression",
+    "nameZh": "线性回归"
+  },
+  {
+    "id": "keyword-249c5ac2d55943ba",
+    "nameEn": "Linear RNN",
+    "nameZh": "线性循环神经网络"
+  },
+  {
+    "id": "keyword-b5940eb53dd2ef53",
+    "nameEn": "Linear System Solver",
+    "nameZh": "线性系统求解器"
+  },
+  {
+    "id": "keyword-d174ed1364a825e2",
+    "nameEn": "linear systems",
+    "nameZh": "线性系统"
+  },
+  {
+    "id": "keyword-3f5943b1c8453fbe",
+    "nameEn": "link prediction",
+    "nameZh": "链接预测"
+  },
+  {
+    "id": "keyword-780dcbae4c211bcb",
+    "nameEn": "Linkage Clustering",
+    "nameZh": "连锁聚类"
+  },
+  {
+    "id": "keyword-26a2bf5c099900d6",
+    "nameEn": "Linker Design",
+    "nameZh": "连接子设计"
+  },
+  {
+    "id": "keyword-bd6e0d2a3aa7a3d5",
+    "nameEn": "Lipschitz",
+    "nameZh": "利普希茨条件"
+  },
+  {
+    "id": "keyword-487b91042c7cf27a",
+    "nameEn": "Large language models",
+    "nameZh": "大语言模型"
+  },
+  {
+    "id": "keyword-1f098d286ceeb910",
+    "nameEn": "Large language model agents",
+    "nameZh": "大语言模型智能体"
+  },
+  {
+    "id": "keyword-9ee643fec66d56fb",
+    "nameEn": "Large language model agents",
+    "nameZh": "大语言模型智能体"
+  },
+  {
+    "id": "keyword-3dd7cddce1ba9569",
+    "nameEn": "LLM Alignment",
+    "nameZh": "大语言模型对齐"
+  },
+  {
+    "id": "keyword-18111e23359b46b9",
+    "nameEn": "LLM Pruning",
+    "nameZh": "大语言模型剪枝"
+  },
+  {
+    "id": "keyword-f218bac2c4e9812e",
+    "nameEn": "LLM reasoning",
+    "nameZh": "大语言模型推理"
+  },
+  {
+    "id": "keyword-bb9be661aa994166",
+    "nameEn": "LLM Self-Refinement",
+    "nameZh": "大语言模型自我改进"
+  },
+  {
+    "id": "keyword-7892713be9c005a2",
+    "nameEn": "Large language model agents",
+    "nameZh": "大语言模型智能体"
+  },
+  {
+    "id": "keyword-fada75c0e199e7c3",
+    "nameEn": "LLM-elicited priors",
+    "nameZh": "大语言模型诱导先验"
+  },
+  {
+    "id": "keyword-9038f27d6a9e9ab8",
+    "nameEn": "LLM-Tool Integration",
+    "nameZh": "大语言模型工具集成"
+  },
+  {
+    "id": "keyword-de2187af3fb01170",
+    "nameEn": "Large language models",
+    "nameZh": "大语言模型"
+  },
+  {
+    "id": "keyword-f3150e3849e53805",
+    "nameEn": "LLMs evaluation",
+    "nameZh": "大语言模型评估"
+  },
+  {
+    "id": "keyword-5b860101504aaa67",
+    "nameEn": "LLMs for graph reasoning",
+    "nameZh": "大语言模型图推理"
+  },
+  {
+    "id": "keyword-fe7f547b1d60e9f7",
+    "nameEn": "LLMs for healthcare",
+    "nameZh": "医疗大语言模型"
+  },
+  {
+    "id": "keyword-6b47c13b3db82360",
+    "nameEn": "Local Activation",
+    "nameZh": "局部激活"
+  },
+  {
+    "id": "keyword-2963f75811996889",
+    "nameEn": "Local Adaptive mechanism",
+    "nameZh": "局部自适应机制"
+  },
+  {
+    "id": "keyword-7451d7f3a50d3160",
+    "nameEn": "local frame",
+    "nameZh": "局部坐标系"
+  },
+  {
+    "id": "keyword-200f077ad53d181d",
+    "nameEn": "Local Graph Neural Network",
+    "nameZh": "局部图神经网络"
+  },
+  {
+    "id": "keyword-32ae067e3b37537d",
+    "nameEn": "Local methods",
+    "nameZh": "局部方法"
+  },
+  {
+    "id": "keyword-adc48a41cbba9eff",
+    "nameEn": "local optimization",
+    "nameZh": "局部优化"
+  },
+  {
+    "id": "keyword-93f35b55228701dc",
+    "nameEn": "Local symmetry discovery",
+    "nameZh": "局部对称性发现"
+  },
+  {
+    "id": "keyword-a3cacb75505cc02b",
+    "nameEn": "Localization",
+    "nameZh": "定位"
+  },
+  {
+    "id": "keyword-ad2dcf2185940361",
+    "nameEn": "location encoding",
+    "nameZh": "位置编码"
+  },
+  {
+    "id": "keyword-7bfec09e6d1e74f4",
+    "nameEn": "Log-concavity",
+    "nameZh": "对数凹性"
+  },
+  {
+    "id": "keyword-08e4e1c34e288c71",
+    "nameEn": "Logic",
+    "nameZh": "逻辑"
+  },
+  {
+    "id": "keyword-9049435e96cb99b7",
+    "nameEn": "Logic Optimization",
+    "nameZh": "逻辑优化"
+  },
+  {
+    "id": "keyword-a3a5ddb22a0ac931",
+    "nameEn": "Logic Synthesis",
+    "nameZh": "逻辑综合"
+  },
+  {
+    "id": "keyword-920f07620ecffb73",
+    "nameEn": "logical consistency",
+    "nameZh": "逻辑一致性"
+  },
+  {
+    "id": "keyword-1454b4968624a9ac",
+    "nameEn": "Logical Reasoning",
+    "nameZh": "逻辑推理"
+  },
+  {
+    "id": "keyword-b416151cf691c49e",
+    "nameEn": "long context",
+    "nameZh": "长上下文"
+  },
+  {
+    "id": "keyword-a141ad2b375e8166",
+    "nameEn": "long convolution",
+    "nameZh": "长卷积"
+  },
+  {
+    "id": "keyword-943e109755f0924e",
+    "nameEn": "long-range dependencies",
+    "nameZh": "长程依赖"
+  },
+  {
+    "id": "keyword-3ff70f4bb7ce9210",
+    "nameEn": "Long-tailed learning",
+    "nameZh": "长尾学习"
+  },
+  {
+    "id": "keyword-d9a2c0f0fd2c32aa",
+    "nameEn": "Long-term Dynamics Forecasting",
+    "nameZh": "长期动力学预测"
+  },
+  {
+    "id": "keyword-86a57de6e4183ed3",
+    "nameEn": "Long-term stability",
+    "nameZh": "长期稳定性"
+  },
+  {
+    "id": "keyword-5584c8e1088521df",
+    "nameEn": "Longitudinal Biomarker Prediction",
+    "nameZh": "纵向生物标志物预测"
+  },
+  {
+    "id": "keyword-de9ef37eef007958",
+    "nameEn": "longitudinal data analysis",
+    "nameZh": "纵向数据分析"
+  },
+  {
+    "id": "keyword-23872ae3e3ffcef8",
+    "nameEn": "Longitudinal Multimodal Fusion",
+    "nameZh": "纵向多模态融合"
+  },
+  {
+    "id": "keyword-d339f720de1fd92a",
+    "nameEn": "Low-rank adaptation",
+    "nameZh": "低秩适配"
+  },
+  {
+    "id": "keyword-e9b623afa6de2f2f",
+    "nameEn": "lorentz metric learning",
+    "nameZh": "洛伦兹度量学习"
+  },
+  {
+    "id": "keyword-e577194a39d3a7bb",
+    "nameEn": "Lorentz symmetry",
+    "nameZh": "洛伦兹对称性"
+  },
+  {
+    "id": "keyword-2f0b4053abf14cdb",
+    "nameEn": "Loss functions",
+    "nameZh": "损失函数"
+  },
+  {
+    "id": "keyword-7a75ac2970403f85",
+    "nameEn": "Loss functions",
+    "nameZh": "损失函数"
+  },
+  {
+    "id": "keyword-31e6dd8651504f68",
+    "nameEn": "Lottery Ticket Hypothesis",
+    "nameZh": "彩票假说"
+  },
+  {
+    "id": "keyword-702882ade386372a",
+    "nameEn": "low rank",
+    "nameZh": "低秩"
+  },
+  {
+    "id": "keyword-4d710f155d01d019",
+    "nameEn": "Low-rank adaptation",
+    "nameZh": "低秩适配"
+  },
+  {
+    "id": "keyword-aa776b109cd0c644",
+    "nameEn": "low rank gradient training",
+    "nameZh": "低秩梯度训练"
+  },
+  {
+    "id": "keyword-968c95f7d5aeea2a",
+    "nameEn": "Low Resource Domain",
+    "nameZh": "低资源领域"
+  },
+  {
+    "id": "keyword-7ff7b5b8d98f3bbd",
+    "nameEn": "Low-Dimensional Representations",
+    "nameZh": "低维表示"
+  },
+  {
+    "id": "keyword-86e8f43b94f974d8",
+    "nameEn": "Low-Level Vision",
+    "nameZh": "底层视觉"
+  },
+  {
+    "id": "keyword-bcab9272f7642330",
+    "nameEn": "Low-rank adaptation",
+    "nameZh": "低秩适配"
+  },
+  {
+    "id": "keyword-b3052ff32388846b",
+    "nameEn": "low-rank approximation",
+    "nameZh": "低秩近似"
+  },
+  {
+    "id": "keyword-02338971f1388f59",
+    "nameEn": "Low-rank recurrent neural networks",
+    "nameZh": "低秩循环神经网络"
+  },
+  {
+    "id": "keyword-6d77ddacd624ddd1",
+    "nameEn": "Low-rank recurrent neural networks",
+    "nameZh": "低秩循环神经网络"
+  },
+  {
+    "id": "keyword-a790e85e1d9904b6",
+    "nameEn": "Low-Resource Pretraining",
+    "nameZh": "低资源预训练"
+  },
+  {
+    "id": "keyword-5447497eb47fea90",
+    "nameEn": "low-shot learning",
+    "nameZh": "少样本学习"
+  },
+  {
+    "id": "keyword-840ba98f7b692669",
+    "nameEn": "Lp-Convolution",
+    "nameZh": "Lp卷积"
+  },
+  {
+    "id": "keyword-9247369ab1f2ec3b",
+    "nameEn": "LSTM",
+    "nameZh": "长短期记忆网络"
+  },
+  {
+    "id": "keyword-b45b97ab40a47207",
+    "nameEn": "Lyapunov exponents",
+    "nameZh": "李雅普诺夫指数"
+  },
+  {
+    "id": "keyword-32ddf99e2b46ebbd",
+    "nameEn": "Lyapunov stability",
+    "nameZh": "李雅普诺夫稳定性"
+  },
+  {
+    "id": "keyword-18f07a08828da0ea",
+    "nameEn": "macaque V1",
+    "nameZh": "猕猴初级视觉皮层"
+  },
+  {
+    "id": "keyword-dcaa8e5ecb8d70ad",
+    "nameEn": "Machine Learning",
+    "nameZh": "机器学习"
+  }
+]

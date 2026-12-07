@@ -1,0 +1,14 @@
+127.0.0.1 - - [11/Oct/2026 16:45:39] "GET /papers.html HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 16:45:39] "GET /data/papers.json HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 16:46:05] "GET /papers.html HTTP/1.1" 304 -
+127.0.0.1 - - [11/Oct/2026 16:46:05] "GET /static/css/papers.css HTTP/1.1" 304 -
+127.0.0.1 - - [11/Oct/2026 16:46:05] "GET /static/js/papers.mjs HTTP/1.1" 304 -
+127.0.0.1 - - [11/Oct/2026 16:46:05] "GET /static/js/papers-core.mjs HTTP/1.1" 304 -
+127.0.0.1 - - [11/Oct/2026 16:46:05] "GET /data/papers.json HTTP/1.1" 304 -
+127.0.0.1 - - [11/Oct/2026 16:46:09] "GET /papers.html HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 16:46:09] "GET /static/css/papers.css HTTP/1.1" 304 -
+127.0.0.1 - - [11/Oct/2026 16:46:09] "GET /static/js/papers.mjs HTTP/1.1" 304 -
+127.0.0.1 - - [11/Oct/2026 16:46:09] "GET /static/js/papers-core.mjs HTTP/1.1" 304 -
+127.0.0.1 - - [11/Oct/2026 16:46:09] "GET /data/papers.json HTTP/1.1" 304 -
+127.0.0.1 - - [11/Oct/2026 16:47:37] "GET /paper.html?id=2303.11366 HTTP/1.1" 304 -
+127.0.0.1 - - [11/Oct/2026 16:47:37] "GET /static/js/paper.mjs HTTP/1.1" 304 -

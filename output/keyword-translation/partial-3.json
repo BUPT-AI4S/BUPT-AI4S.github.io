@@ -1,0 +1,5727 @@
+[
+  {
+    "id": "keyword-a2a72cdb3c50b1bf",
+    "nameEn": "Object Recognition",
+    "nameZh": "物体识别"
+  },
+  {
+    "id": "keyword-4f36d8292317ced1",
+    "nameEn": "Object tracking",
+    "nameZh": "物体跟踪"
+  },
+  {
+    "id": "keyword-cc6baf7db6128cd9",
+    "nameEn": "Object-centric",
+    "nameZh": "以物体为中心"
+  },
+  {
+    "id": "keyword-02fca02e72b54bf5",
+    "nameEn": "observational data",
+    "nameZh": "观测数据"
+  },
+  {
+    "id": "keyword-71a3413baf7e98f9",
+    "nameEn": "observational studies",
+    "nameZh": "观察性研究"
+  },
+  {
+    "id": "keyword-8debf274473bd15b",
+    "nameEn": "occupancy networks",
+    "nameZh": "占据网络"
+  },
+  {
+    "id": "keyword-db8481788783ad07",
+    "nameEn": "Ocean Data Reconstruction",
+    "nameZh": "海洋数据重建"
+  },
+  {
+    "id": "keyword-a3581cc0f14726f0",
+    "nameEn": "Ocean Forecast System",
+    "nameZh": "海洋预报系统"
+  },
+  {
+    "id": "keyword-c1ef3a616191360d",
+    "nameEn": "Oceanic Nutrients Reconstruction",
+    "nameZh": "海洋营养盐重建"
+  },
+  {
+    "id": "keyword-87e5ad485acb89c1",
+    "nameEn": "Ordinary differential equations",
+    "nameZh": "常微分方程"
+  },
+  {
+    "id": "keyword-179a490efcb7b509",
+    "nameEn": "ODE discovery",
+    "nameZh": "常微分方程发现"
+  },
+  {
+    "id": "keyword-a4e338f8e9aab99d",
+    "nameEn": "Offline Goal-Conditioned RL",
+    "nameZh": "离线目标条件强化学习"
+  },
+  {
+    "id": "keyword-bbc85dc844a81975",
+    "nameEn": "offline learning",
+    "nameZh": "离线学习"
+  },
+  {
+    "id": "keyword-f8bca37d3e9a416d",
+    "nameEn": "Offline Model-based Optimization",
+    "nameZh": "离线模型优化"
+  },
+  {
+    "id": "keyword-35948c41cdd5a982",
+    "nameEn": "Offline Optimization",
+    "nameZh": "离线优化"
+  },
+  {
+    "id": "keyword-85f385e5477adf4d",
+    "nameEn": "Offline reinforcement learning",
+    "nameZh": "离线强化学习"
+  },
+  {
+    "id": "keyword-422d7da7cebef6b5",
+    "nameEn": "Offline reinforcement learning",
+    "nameZh": "离线强化学习"
+  },
+  {
+    "id": "keyword-f83ba353a1581cc8",
+    "nameEn": "olfaction",
+    "nameZh": "嗅觉"
+  },
+  {
+    "id": "keyword-f629e0b013f008db",
+    "nameEn": "olfactory representations",
+    "nameZh": "嗅觉表征"
+  },
+  {
+    "id": "keyword-2d90a3bd42a5c1f3",
+    "nameEn": "Ollivier-Ricci Curvature",
+    "nameZh": "Ollivier-Ricci 曲率"
+  },
+  {
+    "id": "keyword-4c97fb4a1bcfa82b",
+    "nameEn": "Olympiad inequalities",
+    "nameZh": "奥林匹克不等式"
+  },
+  {
+    "id": "keyword-2254026f13965a6e",
+    "nameEn": "Olympiad Inequality Proving",
+    "nameZh": "奥林匹克不等式证明"
+  },
+  {
+    "id": "keyword-9a60afcaa1d64e55",
+    "nameEn": "online black-box optimization",
+    "nameZh": "在线黑箱优化"
+  },
+  {
+    "id": "keyword-34c240dae6612a96",
+    "nameEn": "online control",
+    "nameZh": "在线控制"
+  },
+  {
+    "id": "keyword-390ac9932d3e6dd1",
+    "nameEn": "Online guided diffusion model",
+    "nameZh": "在线引导扩散模型"
+  },
+  {
+    "id": "keyword-dc2bc70793079463",
+    "nameEn": "online learning",
+    "nameZh": "在线学习"
+  },
+  {
+    "id": "keyword-5d98e7284dfdaf36",
+    "nameEn": "Out-of-distribution generalization",
+    "nameZh": "分布外泛化"
+  },
+  {
+    "id": "keyword-06efeea09300350a",
+    "nameEn": "open-ended",
+    "nameZh": "开放式"
+  },
+  {
+    "id": "keyword-0e30f8252fa64caf",
+    "nameEn": "Open-World Recognition",
+    "nameZh": "开放世界识别"
+  },
+  {
+    "id": "keyword-e558b8afb8f8dd27",
+    "nameEn": "OpenFWI",
+    "nameZh": "OpenFWI"
+  },
+  {
+    "id": "keyword-8df5c7709b8f566b",
+    "nameEn": "Operations Research",
+    "nameZh": "运筹学"
+  },
+  {
+    "id": "keyword-04df5d8770d03db4",
+    "nameEn": "Operator Eigenvalue Problem",
+    "nameZh": "算子特征值问题"
+  },
+  {
+    "id": "keyword-c5b66895fee7fc85",
+    "nameEn": "Operator Learning",
+    "nameZh": "算子学习"
+  },
+  {
+    "id": "keyword-a07da0dbf5a3488a",
+    "nameEn": "Operator-valued kernel",
+    "nameZh": "算子值核"
+  },
+  {
+    "id": "keyword-237bbcb722b69d7e",
+    "nameEn": "Opponent Shaping",
+    "nameZh": "对手塑造"
+  },
+  {
+    "id": "keyword-b05e15e740b9c145",
+    "nameEn": "Optical Flow Estimation",
+    "nameZh": "光流估计"
+  },
+  {
+    "id": "keyword-25dfc749740c900a",
+    "nameEn": "Optics",
+    "nameZh": "光学"
+  },
+  {
+    "id": "keyword-9a714950f9841458",
+    "nameEn": "Optimal",
+    "nameZh": "最优性"
+  },
+  {
+    "id": "keyword-7e64889e05d54893",
+    "nameEn": "optimal drug dosing",
+    "nameZh": "最优给药剂量"
+  },
+  {
+    "id": "keyword-81b2615e9b0b4826",
+    "nameEn": "Optimal Sensor Placement",
+    "nameZh": "最优传感器布设"
+  },
+  {
+    "id": "keyword-ec1ac814d26c0431",
+    "nameEn": "Optimal Transport",
+    "nameZh": "最优传输"
+  },
+  {
+    "id": "keyword-be92e94aba0be148",
+    "nameEn": "Optimization",
+    "nameZh": "优化"
+  },
+  {
+    "id": "keyword-463e44e22693d9ff",
+    "nameEn": "Option Pricing",
+    "nameZh": "期权定价"
+  },
+  {
+    "id": "keyword-7bce7a29c876a432",
+    "nameEn": "Ordinary differential equations",
+    "nameZh": "常微分方程"
+  },
+  {
+    "id": "keyword-98bb6058f4ae4bd8",
+    "nameEn": "Ordinary differential equations",
+    "nameZh": "常微分方程"
+  },
+  {
+    "id": "keyword-005de6a64b77067b",
+    "nameEn": "Ordinary differential equations",
+    "nameZh": "常微分方程"
+  },
+  {
+    "id": "keyword-7bd917b3cb2e0675",
+    "nameEn": "Orientation Maps",
+    "nameZh": "方向图"
+  },
+  {
+    "id": "keyword-8407104c838bff46",
+    "nameEn": "OSDA",
+    "nameZh": "开放集领域自适应"
+  },
+  {
+    "id": "keyword-0ff89f7e52140c06",
+    "nameEn": "Out-of-distribution generalization",
+    "nameZh": "分布外泛化"
+  },
+  {
+    "id": "keyword-ca72a061cb4475e4",
+    "nameEn": "out-of-domain",
+    "nameZh": "域外"
+  },
+  {
+    "id": "keyword-ae12e84920570b6a",
+    "nameEn": "Outlier Removal",
+    "nameZh": "异常值剔除"
+  },
+  {
+    "id": "keyword-3961291088055a45",
+    "nameEn": "Outlier-free",
+    "nameZh": "无异常值"
+  },
+  {
+    "id": "keyword-cabea0d5ba45713d",
+    "nameEn": "Over-smoothing",
+    "nameZh": "过平滑"
+  },
+  {
+    "id": "keyword-696bc6fbb5c4976e",
+    "nameEn": "over-squashing",
+    "nameZh": "过压缩"
+  },
+  {
+    "id": "keyword-5f759a3ab237c3f8",
+    "nameEn": "overtraining",
+    "nameZh": "过度训练"
+  },
+  {
+    "id": "keyword-d1859cffd2d1273f",
+    "nameEn": "pairwise network modeling",
+    "nameZh": "成对网络建模"
+  },
+  {
+    "id": "keyword-7f39a794188d0598",
+    "nameEn": "pairwise ranking",
+    "nameZh": "成对排序"
+  },
+  {
+    "id": "keyword-06cf9343a9bd7867",
+    "nameEn": "Pan-sharpening",
+    "nameZh": "全色锐化"
+  },
+  {
+    "id": "keyword-ad0608b98e98ad17",
+    "nameEn": "parallel algorithm",
+    "nameZh": "并行算法"
+  },
+  {
+    "id": "keyword-851e705a0ae0404b",
+    "nameEn": "parallel programming",
+    "nameZh": "并行编程"
+  },
+  {
+    "id": "keyword-f0a92034e01d6887",
+    "nameEn": "Parallel transport",
+    "nameZh": "平行移动"
+  },
+  {
+    "id": "keyword-0e59982cfb784288",
+    "nameEn": "Parallelism optimization",
+    "nameZh": "并行性优化"
+  },
+  {
+    "id": "keyword-6bbcfcdb1eb2a723",
+    "nameEn": "Parameter Freezing",
+    "nameZh": "参数冻结"
+  },
+  {
+    "id": "keyword-7e52379e76a50b58",
+    "nameEn": "parameter identification",
+    "nameZh": "参数辨识"
+  },
+  {
+    "id": "keyword-c8dc96ec4ef1a19e",
+    "nameEn": "Parameter Learning",
+    "nameZh": "参数学习"
+  },
+  {
+    "id": "keyword-06a05456aca77108",
+    "nameEn": "Parameter Modeling",
+    "nameZh": "参数建模"
+  },
+  {
+    "id": "keyword-7e9c4dbaa53d8bc5",
+    "nameEn": "Parameter Sharing",
+    "nameZh": "参数共享"
+  },
+  {
+    "id": "keyword-964ebc53f56e09a0",
+    "nameEn": "Parameter-efficient fine-tuning",
+    "nameZh": "参数高效微调"
+  },
+  {
+    "id": "keyword-e4a6d5f8c4637992",
+    "nameEn": "Parameterized algorithms",
+    "nameZh": "参数化算法"
+  },
+  {
+    "id": "keyword-1cc9705c35d460fc",
+    "nameEn": "Parametric Differential Equations",
+    "nameZh": "参数化微分方程"
+  },
+  {
+    "id": "keyword-e41d7563c2690cd0",
+    "nameEn": "Parametric PDE",
+    "nameZh": "参数化偏微分方程"
+  },
+  {
+    "id": "keyword-2a3869acc757bd0d",
+    "nameEn": "parametric problems",
+    "nameZh": "参数化问题"
+  },
+  {
+    "id": "keyword-aa805271aee811c9",
+    "nameEn": "Parcellation",
+    "nameZh": "区域划分"
+  },
+  {
+    "id": "keyword-d90ac4c0f12d72a8",
+    "nameEn": "Pareto Optimization",
+    "nameZh": "帕累托优化"
+  },
+  {
+    "id": "keyword-b17d45121150928f",
+    "nameEn": "Parser",
+    "nameZh": "解析器"
+  },
+  {
+    "id": "keyword-fb1e4670b711d28c",
+    "nameEn": "Part Discovery",
+    "nameZh": "部件发现"
+  },
+  {
+    "id": "keyword-a7affcb22b614ae9",
+    "nameEn": "Partial differential equations",
+    "nameZh": "偏微分方程"
+  },
+  {
+    "id": "keyword-a155ac0d30f1dbae",
+    "nameEn": "Partial differential equations",
+    "nameZh": "偏微分方程"
+  },
+  {
+    "id": "keyword-97b9371f20500353",
+    "nameEn": "Partial differential equations",
+    "nameZh": "偏微分方程"
+  },
+  {
+    "id": "keyword-58dff6bfea24fd15",
+    "nameEn": "Partial differential equations",
+    "nameZh": "偏微分方程"
+  },
+  {
+    "id": "keyword-cc7fb93d2f6e5a73",
+    "nameEn": "Partial differential equations",
+    "nameZh": "偏微分方程"
+  },
+  {
+    "id": "keyword-5c5572429df8fb44",
+    "nameEn": "partial information decomposition",
+    "nameZh": "部分信息分解"
+  },
+  {
+    "id": "keyword-d04c4aa5fe6fbd0e",
+    "nameEn": "partial observability",
+    "nameZh": "部分可观测性"
+  },
+  {
+    "id": "keyword-f71a32e633ff871d",
+    "nameEn": "particle physics",
+    "nameZh": "粒子物理"
+  },
+  {
+    "id": "keyword-fba8217dcf59dc82",
+    "nameEn": "Path Gradients",
+    "nameZh": "路径梯度"
+  },
+  {
+    "id": "keyword-ff1d90bf6fdf0dc2",
+    "nameEn": "Path integration",
+    "nameZh": "路径积分"
+  },
+  {
+    "id": "keyword-786b85cd96aac4aa",
+    "nameEn": "path signature",
+    "nameZh": "路径特征"
+  },
+  {
+    "id": "keyword-a0c462e38eada624",
+    "nameEn": "Pathological Image Analysis",
+    "nameZh": "病理图像分析"
+  },
+  {
+    "id": "keyword-0694b05edd4558df",
+    "nameEn": "Pathological slides",
+    "nameZh": "病理切片"
+  },
+  {
+    "id": "keyword-785cb2d3f812f166",
+    "nameEn": "Pathology Foundation Models",
+    "nameZh": "病理基础模型"
+  },
+  {
+    "id": "keyword-bd0c359abcc385f7",
+    "nameEn": "pathology image",
+    "nameZh": "病理图像"
+  },
+  {
+    "id": "keyword-a6f66292342a78ba",
+    "nameEn": "pattern classification",
+    "nameZh": "模式分类"
+  },
+  {
+    "id": "keyword-b62d6c7d6babd392",
+    "nameEn": "Pauli Noise",
+    "nameZh": "泡利噪声"
+  },
+  {
+    "id": "keyword-ba9124c2648fb98d",
+    "nameEn": "Pauli-Lindblad equation",
+    "nameZh": "泡利-林德布拉德方程"
+  },
+  {
+    "id": "keyword-4dda90e8db4f8130",
+    "nameEn": "PCA",
+    "nameZh": "主成分分析"
+  },
+  {
+    "id": "keyword-758fadae004390fa",
+    "nameEn": "Partial differential equations",
+    "nameZh": "偏微分方程"
+  },
+  {
+    "id": "keyword-0d085ac097e83424",
+    "nameEn": "PDE Discovery",
+    "nameZh": "偏微分方程发现"
+  },
+  {
+    "id": "keyword-9c697b917d543e83",
+    "nameEn": "PDE foundation model",
+    "nameZh": "偏微分方程基础模型"
+  },
+  {
+    "id": "keyword-88a27aa229cf92d6",
+    "nameEn": "PDE Integration",
+    "nameZh": "偏微分方程积分"
+  },
+  {
+    "id": "keyword-a2fcb5fdf8d8a3b5",
+    "nameEn": "PDE Modelling",
+    "nameZh": "偏微分方程建模"
+  },
+  {
+    "id": "keyword-8a9085c8777cbb43",
+    "nameEn": "PDE on complex geometry",
+    "nameZh": "复杂几何上的偏微分方程"
+  },
+  {
+    "id": "keyword-6c16fedaacbc5eff",
+    "nameEn": "PDE Residuals",
+    "nameZh": "偏微分方程残差"
+  },
+  {
+    "id": "keyword-b33b94c209f84476",
+    "nameEn": "PDE simulation",
+    "nameZh": "偏微分方程模拟"
+  },
+  {
+    "id": "keyword-d3b6fefbe1f57e18",
+    "nameEn": "PDE Solver",
+    "nameZh": "偏微分方程求解器"
+  },
+  {
+    "id": "keyword-ad408aa7d34d64a6",
+    "nameEn": "PDE Solving",
+    "nameZh": "偏微分方程求解"
+  },
+  {
+    "id": "keyword-5df00b4d2ff3001d",
+    "nameEn": "PDE-constrained optimization",
+    "nameZh": "偏微分方程约束优化"
+  },
+  {
+    "id": "keyword-667b15e27c4df7a9",
+    "nameEn": "Partial differential equations",
+    "nameZh": "偏微分方程"
+  },
+  {
+    "id": "keyword-8b0dab81fba0213d",
+    "nameEn": "Peer Review Automation",
+    "nameZh": "同行评审自动化"
+  },
+  {
+    "id": "keyword-60ec1732ff77892b",
+    "nameEn": "Parameter-efficient fine-tuning",
+    "nameZh": "参数高效微调"
+  },
+  {
+    "id": "keyword-bf641f15df9ff121",
+    "nameEn": "Peptide Design",
+    "nameZh": "肽设计"
+  },
+  {
+    "id": "keyword-1f95211c1338bdc4",
+    "nameEn": "Peptide Sequencing",
+    "nameZh": "肽测序"
+  },
+  {
+    "id": "keyword-2603bfe8116223b2",
+    "nameEn": "peptides",
+    "nameZh": "肽"
+  },
+  {
+    "id": "keyword-9327b46b590a1441",
+    "nameEn": "perception",
+    "nameZh": "感知"
+  },
+  {
+    "id": "keyword-54e44de2ff3e304a",
+    "nameEn": "perception and action",
+    "nameZh": "感知与行动"
+  },
+  {
+    "id": "keyword-38095fb3d1c7476d",
+    "nameEn": "perceptual ambiguity",
+    "nameZh": "感知歧义"
+  },
+  {
+    "id": "keyword-10a58ede44cf570e",
+    "nameEn": "perceptual learning",
+    "nameZh": "感知学习"
+  },
+  {
+    "id": "keyword-70ccad7dba3fe1ec",
+    "nameEn": "Perceptual variability",
+    "nameZh": "感知变异性"
+  },
+  {
+    "id": "keyword-c59bd75f678b0d77",
+    "nameEn": "performance optimization",
+    "nameZh": "性能优化"
+  },
+  {
+    "id": "keyword-12fcd6730cbc89e6",
+    "nameEn": "Periodic Projection Method",
+    "nameZh": "周期投影法"
+  },
+  {
+    "id": "keyword-e0dbad1c88c50326",
+    "nameEn": "Periodicity",
+    "nameZh": "周期性"
+  },
+  {
+    "id": "keyword-2c0fc82180cd5194",
+    "nameEn": "Permutation Invariance",
+    "nameZh": "排列不变性"
+  },
+  {
+    "id": "keyword-0a6931de9f4eec1a",
+    "nameEn": "permutations",
+    "nameZh": "排列"
+  },
+  {
+    "id": "keyword-c48a3a31c5fd49ec",
+    "nameEn": "Persistent Homology",
+    "nameZh": "持续同调"
+  },
+  {
+    "id": "keyword-fc0e1b7a7a0857c9",
+    "nameEn": "Personalization",
+    "nameZh": "个性化"
+  },
+  {
+    "id": "keyword-c1056df420849d42",
+    "nameEn": "Personalized Decision Making",
+    "nameZh": "个性化决策"
+  },
+  {
+    "id": "keyword-daeb0468165a259d",
+    "nameEn": "personalized drug response prediction",
+    "nameZh": "个性化药物反应预测"
+  },
+  {
+    "id": "keyword-2a1d18ff3a8d7a5a",
+    "nameEn": "Personalized PageRank",
+    "nameZh": "个性化 PageRank"
+  },
+  {
+    "id": "keyword-ee045aa4f50f521d",
+    "nameEn": "Personalization",
+    "nameZh": "个性化"
+  },
+  {
+    "id": "keyword-f80a47f0776944ec",
+    "nameEn": "Perturb-seq",
+    "nameZh": "Perturb-seq"
+  },
+  {
+    "id": "keyword-397885442cf31c16",
+    "nameEn": "Perturbation",
+    "nameZh": "扰动"
+  },
+  {
+    "id": "keyword-e9298257ed9467cf",
+    "nameEn": "perturbation effect prediction",
+    "nameZh": "扰动效应预测"
+  },
+  {
+    "id": "keyword-525b35aeae8a3bab",
+    "nameEn": "perturbation experiments",
+    "nameZh": "扰动实验"
+  },
+  {
+    "id": "keyword-93d6a064795ac74a",
+    "nameEn": "Perturbation",
+    "nameZh": "扰动"
+  },
+  {
+    "id": "keyword-6355014de08aad17",
+    "nameEn": "Pharmacophore Modeling",
+    "nameZh": "药效团建模"
+  },
+  {
+    "id": "keyword-76c92e2a54943b0a",
+    "nameEn": "Phosphorylation prediction",
+    "nameZh": "磷酸化预测"
+  },
+  {
+    "id": "keyword-ada65680454ef9ed",
+    "nameEn": "photo-stimulation",
+    "nameZh": "光刺激"
+  },
+  {
+    "id": "keyword-402212d34f147bbb",
+    "nameEn": "Photoplethysmography (PPG)",
+    "nameZh": "光电容积描记法"
+  },
+  {
+    "id": "keyword-8ad6a4754cf07fc6",
+    "nameEn": "Phylogenetic Inference",
+    "nameZh": "系统发育推断"
+  },
+  {
+    "id": "keyword-910286d3720144a3",
+    "nameEn": "Phylogenetic Trees",
+    "nameZh": "系统发育树"
+  },
+  {
+    "id": "keyword-8577a52d6ab2edf8",
+    "nameEn": "phylogeny",
+    "nameZh": "系统发育"
+  },
+  {
+    "id": "keyword-ee3cabfd4d52202f",
+    "nameEn": "Physical Constraints.",
+    "nameZh": "物理约束"
+  },
+  {
+    "id": "keyword-c82a2d331fc01fe6",
+    "nameEn": "physical dynamics",
+    "nameZh": "物理动力学"
+  },
+  {
+    "id": "keyword-e0a459090eff6a2f",
+    "nameEn": "Physical encoding",
+    "nameZh": "物理编码"
+  },
+  {
+    "id": "keyword-4e64a7104dc0af49",
+    "nameEn": "physical field reconstruction",
+    "nameZh": "物理场重建"
+  },
+  {
+    "id": "keyword-fa3fa7c70cce0a5d",
+    "nameEn": "physical forces",
+    "nameZh": "物理力"
+  },
+  {
+    "id": "keyword-ce4a57251d95d661",
+    "nameEn": "Physical informed neural network",
+    "nameZh": "物理信息神经网络"
+  },
+  {
+    "id": "keyword-1dfbb8dca51e4b1f",
+    "nameEn": "physical reasoning",
+    "nameZh": "物理推理"
+  },
+  {
+    "id": "keyword-1a7983f5d1834fd1",
+    "nameEn": "physical sciences",
+    "nameZh": "物理科学"
+  },
+  {
+    "id": "keyword-9c33bb26a80b4d57",
+    "nameEn": "Physical simulation",
+    "nameZh": "物理模拟"
+  },
+  {
+    "id": "keyword-3fa841361199003c",
+    "nameEn": "Physical simulation",
+    "nameZh": "物理模拟"
+  },
+  {
+    "id": "keyword-a53f733ef0c94aae",
+    "nameEn": "physical systems control",
+    "nameZh": "物理系统控制"
+  },
+  {
+    "id": "keyword-742b27454919b5e1",
+    "nameEn": "Physics",
+    "nameZh": "物理学"
+  },
+  {
+    "id": "keyword-1b5e4272947698de",
+    "nameEn": "Physics Constraints",
+    "nameZh": "物理约束"
+  },
+  {
+    "id": "keyword-dd501eb2175934b7",
+    "nameEn": "Physics Discovery",
+    "nameZh": "物理规律发现"
+  },
+  {
+    "id": "keyword-319740a63786e0c1",
+    "nameEn": "Physics guided machine learning",
+    "nameZh": "物理引导机器学习"
+  },
+  {
+    "id": "keyword-f2c08d5eb1861485",
+    "nameEn": "Physics Informed Learning",
+    "nameZh": "物理信息学习"
+  },
+  {
+    "id": "keyword-430d653b1a6f243d",
+    "nameEn": "physics informed method",
+    "nameZh": "物理信息方法"
+  },
+  {
+    "id": "keyword-d813184fcf3f758e",
+    "nameEn": "Physics Informed Neural Networks",
+    "nameZh": "物理信息神经网络"
+  },
+  {
+    "id": "keyword-e220272b9fd6183b",
+    "nameEn": "Physics Modeling",
+    "nameZh": "物理建模"
+  },
+  {
+    "id": "keyword-727dd5018baf0997",
+    "nameEn": "Physics Priors",
+    "nameZh": "物理先验"
+  },
+  {
+    "id": "keyword-73d3f6c157a2ef7b",
+    "nameEn": "physics reasoning",
+    "nameZh": "物理推理"
+  },
+  {
+    "id": "keyword-0b8ae6dba6b7f994",
+    "nameEn": "Physics sensing",
+    "nameZh": "物理感知"
+  },
+  {
+    "id": "keyword-c89279436dafec3f",
+    "nameEn": "Physics Simulation",
+    "nameZh": "物理模拟"
+  },
+  {
+    "id": "keyword-6a8feb7acfe9343d",
+    "nameEn": "Physics Simulations",
+    "nameZh": "物理模拟"
+  },
+  {
+    "id": "keyword-79e3581a3fb69ee9",
+    "nameEn": "physics-AI",
+    "nameZh": "物理与人工智能"
+  },
+  {
+    "id": "keyword-ff0d5d240e188cea",
+    "nameEn": "physics-augmented deep learning framework",
+    "nameZh": "物理增强深度学习框架"
+  },
+  {
+    "id": "keyword-98fad10a164a3938",
+    "nameEn": "Physics-based Deep Learning",
+    "nameZh": "基于物理的深度学习"
+  },
+  {
+    "id": "keyword-e39b3f38245e17c2",
+    "nameEn": "Physics-based Modeling",
+    "nameZh": "基于物理的建模"
+  },
+  {
+    "id": "keyword-31435e670dc327c9",
+    "nameEn": "physics-based Monte Carlo simulation",
+    "nameZh": "基于物理的蒙特卡洛模拟"
+  },
+  {
+    "id": "keyword-381fb44a593b5306",
+    "nameEn": "physics-based noise modeling",
+    "nameZh": "基于物理的噪声建模"
+  },
+  {
+    "id": "keyword-4d3fdb1ed281729d",
+    "nameEn": "physics-based simulations",
+    "nameZh": "基于物理的模拟"
+  },
+  {
+    "id": "keyword-18817a16ebea2466",
+    "nameEn": "Physics-based Vision",
+    "nameZh": "基于物理的视觉"
+  },
+  {
+    "id": "keyword-505d8bb512a9d500",
+    "nameEn": "physics-constrained neural networks",
+    "nameZh": "物理约束神经网络"
+  },
+  {
+    "id": "keyword-26be805b4f1dd024",
+    "nameEn": "Physics-encoded",
+    "nameZh": "物理编码"
+  },
+  {
+    "id": "keyword-4a908297ea16bb90",
+    "nameEn": "Physics-enhanced Machine Learning",
+    "nameZh": "物理增强机器学习"
+  },
+  {
+    "id": "keyword-ae81c260fa7f27d0",
+    "nameEn": "Physics-guided Deep Learning",
+    "nameZh": "物理引导深度学习"
+  },
+  {
+    "id": "keyword-406fcb470a70fdba",
+    "nameEn": "Physics-Guided Learning",
+    "nameZh": "物理引导学习"
+  },
+  {
+    "id": "keyword-aa85415971410355",
+    "nameEn": "physics-in-the-loop neural networks",
+    "nameZh": "物理闭环神经网络"
+  },
+  {
+    "id": "keyword-0ab22344740a3145",
+    "nameEn": "Physics-Informed",
+    "nameZh": "物理信息"
+  },
+  {
+    "id": "keyword-44cfa7f8c045665d",
+    "nameEn": "Physics-informed constrain",
+    "nameZh": "物理信息约束"
+  },
+  {
+    "id": "keyword-e8b3712b0946e80a",
+    "nameEn": "Physics-informed Deep Learning",
+    "nameZh": "物理信息深度学习"
+  },
+  {
+    "id": "keyword-21ef50f32c808289",
+    "nameEn": "Physics-Informed Machine Learning",
+    "nameZh": "物理信息机器学习"
+  },
+  {
+    "id": "keyword-587688109a2e791c",
+    "nameEn": "Physics-Informed ML",
+    "nameZh": "物理信息机器学习"
+  },
+  {
+    "id": "keyword-2e1cb0d391c39fb7",
+    "nameEn": "Physics-Informed Models",
+    "nameZh": "物理信息模型"
+  },
+  {
+    "id": "keyword-9474a33939b8287c",
+    "nameEn": "Physics-Informed Neural Network",
+    "nameZh": "物理信息神经网络"
+  },
+  {
+    "id": "keyword-15d512bcca6d0f44",
+    "nameEn": "physics-inspired networks",
+    "nameZh": "物理启发网络"
+  },
+  {
+    "id": "keyword-49adce281d18e22d",
+    "nameEn": "Physiological Signal",
+    "nameZh": "生理信号"
+  },
+  {
+    "id": "keyword-dea4315935a08cf2",
+    "nameEn": "physiology",
+    "nameZh": "生理学"
+  },
+  {
+    "id": "keyword-85b42e1702877c85",
+    "nameEn": "Pi",
+    "nameZh": "Pi"
+  },
+  {
+    "id": "keyword-b372b5c4d4fb8398",
+    "nameEn": "PIC Simulations",
+    "nameZh": "粒子网格模拟"
+  },
+  {
+    "id": "keyword-350f32d6939653a7",
+    "nameEn": "PINN",
+    "nameZh": "物理信息神经网络"
+  },
+  {
+    "id": "keyword-28488356af38844e",
+    "nameEn": "PINNs",
+    "nameZh": "物理信息神经网络"
+  },
+  {
+    "id": "keyword-aa7168f4bd21e39f",
+    "nameEn": "PIV",
+    "nameZh": "粒子图像测速"
+  },
+  {
+    "id": "keyword-8f0a1348c0e532d5",
+    "nameEn": "Pixel Grounding",
+    "nameZh": "像素定位"
+  },
+  {
+    "id": "keyword-215b8b2627396426",
+    "nameEn": "Pl@ntnet",
+    "nameZh": "Pl@ntNet植物识别"
+  },
+  {
+    "id": "keyword-208cc3e09cf179ab",
+    "nameEn": "place cell",
+    "nameZh": "位置细胞"
+  },
+  {
+    "id": "keyword-c66fdfab54275de3",
+    "nameEn": "Place cells",
+    "nameZh": "位置细胞"
+  },
+  {
+    "id": "keyword-423614833cbdcee4",
+    "nameEn": "Planning",
+    "nameZh": "规划"
+  },
+  {
+    "id": "keyword-b04073f6d49625f6",
+    "nameEn": "Plasma Instabilities",
+    "nameZh": "等离子体不稳定性"
+  },
+  {
+    "id": "keyword-d47f0f482cd37998",
+    "nameEn": "PLM",
+    "nameZh": "蛋白质语言模型"
+  },
+  {
+    "id": "keyword-712ac12cacb08ba7",
+    "nameEn": "Poincaré index",
+    "nameZh": "庞加莱指数"
+  },
+  {
+    "id": "keyword-67f42c4b87ce7007",
+    "nameEn": "point cloud",
+    "nameZh": "点云"
+  },
+  {
+    "id": "keyword-7e953e78e7f9bc71",
+    "nameEn": "Point Clouds",
+    "nameZh": "点云"
+  },
+  {
+    "id": "keyword-a20be3b0c2e64262",
+    "nameEn": "point process",
+    "nameZh": "点过程"
+  },
+  {
+    "id": "keyword-aa85d56dbe531e9c",
+    "nameEn": "Point Sets",
+    "nameZh": "点集"
+  },
+  {
+    "id": "keyword-84899bb8f796d47f",
+    "nameEn": "Pointwise Convergence",
+    "nameZh": "逐点收敛"
+  },
+  {
+    "id": "keyword-6023eac20cb80b54",
+    "nameEn": "poisson point process",
+    "nameZh": "泊松点过程"
+  },
+  {
+    "id": "keyword-7fb6ac539a84e764",
+    "nameEn": "Poisson system",
+    "nameZh": "泊松系统"
+  },
+  {
+    "id": "keyword-48f128484f75c856",
+    "nameEn": "Policy gradient.",
+    "nameZh": "策略梯度"
+  },
+  {
+    "id": "keyword-d349d773693d5fa5",
+    "nameEn": "Policy Learning",
+    "nameZh": "策略学习"
+  },
+  {
+    "id": "keyword-649a0daa4f87cacb",
+    "nameEn": "Policy Optimization",
+    "nameZh": "策略优化"
+  },
+  {
+    "id": "keyword-030467b3da1af5ef",
+    "nameEn": "Polymer conformation generation",
+    "nameZh": "聚合物构象生成"
+  },
+  {
+    "id": "keyword-b9c73da24f38a216",
+    "nameEn": "Polymer Informatics",
+    "nameZh": "聚合物信息学"
+  },
+  {
+    "id": "keyword-5797bdf4013c7ebf",
+    "nameEn": "Polymer modeling",
+    "nameZh": "聚合物建模"
+  },
+  {
+    "id": "keyword-31e541a0ea7390b2",
+    "nameEn": "Polynomial System Solving",
+    "nameZh": "多项式方程组求解"
+  },
+  {
+    "id": "keyword-3006e0ba4cb75e29",
+    "nameEn": "population dynamics",
+    "nameZh": "种群动力学"
+  },
+  {
+    "id": "keyword-65a2b14ab65dbc09",
+    "nameEn": "population responses",
+    "nameZh": "群体响应"
+  },
+  {
+    "id": "keyword-28ea1e8df5128dcd",
+    "nameEn": "port-Hamiltonian systems",
+    "nameZh": "端口哈密顿系统"
+  },
+  {
+    "id": "keyword-d3655b9a927d0a42",
+    "nameEn": "Position Bias",
+    "nameZh": "位置偏差"
+  },
+  {
+    "id": "keyword-0095ef9c4293ffdb",
+    "nameEn": "position embedding",
+    "nameZh": "位置嵌入"
+  },
+  {
+    "id": "keyword-bab2bb24c830107a",
+    "nameEn": "Positional Encodings",
+    "nameZh": "位置编码"
+  },
+  {
+    "id": "keyword-2544232f846545d2",
+    "nameEn": "Posterior Correction",
+    "nameZh": "后验校正"
+  },
+  {
+    "id": "keyword-6f22b23360add76b",
+    "nameEn": "Posterior Inference",
+    "nameZh": "后验推断"
+  },
+  {
+    "id": "keyword-7af2f99e004f559e",
+    "nameEn": "Posterior Sampling",
+    "nameZh": "后验采样"
+  },
+  {
+    "id": "keyword-cce6a3c0f604214c",
+    "nameEn": "Postion encoding",
+    "nameZh": "位置编码"
+  },
+  {
+    "id": "keyword-311eaa577f393b7c",
+    "nameEn": "Pre-train",
+    "nameZh": "预训练"
+  },
+  {
+    "id": "keyword-163686714253964f",
+    "nameEn": "Precipitation Forecasting",
+    "nameZh": "降水预报"
+  },
+  {
+    "id": "keyword-1c0f5fe93dcc9b86",
+    "nameEn": "Precipitation Interpolation",
+    "nameZh": "降水插值"
+  },
+  {
+    "id": "keyword-d976b420dfbeb026",
+    "nameEn": "Precipitation Nowcasting",
+    "nameZh": "降水临近预报"
+  },
+  {
+    "id": "keyword-1145332711b52c7e",
+    "nameEn": "Preconditioning",
+    "nameZh": "预条件化"
+  },
+  {
+    "id": "keyword-a71559cb864a8de9",
+    "nameEn": "Prediagnosis",
+    "nameZh": "预诊断"
+  },
+  {
+    "id": "keyword-70ad7b8f9a1c6c89",
+    "nameEn": "prediction",
+    "nameZh": "预测"
+  },
+  {
+    "id": "keyword-1d9e1fc4aaddc68b",
+    "nameEn": "Prediction Learning",
+    "nameZh": "预测学习"
+  },
+  {
+    "id": "keyword-1daf7d9de2f680e4",
+    "nameEn": "prediction refinement",
+    "nameZh": "预测结果优化"
+  },
+  {
+    "id": "keyword-7e91ec412cf3d739",
+    "nameEn": "prediction-powered inference",
+    "nameZh": "预测辅助推断"
+  },
+  {
+    "id": "keyword-3dc6ea454ed900b6",
+    "nameEn": "predictive coding",
+    "nameZh": "预测编码"
+  },
+  {
+    "id": "keyword-a24c121a24de7e5e",
+    "nameEn": "predictive models for visual cortex",
+    "nameZh": "视觉皮层预测模型"
+  },
+  {
+    "id": "keyword-bdd604dedde8ea82",
+    "nameEn": "preference alignment",
+    "nameZh": "偏好对齐"
+  },
+  {
+    "id": "keyword-dd4b0374f6ebec25",
+    "nameEn": "Preference Learning",
+    "nameZh": "偏好学习"
+  },
+  {
+    "id": "keyword-9348ffd0fe424364",
+    "nameEn": "preference optimization",
+    "nameZh": "偏好优化"
+  },
+  {
+    "id": "keyword-8311eb22f0e0b9a4",
+    "nameEn": "Premise Selection",
+    "nameZh": "前提选择"
+  },
+  {
+    "id": "keyword-c85708d3b1ab8872",
+    "nameEn": "Pretrained Model",
+    "nameZh": "预训练模型"
+  },
+  {
+    "id": "pretraining",
+    "nameEn": "Pretraining",
+    "nameZh": "预训练"
+  },
+  {
+    "id": "keyword-4cb82a529921844a",
+    "nameEn": "pretraining dataset",
+    "nameZh": "预训练数据集"
+  },
+  {
+    "id": "keyword-a1a66b3fd0ac30ab",
+    "nameEn": "Primary and secondary structures",
+    "nameZh": "一级和二级结构"
+  },
+  {
+    "id": "keyword-604d5b266eb4f850",
+    "nameEn": "primary visual cortex",
+    "nameZh": "初级视觉皮层"
+  },
+  {
+    "id": "keyword-84c1f2330fa07d04",
+    "nameEn": "primary visual cortex of mice",
+    "nameZh": "小鼠初级视觉皮层"
+  },
+  {
+    "id": "keyword-96271b5520fda43d",
+    "nameEn": "primate visual ventral stream",
+    "nameZh": "灵长类腹侧视觉通路"
+  },
+  {
+    "id": "keyword-444b1ac20f79edd4",
+    "nameEn": "Principal Component Analysis",
+    "nameZh": "主成分分析"
+  },
+  {
+    "id": "keyword-6a66003ae937d573",
+    "nameEn": "Prior elicitation",
+    "nameZh": "先验信息获取"
+  },
+  {
+    "id": "keyword-323b376db258af29",
+    "nameEn": "Prior-Data Fitted Networks",
+    "nameZh": "先验数据拟合网络"
+  },
+  {
+    "id": "keyword-84b8f92cdf1755ac",
+    "nameEn": "priors",
+    "nameZh": "先验"
+  },
+  {
+    "id": "keyword-a4cc6bc01a927e2a",
+    "nameEn": "privacy",
+    "nameZh": "隐私"
+  },
+  {
+    "id": "keyword-7dbde46dc8b26597",
+    "nameEn": "Privileged Knowledge Distillation",
+    "nameZh": "特权知识蒸馏"
+  },
+  {
+    "id": "keyword-303b6d0cae474f9d",
+    "nameEn": "Probabilisitic Graphical Models",
+    "nameZh": "概率图模型"
+  },
+  {
+    "id": "keyword-64c8fc2cd9df9d7d",
+    "nameEn": "Probabilistic forecasting",
+    "nameZh": "概率预测"
+  },
+  {
+    "id": "keyword-50ae3ecedad405c8",
+    "nameEn": "probabilistic generative models",
+    "nameZh": "概率生成模型"
+  },
+  {
+    "id": "keyword-a08bca5666afaee6",
+    "nameEn": "probabilistic inference",
+    "nameZh": "概率推断"
+  },
+  {
+    "id": "keyword-4cf2c1dfb90019ae",
+    "nameEn": "Probabilistic Machine Learning",
+    "nameZh": "概率机器学习"
+  },
+  {
+    "id": "keyword-3a2d66b7dbecfc5d",
+    "nameEn": "Probabilistic modeling",
+    "nameZh": "概率建模"
+  },
+  {
+    "id": "keyword-a3fd906b6b49d905",
+    "nameEn": "probabilistic modelling",
+    "nameZh": "概率建模"
+  },
+  {
+    "id": "keyword-5dc2aed441687aa9",
+    "nameEn": "Probabilistic Models",
+    "nameZh": "概率模型"
+  },
+  {
+    "id": "keyword-618a745504f844a0",
+    "nameEn": "probabilistic neural predictive models",
+    "nameZh": "概率神经预测模型"
+  },
+  {
+    "id": "keyword-f106ed4a64171a40",
+    "nameEn": "Probabilistic PDE Solvers",
+    "nameZh": "概率偏微分方程求解器"
+  },
+  {
+    "id": "keyword-c3de7601aeef0712",
+    "nameEn": "Probabilistic programming",
+    "nameZh": "概率编程"
+  },
+  {
+    "id": "keyword-924eb42acefa6a18",
+    "nameEn": "probabilistic reasoning",
+    "nameZh": "概率推理"
+  },
+  {
+    "id": "keyword-c5904aae28456c97",
+    "nameEn": "Processing pathways",
+    "nameZh": "处理通路"
+  },
+  {
+    "id": "keyword-92197602bb151ce6",
+    "nameEn": "procrustes distance",
+    "nameZh": "普氏距离"
+  },
+  {
+    "id": "keyword-70acaf6e95465beb",
+    "nameEn": "product kernel",
+    "nameZh": "乘积核"
+  },
+  {
+    "id": "keyword-72bbd40e7cb398d0",
+    "nameEn": "product of experts",
+    "nameZh": "专家乘积模型"
+  },
+  {
+    "id": "keyword-fd93b42396823623",
+    "nameEn": "Prognosis",
+    "nameZh": "预后"
+  },
+  {
+    "id": "keyword-d42e88e7fbf1d450",
+    "nameEn": "Program Analysis",
+    "nameZh": "程序分析"
+  },
+  {
+    "id": "keyword-ad2f7e397e87f245",
+    "nameEn": "programming languages",
+    "nameZh": "编程语言"
+  },
+  {
+    "id": "keyword-24d4883debdbe38c",
+    "nameEn": "prompt learning",
+    "nameZh": "提示学习"
+  },
+  {
+    "id": "keyword-c70f6cb93eac54a4",
+    "nameEn": "Proof Generation",
+    "nameZh": "证明生成"
+  },
+  {
+    "id": "keyword-00eb38046487dace",
+    "nameEn": "Proof Search",
+    "nameZh": "证明搜索"
+  },
+  {
+    "id": "keyword-fd41d750298da040",
+    "nameEn": "property estimation",
+    "nameZh": "性质估计"
+  },
+  {
+    "id": "keyword-6db1a189e6c4cd9d",
+    "nameEn": "property optimization",
+    "nameZh": "性质优化"
+  },
+  {
+    "id": "keyword-032aa885709d8921",
+    "nameEn": "Property Prediction",
+    "nameZh": "性质预测"
+  },
+  {
+    "id": "keyword-e031c41954bc7f1d",
+    "nameEn": "prospective medical image reconstruction",
+    "nameZh": "前瞻性医学图像重建"
+  },
+  {
+    "id": "keyword-53e2ca3980057b20",
+    "nameEn": "PROTAC",
+    "nameZh": "蛋白水解靶向嵌合体"
+  },
+  {
+    "id": "keyword-ec871480d85b1756",
+    "nameEn": "Protein",
+    "nameZh": "蛋白质"
+  },
+  {
+    "id": "keyword-6c5f3c7194f4a1c3",
+    "nameEn": "Protein Backbone Generation",
+    "nameZh": "蛋白质骨架生成"
+  },
+  {
+    "id": "keyword-3296d8cecac2c8ea",
+    "nameEn": "protein complex design",
+    "nameZh": "蛋白质复合物设计"
+  },
+  {
+    "id": "keyword-d7d0a2155a956fe2",
+    "nameEn": "protein complex sequence and structure co-design",
+    "nameZh": "蛋白质复合物序列与结构协同设计"
+  },
+  {
+    "id": "keyword-124b234f06b81255",
+    "nameEn": "Protein Conformation",
+    "nameZh": "蛋白质构象"
+  },
+  {
+    "id": "keyword-3712965f34e5eec0",
+    "nameEn": "protein conformation prediction",
+    "nameZh": "蛋白质构象预测"
+  },
+  {
+    "id": "keyword-665c6a2890c1499d",
+    "nameEn": "protein conformations",
+    "nameZh": "蛋白质构象"
+  },
+  {
+    "id": "keyword-c963949f67f9b97a",
+    "nameEn": "Protein Design",
+    "nameZh": "蛋白质设计"
+  },
+  {
+    "id": "keyword-2c847377ccfa4f98",
+    "nameEn": "protein dynamic",
+    "nameZh": "蛋白质动力学"
+  },
+  {
+    "id": "keyword-604753f6642cecb5",
+    "nameEn": "Protein Dynamics",
+    "nameZh": "蛋白质动力学"
+  },
+  {
+    "id": "keyword-7a72eddb22b32ede",
+    "nameEn": "Protein Editing",
+    "nameZh": "蛋白质编辑"
+  },
+  {
+    "id": "keyword-9c0a3026c11e2278",
+    "nameEn": "Protein Engineering",
+    "nameZh": "蛋白质工程"
+  },
+  {
+    "id": "keyword-64ff8d39bb8ed769",
+    "nameEn": "protein family generation",
+    "nameZh": "蛋白质家族生成"
+  },
+  {
+    "id": "keyword-35439e0109de9961",
+    "nameEn": "protein fitness prediction",
+    "nameZh": "蛋白质适应度预测"
+  },
+  {
+    "id": "keyword-8566b30e31961357",
+    "nameEn": "protein flexibility",
+    "nameZh": "蛋白质柔性"
+  },
+  {
+    "id": "keyword-cce7cf89df998676",
+    "nameEn": "protein flexibility prediction",
+    "nameZh": "蛋白质柔性预测"
+  },
+  {
+    "id": "keyword-d944d89a34ba0022",
+    "nameEn": "Protein foundation model",
+    "nameZh": "蛋白质基础模型"
+  },
+  {
+    "id": "keyword-829ae699263e6f44",
+    "nameEn": "protein function prediction",
+    "nameZh": "蛋白质功能预测"
+  },
+  {
+    "id": "keyword-07abb0ab2f751f77",
+    "nameEn": "Protein Generation",
+    "nameZh": "蛋白质生成"
+  },
+  {
+    "id": "keyword-863f14451ee37d49",
+    "nameEn": "protein generative models",
+    "nameZh": "蛋白质生成模型"
+  },
+  {
+    "id": "keyword-30160b525bfc1858",
+    "nameEn": "Protein Identification",
+    "nameZh": "蛋白质鉴定"
+  },
+  {
+    "id": "keyword-f8c96855267b1d2a",
+    "nameEn": "Protein Inverse Folding",
+    "nameZh": "蛋白质逆折叠"
+  },
+  {
+    "id": "keyword-8b8a96a0bc88b5d8",
+    "nameEn": "Protein Language Model",
+    "nameZh": "蛋白质语言模型"
+  },
+  {
+    "id": "keyword-0334ac9193520c78",
+    "nameEn": "protein language modelling",
+    "nameZh": "蛋白质语言建模"
+  },
+  {
+    "id": "keyword-6987dee5aef0d158",
+    "nameEn": "Protein Language Models",
+    "nameZh": "蛋白质语言模型"
+  },
+  {
+    "id": "keyword-0182ae3b7125c088",
+    "nameEn": "Protein Modeling",
+    "nameZh": "蛋白质建模"
+  },
+  {
+    "id": "keyword-71d5d09c26a9f00b",
+    "nameEn": "Protein Mutational Effects",
+    "nameZh": "蛋白质突变效应"
+  },
+  {
+    "id": "keyword-75666b8e6cff0086",
+    "nameEn": "protein property prediction",
+    "nameZh": "蛋白质性质预测"
+  },
+  {
+    "id": "keyword-daea2cee3d5ebd59",
+    "nameEn": "Protein Representation Learning",
+    "nameZh": "蛋白质表示学习"
+  },
+  {
+    "id": "keyword-9df327f81965c153",
+    "nameEn": "Protein Science",
+    "nameZh": "蛋白质科学"
+  },
+  {
+    "id": "keyword-ae0e081009a954f4",
+    "nameEn": "Protein sequence",
+    "nameZh": "蛋白质序列"
+  },
+  {
+    "id": "keyword-b9b61fc7d70695c2",
+    "nameEn": "protein sequence design",
+    "nameZh": "蛋白质序列设计"
+  },
+  {
+    "id": "keyword-e0135034faa542d2",
+    "nameEn": "Protein Sequencing",
+    "nameZh": "蛋白质测序"
+  },
+  {
+    "id": "keyword-fcdbd3c2e2915fea",
+    "nameEn": "Protein stability",
+    "nameZh": "蛋白质稳定性"
+  },
+  {
+    "id": "keyword-e63b20f94edceb25",
+    "nameEn": "Protein structure",
+    "nameZh": "蛋白质结构"
+  },
+  {
+    "id": "keyword-37d7dbeaa5fd27af",
+    "nameEn": "Protein Structure Generation",
+    "nameZh": "蛋白质结构生成"
+  },
+  {
+    "id": "keyword-2bb61079b38d8193",
+    "nameEn": "protein structure prediction",
+    "nameZh": "蛋白质结构预测"
+  },
+  {
+    "id": "keyword-905bce25eef2feaa",
+    "nameEn": "protein structure tokenization",
+    "nameZh": "蛋白质结构词元化"
+  },
+  {
+    "id": "keyword-069fc26431a4171d",
+    "nameEn": "protein unfolding",
+    "nameZh": "蛋白质解折叠"
+  },
+  {
+    "id": "keyword-801fe2bd07f3dfe7",
+    "nameEn": "protein-binding protein design",
+    "nameZh": "蛋白质结合蛋白设计"
+  },
+  {
+    "id": "keyword-4fcd8d940d88640f",
+    "nameEn": "Protein-ligand binding",
+    "nameZh": "蛋白质-配体结合"
+  },
+  {
+    "id": "keyword-85d1dd1f5d99d729",
+    "nameEn": "Protein-Ligand Binding Affinity",
+    "nameZh": "蛋白质-配体结合亲和力"
+  },
+  {
+    "id": "keyword-f5f48f79eaf46fdb",
+    "nameEn": "Protein-ligand Docking",
+    "nameZh": "蛋白质-配体对接"
+  },
+  {
+    "id": "keyword-32e35f9c3f9e20ff",
+    "nameEn": "Protein-ligand interactions",
+    "nameZh": "蛋白质-配体相互作用"
+  },
+  {
+    "id": "keyword-3306b48fb7434949",
+    "nameEn": "Protein-Protein Interactions",
+    "nameZh": "蛋白质-蛋白质相互作用"
+  },
+  {
+    "id": "keyword-c830cb8f3fc85a6e",
+    "nameEn": "Proteins",
+    "nameZh": "蛋白质"
+  },
+  {
+    "id": "keyword-148205b6738f23c6",
+    "nameEn": "Proteomics",
+    "nameZh": "蛋白质组学"
+  },
+  {
+    "id": "keyword-b8c0e01339d434f8",
+    "nameEn": "protocol design",
+    "nameZh": "协议设计"
+  },
+  {
+    "id": "keyword-016b4a5007cd416b",
+    "nameEn": "Prototype Antithesis",
+    "nameZh": "原型对立"
+  },
+  {
+    "id": "keyword-27365fdee196eabd",
+    "nameEn": "prototype-based neural network",
+    "nameZh": "基于原型的神经网络"
+  },
+  {
+    "id": "keyword-4e06883a0e36a493",
+    "nameEn": "proximal optimization",
+    "nameZh": "近端优化"
+  },
+  {
+    "id": "keyword-a54b051e1c8308aa",
+    "nameEn": "Proximal Policy Optimization",
+    "nameZh": "近端策略优化"
+  },
+  {
+    "id": "keyword-ce18d968699ef0d9",
+    "nameEn": "Pruning",
+    "nameZh": "剪枝"
+  },
+  {
+    "id": "keyword-f44c25d834e1b23b",
+    "nameEn": "Pseudoknots",
+    "nameZh": "伪结"
+  },
+  {
+    "id": "keyword-0a2044e43da1e8a2",
+    "nameEn": "pseudolabelling",
+    "nameZh": "伪标签"
+  },
+  {
+    "id": "keyword-293951cae55849c0",
+    "nameEn": "PSLQ",
+    "nameZh": "PSLQ整数关系算法"
+  },
+  {
+    "id": "keyword-f054cfcb3f1cdb5c",
+    "nameEn": "Psychology",
+    "nameZh": "心理学"
+  },
+  {
+    "id": "keyword-2525f508dc93e124",
+    "nameEn": "psychophysics",
+    "nameZh": "心理物理学"
+  },
+  {
+    "id": "keyword-69f121230b69a7ce",
+    "nameEn": "Public Health",
+    "nameZh": "公共卫生"
+  },
+  {
+    "id": "keyword-d363f7dcb5047c42",
+    "nameEn": "pulse sequencing",
+    "nameZh": "脉冲序列"
+  },
+  {
+    "id": "keyword-6d41be752d9e2c8e",
+    "nameEn": "pure and mixed states",
+    "nameZh": "纯态与混态"
+  },
+  {
+    "id": "keyword-611289037b126881",
+    "nameEn": "QAOA",
+    "nameZh": "量子近似优化算法"
+  },
+  {
+    "id": "keyword-016378bcd01449a3",
+    "nameEn": "quadratic network",
+    "nameZh": "二次网络"
+  },
+  {
+    "id": "keyword-2b1ba3b5d1b55409",
+    "nameEn": "Quadruple Attention",
+    "nameZh": "四重注意力"
+  },
+  {
+    "id": "keyword-470c4ff8272edc27",
+    "nameEn": "Quality Assessment",
+    "nameZh": "质量评估"
+  },
+  {
+    "id": "keyword-e36f4ababfede8cc",
+    "nameEn": "Quantitative universal approximation",
+    "nameZh": "定量通用逼近"
+  },
+  {
+    "id": "keyword-8fb7cf7a46995c95",
+    "nameEn": "quantum",
+    "nameZh": "量子"
+  },
+  {
+    "id": "keyword-86ee49b316630e31",
+    "nameEn": "Quantum amplitude encoding mechanism",
+    "nameZh": "量子振幅编码机制"
+  },
+  {
+    "id": "keyword-18e0bc59a941e9ed",
+    "nameEn": "quantum architecture search",
+    "nameZh": "量子架构搜索"
+  },
+  {
+    "id": "keyword-445743852c50264e",
+    "nameEn": "Quantum Chemistry",
+    "nameZh": "量子化学"
+  },
+  {
+    "id": "keyword-7ad9f29ae484aeb7",
+    "nameEn": "Quantum Circuits",
+    "nameZh": "量子电路"
+  },
+  {
+    "id": "keyword-54de011af7d8c2dd",
+    "nameEn": "Quantum Computing",
+    "nameZh": "量子计算"
+  },
+  {
+    "id": "keyword-6c41e108b7b921a4",
+    "nameEn": "quantum control",
+    "nameZh": "量子控制"
+  },
+  {
+    "id": "keyword-97408ee5a4bc7490",
+    "nameEn": "quantum dynamics",
+    "nameZh": "量子动力学"
+  },
+  {
+    "id": "keyword-0c1a385875452612",
+    "nameEn": "quantum entanglement",
+    "nameZh": "量子纠缠"
+  },
+  {
+    "id": "keyword-d9b5db17cca01aed",
+    "nameEn": "Quantum Error Mitigation",
+    "nameZh": "量子误差缓解"
+  },
+  {
+    "id": "keyword-5f7a0e13767ecd7d",
+    "nameEn": "Quantum evidence theory",
+    "nameZh": "量子证据理论"
+  },
+  {
+    "id": "keyword-aaa4d70a2de96130",
+    "nameEn": "quantum gradient methods",
+    "nameZh": "量子梯度方法"
+  },
+  {
+    "id": "keyword-75610e2393dc3030",
+    "nameEn": "Quantum Learning Algorithm",
+    "nameZh": "量子学习算法"
+  },
+  {
+    "id": "keyword-683fa537bf6eed00",
+    "nameEn": "Quantum Machine Learning",
+    "nameZh": "量子机器学习"
+  },
+  {
+    "id": "keyword-5c90244b02ce25b8",
+    "nameEn": "Quantum Many-body Problems",
+    "nameZh": "量子多体问题"
+  },
+  {
+    "id": "keyword-98a19b9302b69abc",
+    "nameEn": "Quantum measurement outcome representation",
+    "nameZh": "量子测量结果表征"
+  },
+  {
+    "id": "keyword-db3206cbbee5001c",
+    "nameEn": "quantum Monte Carlo",
+    "nameZh": "量子蒙特卡洛"
+  },
+  {
+    "id": "keyword-eb2bf65296003e07",
+    "nameEn": "Quantum Neural Networks",
+    "nameZh": "量子神经网络"
+  },
+  {
+    "id": "keyword-445d41399200ce29",
+    "nameEn": "quantum optimization",
+    "nameZh": "量子优化"
+  },
+  {
+    "id": "keyword-f7f578b43c6c324d",
+    "nameEn": "Quantum physics",
+    "nameZh": "量子物理"
+  },
+  {
+    "id": "keyword-d30a7faa9139e758",
+    "nameEn": "Quantum Property Estimation",
+    "nameZh": "量子性质估计"
+  },
+  {
+    "id": "keyword-f404a3f988659c29",
+    "nameEn": "quantum property learning",
+    "nameZh": "量子性质学习"
+  },
+  {
+    "id": "keyword-6a2a2e8865744e33",
+    "nameEn": "Quantum State Characterization",
+    "nameZh": "量子态表征"
+  },
+  {
+    "id": "keyword-111565d0ec3e1048",
+    "nameEn": "Quantum State Complexity",
+    "nameZh": "量子态复杂性"
+  },
+  {
+    "id": "keyword-46d1c4b75128fd62",
+    "nameEn": "quantum state learning",
+    "nameZh": "量子态学习"
+  },
+  {
+    "id": "keyword-8f7bc934e49ba039",
+    "nameEn": "quantum system",
+    "nameZh": "量子系统"
+  },
+  {
+    "id": "keyword-62330d0ee242b56d",
+    "nameEn": "quaternion representation",
+    "nameZh": "四元数表示"
+  },
+  {
+    "id": "keyword-5cb28f8cac5b90e3",
+    "nameEn": "Quaternion-valued Neural Network",
+    "nameZh": "四元数值神经网络"
+  },
+  {
+    "id": "keyword-ad9aa0ba48b1e208",
+    "nameEn": "QUBO",
+    "nameZh": "二次无约束二进制优化"
+  },
+  {
+    "id": "keyword-503bbbd839c2f284",
+    "nameEn": "query synthesis",
+    "nameZh": "查询合成"
+  },
+  {
+    "id": "keyword-5b4f60e8c290f009",
+    "nameEn": "Query-efficient",
+    "nameZh": "查询高效"
+  },
+  {
+    "id": "keyword-65e84be33532fb78",
+    "nameEn": "qwerty",
+    "nameZh": "QWERTY键盘布局"
+  },
+  {
+    "id": "keyword-5edafc84fcce48a5",
+    "nameEn": "r-Adaptivity",
+    "nameZh": "网格节点自适应"
+  },
+  {
+    "id": "keyword-ff2e963ff6d0c33a",
+    "nameEn": "Radar",
+    "nameZh": "雷达"
+  },
+  {
+    "id": "keyword-4c59cdb5c3219728",
+    "nameEn": "Radar Prediction",
+    "nameZh": "雷达预测"
+  },
+  {
+    "id": "keyword-f054107d8138eff9",
+    "nameEn": "Radar Sensing",
+    "nameZh": "雷达感知"
+  },
+  {
+    "id": "keyword-6c592de3a81af4c9",
+    "nameEn": "Radius of Influence",
+    "nameZh": "影响半径"
+  },
+  {
+    "id": "keyword-2527a34e2bc92116",
+    "nameEn": "Radon Transform",
+    "nameZh": "拉东变换"
+  },
+  {
+    "id": "keyword-98f5cb5169696184",
+    "nameEn": "Random Forests",
+    "nameZh": "随机森林"
+  },
+  {
+    "id": "keyword-420d9ceafb723db4",
+    "nameEn": "Random Matrix",
+    "nameZh": "随机矩阵"
+  },
+  {
+    "id": "keyword-0c52105f7c84f095",
+    "nameEn": "random matrix theory",
+    "nameZh": "随机矩阵理论"
+  },
+  {
+    "id": "keyword-4e2e738074f7cd64",
+    "nameEn": "Random Projection Theory",
+    "nameZh": "随机投影理论"
+  },
+  {
+    "id": "keyword-1bdcc83de9689933",
+    "nameEn": "random walks",
+    "nameZh": "随机游走"
+  },
+  {
+    "id": "keyword-92f2de2ed6d8dd06",
+    "nameEn": "Ranking algorithms",
+    "nameZh": "排序算法"
+  },
+  {
+    "id": "keyword-38d12949994ba940",
+    "nameEn": "Rao-Blackwell",
+    "nameZh": "Rao-Blackwell化"
+  },
+  {
+    "id": "keyword-60f2cb945034322a",
+    "nameEn": "rare event search",
+    "nameZh": "稀有事件搜索"
+  },
+  {
+    "id": "keyword-1eb52c9540d4fbc3",
+    "nameEn": "Rational Activation Functions",
+    "nameZh": "有理激活函数"
+  },
+  {
+    "id": "keyword-a758ef9a983916ca",
+    "nameEn": "Rationality",
+    "nameZh": "理性"
+  },
+  {
+    "id": "keyword-275abf1991ffd154",
+    "nameEn": "RCT",
+    "nameZh": "随机对照试验"
+  },
+  {
+    "id": "keyword-6b21005afe12705d",
+    "nameEn": "Re-ID & Anomaly Detection",
+    "nameZh": "重识别与异常检测"
+  },
+  {
+    "id": "keyword-6716b63e870703ac",
+    "nameEn": "reaction diffusion model",
+    "nameZh": "反应扩散模型"
+  },
+  {
+    "id": "keyword-5aa2bc98745bb5c3",
+    "nameEn": "Reaction Graph",
+    "nameZh": "反应图"
+  },
+  {
+    "id": "keyword-e0e708e8576d3e5c",
+    "nameEn": "real algebraic geometry",
+    "nameZh": "实代数几何"
+  },
+  {
+    "id": "keyword-6082a52fb213aff4",
+    "nameEn": "Real-World Automobiles",
+    "nameZh": "真实世界汽车"
+  },
+  {
+    "id": "keyword-ec13e14c5fc9fbe4",
+    "nameEn": "real–time",
+    "nameZh": "实时"
+  },
+  {
+    "id": "reasoning",
+    "nameEn": "Reasoning",
+    "nameZh": "推理"
+  },
+  {
+    "id": "keyword-c68b62da01805e59",
+    "nameEn": "Receptive Field",
+    "nameZh": "感受野"
+  },
+  {
+    "id": "keyword-52a0ab62594d9922",
+    "nameEn": "Reciprocity",
+    "nameZh": "互易性"
+  },
+  {
+    "id": "keyword-7c12bd84acfceacc",
+    "nameEn": "Recognition",
+    "nameZh": "识别"
+  },
+  {
+    "id": "keyword-d3986ad4c179b580",
+    "nameEn": "Reconstruction",
+    "nameZh": "重建"
+  },
+  {
+    "id": "keyword-3e98da34adc382f3",
+    "nameEn": "Rectified Flow",
+    "nameZh": "整流流"
+  },
+  {
+    "id": "keyword-65c5de1eb1358fb7",
+    "nameEn": "Recurrences",
+    "nameZh": "递推"
+  },
+  {
+    "id": "keyword-49b98d34252a4cf9",
+    "nameEn": "recurrent networks",
+    "nameZh": "循环网络"
+  },
+  {
+    "id": "keyword-5ba8e23f066479ef",
+    "nameEn": "recurrent neural network",
+    "nameZh": "循环神经网络"
+  },
+  {
+    "id": "keyword-6844d22ee83f92a5",
+    "nameEn": "Recurrent Neural Networks",
+    "nameZh": "循环神经网络"
+  },
+  {
+    "id": "keyword-4d38b94998a49fd1",
+    "nameEn": "recurrent spiking neural networks",
+    "nameZh": "循环脉冲神经网络"
+  },
+  {
+    "id": "keyword-3d79bb7a878263dd",
+    "nameEn": "Recursive functions",
+    "nameZh": "递归函数"
+  },
+  {
+    "id": "keyword-e9e060811b831249",
+    "nameEn": "Reduced Order Modeling",
+    "nameZh": "降阶建模"
+  },
+  {
+    "id": "keyword-a9be4c13b9175dcc",
+    "nameEn": "redundancy",
+    "nameZh": "冗余"
+  },
+  {
+    "id": "keyword-7c22e983e2532aeb",
+    "nameEn": "Registration and Scene Modeling",
+    "nameZh": "配准与场景建模"
+  },
+  {
+    "id": "keyword-b8ab5b84ee1741de",
+    "nameEn": "regularized Newton method",
+    "nameZh": "正则化牛顿法"
+  },
+  {
+    "id": "keyword-0a471c2ffa91ae5c",
+    "nameEn": "Regulatory DNA sequence design",
+    "nameZh": "调控DNA序列设计"
+  },
+  {
+    "id": "keyword-5c17fb27fc5002b2",
+    "nameEn": "reinforce",
+    "nameZh": "REINFORCE算法"
+  },
+  {
+    "id": "keyword-9feaf60f39e70924",
+    "nameEn": "Reinforce Estimators",
+    "nameZh": "REINFORCE估计器"
+  },
+  {
+    "id": "keyword-2a8bdad2e9697326",
+    "nameEn": "Reinforcement Learning",
+    "nameZh": "强化学习"
+  },
+  {
+    "id": "keyword-7a7480bb9a1ad53c",
+    "nameEn": "Remote Sensing",
+    "nameZh": "遥感"
+  },
+  {
+    "id": "keyword-a069322e7faee64d",
+    "nameEn": "Remote Sensing (RS)",
+    "nameZh": "遥感"
+  },
+  {
+    "id": "keyword-b05d63a89247deb4",
+    "nameEn": "Remote Sensing Image",
+    "nameZh": "遥感图像"
+  },
+  {
+    "id": "keyword-4a1604028199fbf6",
+    "nameEn": "Remote sensing imagery",
+    "nameZh": "遥感图像"
+  },
+  {
+    "id": "keyword-46367f7b16b250c7",
+    "nameEn": "remote sensing pansharpening",
+    "nameZh": "遥感全色锐化"
+  },
+  {
+    "id": "keyword-83172c3472de7e1c",
+    "nameEn": "Renormalization group",
+    "nameZh": "重整化群"
+  },
+  {
+    "id": "keyword-a8ad1f5f2bb3f4c7",
+    "nameEn": "representation",
+    "nameZh": "表征"
+  },
+  {
+    "id": "keyword-23f4c648f233a6cb",
+    "nameEn": "Representation Learning",
+    "nameZh": "表示学习"
+  },
+  {
+    "id": "keyword-e5f9967af2db67ec",
+    "nameEn": "Representation Similarity",
+    "nameZh": "表征相似性"
+  },
+  {
+    "id": "keyword-02f6b2e048d529ff",
+    "nameEn": "representation theory",
+    "nameZh": "表示论"
+  },
+  {
+    "id": "keyword-aceb939be7e351f8",
+    "nameEn": "Representational Alignment",
+    "nameZh": "表征对齐"
+  },
+  {
+    "id": "keyword-940e0dcf004f1998",
+    "nameEn": "Representational Change",
+    "nameZh": "表征变化"
+  },
+  {
+    "id": "keyword-a0c72866b533fc1f",
+    "nameEn": "representational drift",
+    "nameZh": "表征漂移"
+  },
+  {
+    "id": "keyword-f020671e9befaf90",
+    "nameEn": "Representational Geometry",
+    "nameZh": "表征几何"
+  },
+  {
+    "id": "keyword-8dc9b07d424794df",
+    "nameEn": "Representational similarity",
+    "nameZh": "表征相似性"
+  },
+  {
+    "id": "keyword-2268f3a354dbc0f8",
+    "nameEn": "Representational Similarity Analysis",
+    "nameZh": "表征相似性分析"
+  },
+  {
+    "id": "keyword-1bee84977331c4c7",
+    "nameEn": "representational similarity metric",
+    "nameZh": "表征相似性度量"
+  },
+  {
+    "id": "keyword-2d4679f495d085cf",
+    "nameEn": "representations",
+    "nameZh": "表征"
+  },
+  {
+    "id": "keyword-16cb8a02338a2a2b",
+    "nameEn": "reproducibility",
+    "nameZh": "可复现性"
+  },
+  {
+    "id": "keyword-c02576fcc9651de5",
+    "nameEn": "Reranking",
+    "nameZh": "重排序"
+  },
+  {
+    "id": "keyword-f7fbd5853d11940e",
+    "nameEn": "Resolution",
+    "nameZh": "分辨率"
+  },
+  {
+    "id": "keyword-bcc3f9fcd0299221",
+    "nameEn": "Restoration & Generative Priors",
+    "nameZh": "恢复与生成先验"
+  },
+  {
+    "id": "keyword-a44a673a8c66e9d7",
+    "nameEn": "retina",
+    "nameZh": "视网膜"
+  },
+  {
+    "id": "keyword-3e32b02193b64cd7",
+    "nameEn": "retina simulation",
+    "nameZh": "视网膜模拟"
+  },
+  {
+    "id": "keyword-6e51d6a3d90b6a32",
+    "nameEn": "retrieval",
+    "nameZh": "检索"
+  },
+  {
+    "id": "keyword-2b8c1734c4e19988",
+    "nameEn": "Retrieval augmented geneartion",
+    "nameZh": "检索增强生成"
+  },
+  {
+    "id": "keyword-031abfa15d712ae6",
+    "nameEn": "Retrieval Augmented Generation",
+    "nameZh": "检索增强生成"
+  },
+  {
+    "id": "keyword-c244ca8df366a274",
+    "nameEn": "Retrosynthesis",
+    "nameZh": "逆合成"
+  },
+  {
+    "id": "keyword-eb34dc0684ab28c4",
+    "nameEn": "Retrosynthesis Planning",
+    "nameZh": "逆合成规划"
+  },
+  {
+    "id": "keyword-8da6be7437df8a85",
+    "nameEn": "Retrosynthetic Planning",
+    "nameZh": "逆合成规划"
+  },
+  {
+    "id": "keyword-3c049f8f76597800",
+    "nameEn": "reverse complementary sequence",
+    "nameZh": "反向互补序列"
+  },
+  {
+    "id": "keyword-a34966253ddd9a4b",
+    "nameEn": "Reverse-Engineering",
+    "nameZh": "逆向工程"
+  },
+  {
+    "id": "keyword-2070e0d577a4e08c",
+    "nameEn": "reward maximization",
+    "nameZh": "奖励最大化"
+  },
+  {
+    "id": "keyword-e321f03f17533b63",
+    "nameEn": "Reward Optimization",
+    "nameZh": "奖励优化"
+  },
+  {
+    "id": "keyword-22d087fee5cd3da9",
+    "nameEn": "Reward-guided generation",
+    "nameZh": "奖励引导生成"
+  },
+  {
+    "id": "keyword-62f67eae03f2bebc",
+    "nameEn": "rewiring",
+    "nameZh": "重布线"
+  },
+  {
+    "id": "keyword-0a548e215a03598b",
+    "nameEn": "Rhomboid tiling",
+    "nameZh": "菱形铺砌"
+  },
+  {
+    "id": "keyword-39ef53c171f1d44c",
+    "nameEn": "Riemann Tensor Neural Networks",
+    "nameZh": "黎曼张量神经网络"
+  },
+  {
+    "id": "keyword-3014d7c92d07415f",
+    "nameEn": "Riemann Zeta Function",
+    "nameZh": "黎曼ζ函数"
+  },
+  {
+    "id": "keyword-cc312f90dc5c2589",
+    "nameEn": "Riemannian diffusion",
+    "nameZh": "黎曼扩散"
+  },
+  {
+    "id": "keyword-c6d1e6449675efd7",
+    "nameEn": "Riemannian Geometry",
+    "nameZh": "黎曼几何"
+  },
+  {
+    "id": "keyword-f284ba2e08f007a5",
+    "nameEn": "Riemannian Manifold",
+    "nameZh": "黎曼流形"
+  },
+  {
+    "id": "keyword-60a2b695b50f324c",
+    "nameEn": "rigid flow matching",
+    "nameZh": "刚体流匹配"
+  },
+  {
+    "id": "keyword-3dea9319bc3dbd20",
+    "nameEn": "rigidity",
+    "nameZh": "刚性"
+  },
+  {
+    "id": "keyword-422dfde777e66f2a",
+    "nameEn": "Risk Control",
+    "nameZh": "风险控制"
+  },
+  {
+    "id": "keyword-2611655d48f83abc",
+    "nameEn": "river discharge",
+    "nameZh": "河流流量"
+  },
+  {
+    "id": "keyword-52df7f2f1048dc22",
+    "nameEn": "RL",
+    "nameZh": "强化学习"
+  },
+  {
+    "id": "keyword-122e80280ffc3a65",
+    "nameEn": "RLHF",
+    "nameZh": "人类反馈强化学习"
+  },
+  {
+    "id": "keyword-3ccf39570e8f955b",
+    "nameEn": "RNA Design",
+    "nameZh": "RNA设计"
+  },
+  {
+    "id": "keyword-e45045338a02d91f",
+    "nameEn": "RNA Evaluation",
+    "nameZh": "RNA评估"
+  },
+  {
+    "id": "keyword-b2d62dddda4db235",
+    "nameEn": "RNA Folding Kinetics",
+    "nameZh": "RNA折叠动力学"
+  },
+  {
+    "id": "keyword-910bd1e495ee623d",
+    "nameEn": "RNA inverse design",
+    "nameZh": "RNA逆向设计"
+  },
+  {
+    "id": "keyword-802896d2bd14b230",
+    "nameEn": "RNA property prediction",
+    "nameZh": "RNA性质预测"
+  },
+  {
+    "id": "keyword-8045de75556a6c20",
+    "nameEn": "RNA secondary structure prediction",
+    "nameZh": "RNA二级结构预测"
+  },
+  {
+    "id": "keyword-2b5b547743d6736c",
+    "nameEn": "RNA Structure",
+    "nameZh": "RNA结构"
+  },
+  {
+    "id": "keyword-7978a90d275be40e",
+    "nameEn": "RNN",
+    "nameZh": "循环神经网络"
+  },
+  {
+    "id": "keyword-f2d9d174feafdb09",
+    "nameEn": "RNNs",
+    "nameZh": "循环神经网络"
+  },
+  {
+    "id": "keyword-f3686a293ea0c8a2",
+    "nameEn": "robot learning",
+    "nameZh": "机器人学习"
+  },
+  {
+    "id": "keyword-d01c91b212ac14df",
+    "nameEn": "Robot motion planning",
+    "nameZh": "机器人运动规划"
+  },
+  {
+    "id": "keyword-8d2757c32ba24f95",
+    "nameEn": "robotic manipulation",
+    "nameZh": "机器人操作"
+  },
+  {
+    "id": "keyword-7793ba1ad02f2d82",
+    "nameEn": "Robotics",
+    "nameZh": "机器人学"
+  },
+  {
+    "id": "keyword-c7d266533d5f2af9",
+    "nameEn": "Robotics & Autonomous Driving",
+    "nameZh": "机器人与自动驾驶"
+  },
+  {
+    "id": "keyword-0f73532341475fec",
+    "nameEn": "robust exploration",
+    "nameZh": "鲁棒探索"
+  },
+  {
+    "id": "keyword-25d15fd62cb5f579",
+    "nameEn": "Robust Inference",
+    "nameZh": "鲁棒推断"
+  },
+  {
+    "id": "keyword-47e4305f60635a9f",
+    "nameEn": "robust neural networks",
+    "nameZh": "鲁棒神经网络"
+  },
+  {
+    "id": "keyword-7c0e4db2c7dd4be7",
+    "nameEn": "robust optimization",
+    "nameZh": "鲁棒优化"
+  },
+  {
+    "id": "keyword-048f6248e0a8ec11",
+    "nameEn": "Robustness",
+    "nameZh": "鲁棒性"
+  },
+  {
+    "id": "keyword-977ab27b5b4c36f4",
+    "nameEn": "robustness-accuracy tradeoff",
+    "nameZh": "鲁棒性与准确率权衡"
+  },
+  {
+    "id": "keyword-b6887524466f5d68",
+    "nameEn": "rough path",
+    "nameZh": "粗糙路径"
+  },
+  {
+    "id": "keyword-21d40f619dbe59fc",
+    "nameEn": "Route Evaluation",
+    "nameZh": "路线评估"
+  },
+  {
+    "id": "keyword-f5f69168bba3cfa1",
+    "nameEn": "RSA",
+    "nameZh": "表征相似性分析"
+  },
+  {
+    "id": "keyword-e6cab4cd206b913a",
+    "nameEn": "S2S prediction",
+    "nameZh": "序列到序列预测"
+  },
+  {
+    "id": "keyword-1bdede32425ad3bb",
+    "nameEn": "safe AI",
+    "nameZh": "安全人工智能"
+  },
+  {
+    "id": "keyword-de758f107271c276",
+    "nameEn": "safe machine learning",
+    "nameZh": "安全机器学习"
+  },
+  {
+    "id": "keyword-d4e2599ac037fb3a",
+    "nameEn": "safe PDE control",
+    "nameZh": "安全偏微分方程控制"
+  },
+  {
+    "id": "keyword-c6b731d30a7a0282",
+    "nameEn": "safe testing",
+    "nameZh": "安全测试"
+  },
+  {
+    "id": "keyword-ed5b9254ea522946",
+    "nameEn": "Safety-critical controls",
+    "nameZh": "安全关键控制"
+  },
+  {
+    "id": "keyword-767e74cbed3e4e85",
+    "nameEn": "Safety-Performance co-optimization",
+    "nameZh": "安全与性能协同优化"
+  },
+  {
+    "id": "keyword-62ded300a3dda121",
+    "nameEn": "Saliency Prediction",
+    "nameZh": "显著性预测"
+  },
+  {
+    "id": "keyword-4d30050f76ad1f96",
+    "nameEn": "Sample Complexity",
+    "nameZh": "样本复杂度"
+  },
+  {
+    "id": "keyword-9ed02e5706274dd8",
+    "nameEn": "sample efficiency",
+    "nameZh": "样本效率"
+  },
+  {
+    "id": "keyword-52630e4131f9862e",
+    "nameEn": "Sampling",
+    "nameZh": "采样"
+  },
+  {
+    "id": "keyword-cff14c0dae32ceb2",
+    "nameEn": "Sampling as Optimization",
+    "nameZh": "采样作为优化"
+  },
+  {
+    "id": "keyword-dc4b4e203f9dddce",
+    "nameEn": "satellite",
+    "nameZh": "卫星"
+  },
+  {
+    "id": "keyword-d5625568525276fd",
+    "nameEn": "satellite data",
+    "nameZh": "卫星数据"
+  },
+  {
+    "id": "keyword-38c8395faeb02337",
+    "nameEn": "satellite forecasting",
+    "nameZh": "卫星预测"
+  },
+  {
+    "id": "keyword-ea945658988d9b56",
+    "nameEn": "Satellite Imagery",
+    "nameZh": "卫星图像"
+  },
+  {
+    "id": "keyword-3c978ce625dca7ce",
+    "nameEn": "satellite imaging",
+    "nameZh": "卫星成像"
+  },
+  {
+    "id": "keyword-ead741f35e73e7b0",
+    "nameEn": "SBI",
+    "nameZh": "基于模拟的推断"
+  },
+  {
+    "id": "keyword-5433943468150b26",
+    "nameEn": "Scalability",
+    "nameZh": "可扩展性"
+  },
+  {
+    "id": "keyword-ce18f2f55fa6aebb",
+    "nameEn": "Scalability and Extensibility",
+    "nameZh": "可扩展性与可扩充性"
+  },
+  {
+    "id": "keyword-ab68a90a6d235c5f",
+    "nameEn": "scalable",
+    "nameZh": "可扩展"
+  },
+  {
+    "id": "keyword-fbf358e4f18cd778",
+    "nameEn": "Scalar-on-Image Regression",
+    "nameZh": "图像到标量回归"
+  },
+  {
+    "id": "keyword-567cf013bf70f18f",
+    "nameEn": "Scaling",
+    "nameZh": "尺度扩展"
+  },
+  {
+    "id": "keyword-38eee9349b58b4df",
+    "nameEn": "scaling behaviour",
+    "nameZh": "尺度变化规律"
+  },
+  {
+    "id": "keyword-a4ad4cef28c00f4f",
+    "nameEn": "scaling laws",
+    "nameZh": "尺度定律"
+  },
+  {
+    "id": "keyword-30a4fa977510c7ff",
+    "nameEn": "Scanpath Prediction",
+    "nameZh": "注视路径预测"
+  },
+  {
+    "id": "keyword-b69f59a452445868",
+    "nameEn": "scanpaths",
+    "nameZh": "注视路径"
+  },
+  {
+    "id": "keyword-85c6ec4efb9a5315",
+    "nameEn": "scATAC-seq",
+    "nameZh": "单细胞染色质可及性测序"
+  },
+  {
+    "id": "keyword-df0ad6e43880f09c",
+    "nameEn": "schema",
+    "nameZh": "模式"
+  },
+  {
+    "id": "keyword-8de085466d9117d0",
+    "nameEn": "Schrodinger Bridge",
+    "nameZh": "薛定谔桥"
+  },
+  {
+    "id": "keyword-154912a760e81f13",
+    "nameEn": "Schrodinger equation",
+    "nameZh": "薛定谔方程"
+  },
+  {
+    "id": "keyword-c58f2d25aa79a19b",
+    "nameEn": "Schroedinger bridge",
+    "nameZh": "薛定谔桥"
+  },
+  {
+    "id": "keyword-1b25a9eff55643f9",
+    "nameEn": "Schrödinger Bridge",
+    "nameZh": "薛定谔桥"
+  },
+  {
+    "id": "keyword-0af47991e7eff415",
+    "nameEn": "Sci-ML",
+    "nameZh": "科学机器学习"
+  },
+  {
+    "id": "keyword-790fad4744a9da8d",
+    "nameEn": "science",
+    "nameZh": "科学"
+  },
+  {
+    "id": "keyword-c8d5cc6bf32bcd8e",
+    "nameEn": "Scientifc Machine Learning",
+    "nameZh": "科学机器学习"
+  },
+  {
+    "id": "keyword-86a54c29334e2078",
+    "nameEn": "Scientific applications",
+    "nameZh": "科学应用"
+  },
+  {
+    "id": "keyword-4f33cf2a4d7fa47b",
+    "nameEn": "Scientific Computing",
+    "nameZh": "科学计算"
+  },
+  {
+    "id": "keyword-9ec5b6e3dbd9514f",
+    "nameEn": "Scientific Data",
+    "nameZh": "科学数据"
+  },
+  {
+    "id": "keyword-e508051c8837080b",
+    "nameEn": "Scientific Data Generation",
+    "nameZh": "科学数据生成"
+  },
+  {
+    "id": "keyword-54a47bd67e60e47b",
+    "nameEn": "Scientific Discovery",
+    "nameZh": "科学发现"
+  },
+  {
+    "id": "keyword-a5a8986960e6219c",
+    "nameEn": "Scientific Foundation Models",
+    "nameZh": "科学基础模型"
+  },
+  {
+    "id": "keyword-baa6719ae6a6285e",
+    "nameEn": "Scientific Literature Understanding",
+    "nameZh": "科学文献理解"
+  },
+  {
+    "id": "keyword-a9bb7a4a8392b765",
+    "nameEn": "Scientific Machine Learning",
+    "nameZh": "科学机器学习"
+  },
+  {
+    "id": "keyword-533b686583539418",
+    "nameEn": "Scientific Machine Learning / AI for Science",
+    "nameZh": "科学机器学习与科学智能"
+  },
+  {
+    "id": "keyword-747be517dbb85ec0",
+    "nameEn": "Scientific Question Answering",
+    "nameZh": "科学问答"
+  },
+  {
+    "id": "keyword-451929cf21f22dba",
+    "nameEn": "Scientific Reasoning",
+    "nameZh": "科学推理"
+  },
+  {
+    "id": "keyword-e320e66c61944581",
+    "nameEn": "SciML",
+    "nameZh": "科学机器学习"
+  },
+  {
+    "id": "keyword-0e9b55f3b0c3a9ef",
+    "nameEn": "Score Based Models",
+    "nameZh": "基于得分的模型"
+  },
+  {
+    "id": "keyword-44adf47fa6763b63",
+    "nameEn": "score based sampling",
+    "nameZh": "基于得分的采样"
+  },
+  {
+    "id": "keyword-9400dd194c8b69c2",
+    "nameEn": "score estimation",
+    "nameZh": "得分估计"
+  },
+  {
+    "id": "keyword-02105f2aea8bf299",
+    "nameEn": "Score Matching",
+    "nameZh": "得分匹配"
+  },
+  {
+    "id": "keyword-3bcb568c5db0cb4c",
+    "nameEn": "Score Matching / Score-based Models",
+    "nameZh": "得分匹配与得分模型"
+  },
+  {
+    "id": "keyword-b94d92991f55c4b4",
+    "nameEn": "Score Model",
+    "nameZh": "得分模型"
+  },
+  {
+    "id": "keyword-77039903c6025bd3",
+    "nameEn": "Score-Based",
+    "nameZh": "基于得分"
+  },
+  {
+    "id": "keyword-de9d4e36911a8f27",
+    "nameEn": "Score-based denoising",
+    "nameZh": "基于得分的去噪"
+  },
+  {
+    "id": "keyword-a2e3ed5f1fddd0ff",
+    "nameEn": "score-based generative model",
+    "nameZh": "基于得分的生成模型"
+  },
+  {
+    "id": "keyword-0442c68d7f2f77fb",
+    "nameEn": "Score-Based Generative Models",
+    "nameZh": "基于得分的生成模型"
+  },
+  {
+    "id": "keyword-b8a0da35c6c4348e",
+    "nameEn": "score-based model",
+    "nameZh": "基于得分的模型"
+  },
+  {
+    "id": "keyword-efb6be86f0523ccd",
+    "nameEn": "scoring rule",
+    "nameZh": "评分规则"
+  },
+  {
+    "id": "keyword-a24205f2325b1dde",
+    "nameEn": "scRNA-seq",
+    "nameZh": "单细胞RNA测序"
+  },
+  {
+    "id": "keyword-f2313bf751b40f19",
+    "nameEn": "SDE inference",
+    "nameZh": "随机微分方程推断"
+  },
+  {
+    "id": "keyword-891b7f592df4a107",
+    "nameEn": "SDE-based generative model",
+    "nameZh": "基于随机微分方程的生成模型"
+  },
+  {
+    "id": "keyword-7eac75d27c3cdb6d",
+    "nameEn": "SDM",
+    "nameZh": "SDM模型"
+  },
+  {
+    "id": "keyword-2419329067823cab",
+    "nameEn": "search",
+    "nameZh": "搜索"
+  },
+  {
+    "id": "keyword-ec78d87cd3f6afac",
+    "nameEn": "Search Space Reduction",
+    "nameZh": "搜索空间缩减"
+  },
+  {
+    "id": "keyword-6bbf1147eaa967dc",
+    "nameEn": "Seasonal-Trend Decomposition",
+    "nameZh": "季节趋势分解"
+  },
+  {
+    "id": "keyword-204f0425538e05e8",
+    "nameEn": "Second Order Methods",
+    "nameZh": "二阶方法"
+  },
+  {
+    "id": "keyword-a105b79141ce80e8",
+    "nameEn": "second-order elliptic equation",
+    "nameZh": "二阶椭圆方程"
+  },
+  {
+    "id": "keyword-538539e28d7a68d8",
+    "nameEn": "Second-order Optimization",
+    "nameZh": "二阶优化"
+  },
+  {
+    "id": "keyword-3990918b22883938",
+    "nameEn": "Security Vulnerability",
+    "nameZh": "安全漏洞"
+  },
+  {
+    "id": "keyword-66030d99f11dda39",
+    "nameEn": "Segment Anything Model",
+    "nameZh": "万物分割模型"
+  },
+  {
+    "id": "keyword-fba586be3b6f140b",
+    "nameEn": "Segmentation",
+    "nameZh": "分割"
+  },
+  {
+    "id": "keyword-b4a3c70798951645",
+    "nameEn": "Segmentation & Transfer",
+    "nameZh": "分割与迁移"
+  },
+  {
+    "id": "keyword-899d76a355fb7381",
+    "nameEn": "Seismic Imaging",
+    "nameZh": "地震成像"
+  },
+  {
+    "id": "keyword-b2b5ce4427ac5a12",
+    "nameEn": "seismology",
+    "nameZh": "地震学"
+  },
+  {
+    "id": "keyword-4b879e9f69bb529b",
+    "nameEn": "seizure",
+    "nameZh": "癫痫发作"
+  },
+  {
+    "id": "keyword-bcffa06485067a96",
+    "nameEn": "seizure detection",
+    "nameZh": "癫痫发作检测"
+  },
+  {
+    "id": "keyword-89fd34e33f56f9c8",
+    "nameEn": "seizure prediction",
+    "nameZh": "癫痫发作预测"
+  },
+  {
+    "id": "keyword-c9f6b02c2f3f0c8e",
+    "nameEn": "Selection bias",
+    "nameZh": "选择偏差"
+  },
+  {
+    "id": "keyword-5509c57e278ae2bf",
+    "nameEn": "selectivity",
+    "nameZh": "选择性"
+  },
+  {
+    "id": "keyword-55bbc5b877297117",
+    "nameEn": "self supervised learning",
+    "nameZh": "自监督学习"
+  },
+  {
+    "id": "keyword-e1f7b1ad8f8e1032",
+    "nameEn": "self-adjoint positive definite operator",
+    "nameZh": "自伴正定算子"
+  },
+  {
+    "id": "keyword-f3fe58e7decbd8b3",
+    "nameEn": "self-attention",
+    "nameZh": "自注意力"
+  },
+  {
+    "id": "keyword-0c995dbeff6241cf",
+    "nameEn": "Self-driving laboratories",
+    "nameZh": "自动驾驶实验室"
+  },
+  {
+    "id": "keyword-80d18188a88c8e2e",
+    "nameEn": "self-explaining models",
+    "nameZh": "自解释模型"
+  },
+  {
+    "id": "keyword-0cf12b6926455807",
+    "nameEn": "self-imitation learning",
+    "nameZh": "自模仿学习"
+  },
+  {
+    "id": "keyword-c177be1c2972ed75",
+    "nameEn": "self-organization",
+    "nameZh": "自组织"
+  },
+  {
+    "id": "keyword-4fcb21e48367b445",
+    "nameEn": "self-organizing maps",
+    "nameZh": "自组织映射"
+  },
+  {
+    "id": "keyword-2518eedd2d7f07a7",
+    "nameEn": "Self-paced learning",
+    "nameZh": "自步学习"
+  },
+  {
+    "id": "keyword-244aacf13da28879",
+    "nameEn": "self-play",
+    "nameZh": "自我博弈"
+  },
+  {
+    "id": "keyword-ef3956e0939aff00",
+    "nameEn": "Self-supervised",
+    "nameZh": "自监督"
+  },
+  {
+    "id": "keyword-0daaa3fddf352106",
+    "nameEn": "Self-supervised Denoising",
+    "nameZh": "自监督去噪"
+  },
+  {
+    "id": "keyword-0219bae2bc7be519",
+    "nameEn": "Self-supervised diffusion model",
+    "nameZh": "自监督扩散模型"
+  },
+  {
+    "id": "keyword-229a67bbe303b828",
+    "nameEn": "Self-supervised MRI denoising",
+    "nameZh": "自监督MRI去噪"
+  },
+  {
+    "id": "keyword-f8ba9536320b5e52",
+    "nameEn": "Self-Supervised Pre-training",
+    "nameZh": "自监督预训练"
+  },
+  {
+    "id": "keyword-dfc9e292065a492b",
+    "nameEn": "self-supervision",
+    "nameZh": "自监督"
+  },
+  {
+    "id": "keyword-f40b6a1b1ff8d267",
+    "nameEn": "Semantic Decomposition",
+    "nameZh": "语义分解"
+  },
+  {
+    "id": "keyword-75485f489ee96d86",
+    "nameEn": "semantic loss",
+    "nameZh": "语义损失"
+  },
+  {
+    "id": "keyword-e49dd187558fbf73",
+    "nameEn": "Semantic parsing",
+    "nameZh": "语义解析"
+  },
+  {
+    "id": "keyword-dde9d50a43ccc901",
+    "nameEn": "semantic segmentation",
+    "nameZh": "语义分割"
+  },
+  {
+    "id": "keyword-d9a6ba56e5a050a7",
+    "nameEn": "semantic selectivity",
+    "nameZh": "语义选择性"
+  },
+  {
+    "id": "keyword-bed6da73a7e78409",
+    "nameEn": "semantic unmixing",
+    "nameZh": "语义解混"
+  },
+  {
+    "id": "keyword-7214300a7efdbc0c",
+    "nameEn": "sEMG",
+    "nameZh": "表面肌电图"
+  },
+  {
+    "id": "keyword-d3566f0465852d64",
+    "nameEn": "Semi-supervised Learning",
+    "nameZh": "半监督学习"
+  },
+  {
+    "id": "keyword-c7b1549703b6d41f",
+    "nameEn": "Semi-supervised regression",
+    "nameZh": "半监督回归"
+  },
+  {
+    "id": "keyword-f892e1158c2c5126",
+    "nameEn": "semialgebraic functions",
+    "nameZh": "半代数函数"
+  },
+  {
+    "id": "keyword-0ebaa23be1cbb259",
+    "nameEn": "semidefinite programming",
+    "nameZh": "半正定规划"
+  },
+  {
+    "id": "keyword-b16f03706f46218e",
+    "nameEn": "semismooth Newton methods",
+    "nameZh": "半光滑牛顿法"
+  },
+  {
+    "id": "keyword-eff8227b3984c42a",
+    "nameEn": "Sensitivity Analysis",
+    "nameZh": "敏感性分析"
+  },
+  {
+    "id": "keyword-c1867789175e26cb",
+    "nameEn": "sensitivity and stability",
+    "nameZh": "敏感性与稳定性"
+  },
+  {
+    "id": "keyword-1ce8d8a4eb4b8724",
+    "nameEn": "sensor placement",
+    "nameZh": "传感器布设"
+  },
+  {
+    "id": "keyword-e22dfb01a00b99a1",
+    "nameEn": "Sensors",
+    "nameZh": "传感器"
+  },
+  {
+    "id": "keyword-4eaa76dc1fa304ee",
+    "nameEn": "Sensory Coding",
+    "nameZh": "感觉编码"
+  },
+  {
+    "id": "keyword-860f8f75a1daae0b",
+    "nameEn": "Sensory stimuli",
+    "nameZh": "感觉刺激"
+  },
+  {
+    "id": "keyword-597fc2f5819461c6",
+    "nameEn": "sensory-motor integration",
+    "nameZh": "感觉运动整合"
+  },
+  {
+    "id": "keyword-2b7847b7b705781d",
+    "nameEn": "sentinel",
+    "nameZh": "哨兵卫星"
+  },
+  {
+    "id": "keyword-064a448bb9b3b04f",
+    "nameEn": "Separable learning.",
+    "nameZh": "可分离学习"
+  },
+  {
+    "id": "keyword-bf37c7c208717d6d",
+    "nameEn": "sequence",
+    "nameZh": "序列"
+  },
+  {
+    "id": "keyword-18ccd13a844c665e",
+    "nameEn": "Sequence Data",
+    "nameZh": "序列数据"
+  },
+  {
+    "id": "keyword-1285bea319454b2d",
+    "nameEn": "Sequence Labelling",
+    "nameZh": "序列标注"
+  },
+  {
+    "id": "keyword-6ab117065f3927ef",
+    "nameEn": "Sequence Learning",
+    "nameZh": "序列学习"
+  },
+  {
+    "id": "keyword-e073a0b5a72b0067",
+    "nameEn": "Sequence Modeling",
+    "nameZh": "序列建模"
+  },
+  {
+    "id": "keyword-711292d73bb96edc",
+    "nameEn": "sequence modelling",
+    "nameZh": "序列建模"
+  },
+  {
+    "id": "keyword-7fd665cfa4d7a2ba",
+    "nameEn": "sequence optimize",
+    "nameZh": "序列优化"
+  },
+  {
+    "id": "keyword-691dbbe5ba7ff289",
+    "nameEn": "sequence to sequence",
+    "nameZh": "序列到序列"
+  },
+  {
+    "id": "keyword-33ac9e69654b23cc",
+    "nameEn": "sequential data",
+    "nameZh": "序列数据"
+  },
+  {
+    "id": "keyword-445006e9223376ed",
+    "nameEn": "sequential decision making",
+    "nameZh": "序列决策"
+  },
+  {
+    "id": "keyword-eb4e5d2fe8f8b689",
+    "nameEn": "sequential decoding",
+    "nameZh": "序列解码"
+  },
+  {
+    "id": "keyword-1bf2f0bebac366d2",
+    "nameEn": "sequential error control",
+    "nameZh": "序列错误控制"
+  },
+  {
+    "id": "keyword-f05423f9550ce1f8",
+    "nameEn": "sequential fat-shattering dimension",
+    "nameZh": "序列fat-shattering维数"
+  },
+  {
+    "id": "keyword-c03dc234b05f2e23",
+    "nameEn": "Sequential Modeling",
+    "nameZh": "序列建模"
+  },
+  {
+    "id": "keyword-69aee80f8f9b761a",
+    "nameEn": "Sequential Monte Carlo",
+    "nameZh": "序贯蒙特卡洛"
+  },
+  {
+    "id": "keyword-ff64c8f9953f511c",
+    "nameEn": "Sequential training",
+    "nameZh": "顺序训练"
+  },
+  {
+    "id": "keyword-77a9b7f0fd9747d6",
+    "nameEn": "serial dependence",
+    "nameZh": "序列依赖"
+  },
+  {
+    "id": "keyword-6ee0eb490ff83210",
+    "nameEn": "set",
+    "nameZh": "集合"
+  },
+  {
+    "id": "keyword-38087e7a3e21aa25",
+    "nameEn": "Set Model",
+    "nameZh": "集合模型"
+  },
+  {
+    "id": "keyword-33d7fc2432c8efca",
+    "nameEn": "set representations",
+    "nameZh": "集合表示"
+  },
+  {
+    "id": "keyword-6163404172488ffa",
+    "nameEn": "Shape analysis",
+    "nameZh": "形状分析"
+  },
+  {
+    "id": "keyword-5a7649b57345f425",
+    "nameEn": "shape descriptors",
+    "nameZh": "形状描述符"
+  },
+  {
+    "id": "keyword-8c0e046c0cd222f7",
+    "nameEn": "shape metrics",
+    "nameZh": "形状度量"
+  },
+  {
+    "id": "keyword-14b8b2196b12f5f1",
+    "nameEn": "shape quantification",
+    "nameZh": "形状量化"
+  },
+  {
+    "id": "keyword-9290245101ca4b16",
+    "nameEn": "shape reconstruction",
+    "nameZh": "形状重建"
+  },
+  {
+    "id": "keyword-542667b2abe0b190",
+    "nameEn": "Shape Recovery and Camera Geometry",
+    "nameZh": "形状恢复与相机几何"
+  },
+  {
+    "id": "keyword-9adb44ae6273cc6b",
+    "nameEn": "Shapley Interactions",
+    "nameZh": "Shapley交互"
+  },
+  {
+    "id": "keyword-1928695555a3d786",
+    "nameEn": "Shapley values",
+    "nameZh": "Shapley值"
+  },
+  {
+    "id": "keyword-9f74cd40bd15ccaf",
+    "nameEn": "Shared Memory Pool",
+    "nameZh": "共享内存池"
+  },
+  {
+    "id": "keyword-ea567d14a3c7e7cc",
+    "nameEn": "sheaf neural network",
+    "nameZh": "层神经网络"
+  },
+  {
+    "id": "keyword-891828438493848f",
+    "nameEn": "Short Term Enhanced Transformer",
+    "nameZh": "短期增强Transformer"
+  },
+  {
+    "id": "keyword-f45dedf29928ac8a",
+    "nameEn": "short-term plasticity",
+    "nameZh": "短时可塑性"
+  },
+  {
+    "id": "keyword-fd2bae45d8dbbee4",
+    "nameEn": "sieve estimation",
+    "nameZh": "筛估计"
+  },
+  {
+    "id": "keyword-6a47fcb7672e3780",
+    "nameEn": "Signal Classification",
+    "nameZh": "信号分类"
+  },
+  {
+    "id": "keyword-25347459a2d1c598",
+    "nameEn": "signal processing",
+    "nameZh": "信号处理"
+  },
+  {
+    "id": "keyword-fa68fba170d959dd",
+    "nameEn": "Signal propagation",
+    "nameZh": "信号传播"
+  },
+  {
+    "id": "keyword-705e54f7736945df",
+    "nameEn": "Signal reconstruction",
+    "nameZh": "信号重建"
+  },
+  {
+    "id": "keyword-cdee99eb822c6f32",
+    "nameEn": "signature kernel",
+    "nameZh": "路径特征核"
+  },
+  {
+    "id": "keyword-e2979d5fc0f12dd7",
+    "nameEn": "sim2real",
+    "nameZh": "仿真到现实"
+  },
+  {
+    "id": "keyword-1a51bcdf0f070e53",
+    "nameEn": "Similarity Judgments",
+    "nameZh": "相似性判断"
+  },
+  {
+    "id": "keyword-a91a6875a67c70d3",
+    "nameEn": "similarity measures",
+    "nameZh": "相似性度量"
+  },
+  {
+    "id": "keyword-ed547f4753d49a4a",
+    "nameEn": "Similarity-Aware Evaluation",
+    "nameZh": "相似性感知评估"
+  },
+  {
+    "id": "keyword-4ae625539c30aca9",
+    "nameEn": "simple paths",
+    "nameZh": "简单路径"
+  },
+  {
+    "id": "keyword-e05165a928cc97df",
+    "nameEn": "Simplicial Neural Networks",
+    "nameZh": "单纯形神经网络"
+  },
+  {
+    "id": "keyword-32e4bc02a7ccf34d",
+    "nameEn": "Simulation",
+    "nameZh": "模拟"
+  },
+  {
+    "id": "keyword-cf9922e391240e63",
+    "nameEn": "Simulation-based Inference",
+    "nameZh": "基于模拟的推断"
+  },
+  {
+    "id": "keyword-22c4d510a8657dd4",
+    "nameEn": "Simulation-Free Methods",
+    "nameZh": "无仿真方法"
+  },
+  {
+    "id": "keyword-43e6499e5300f818",
+    "nameEn": "Single Cell",
+    "nameZh": "单细胞"
+  },
+  {
+    "id": "keyword-0def36b4a4bbc18b",
+    "nameEn": "Single molecule force spectroscopy",
+    "nameZh": "单分子力谱"
+  },
+  {
+    "id": "keyword-bba1fa483c9a17a9",
+    "nameEn": "single neuron",
+    "nameZh": "单神经元"
+  },
+  {
+    "id": "keyword-d93a144b4aa1a9bd",
+    "nameEn": "Single-cell biology",
+    "nameZh": "单细胞生物学"
+  },
+  {
+    "id": "keyword-c666e0bcc9586caf",
+    "nameEn": "Single-Cell Data",
+    "nameZh": "单细胞数据"
+  },
+  {
+    "id": "keyword-0ee7745392564b53",
+    "nameEn": "Single-cell omics",
+    "nameZh": "单细胞组学"
+  },
+  {
+    "id": "keyword-f91836eb4c871db4",
+    "nameEn": "Single-cell RNA sequencing",
+    "nameZh": "单细胞RNA测序"
+  },
+  {
+    "id": "keyword-557b47e499e7d13a",
+    "nameEn": "Single-cell Transcriptomics",
+    "nameZh": "单细胞转录组学"
+  },
+  {
+    "id": "keyword-b9afcb2d7a8fbe88",
+    "nameEn": "singular value decomposition",
+    "nameZh": "奇异值分解"
+  },
+  {
+    "id": "keyword-cc616b6f228cf803",
+    "nameEn": "SINR",
+    "nameZh": "信干噪比"
+  },
+  {
+    "id": "keyword-ba3e3aad2b0afe95",
+    "nameEn": "SIS models",
+    "nameZh": "易感-感染-易感模型"
+  },
+  {
+    "id": "keyword-85accab6b716d915",
+    "nameEn": "sketch-and-project",
+    "nameZh": "草图投影法"
+  },
+  {
+    "id": "keyword-73aa2020b0da18d7",
+    "nameEn": "Sketching",
+    "nameZh": "草图化"
+  },
+  {
+    "id": "keyword-4591cabfcba3f3d8",
+    "nameEn": "Sleep staging",
+    "nameZh": "睡眠分期"
+  },
+  {
+    "id": "keyword-ceb73a3e53d116d2",
+    "nameEn": "small molecule",
+    "nameZh": "小分子"
+  },
+  {
+    "id": "keyword-3e279019b9e81c63",
+    "nameEn": "Small molecules",
+    "nameZh": "小分子"
+  },
+  {
+    "id": "keyword-6f166e778d3e08c0",
+    "nameEn": "SMC",
+    "nameZh": "序贯蒙特卡洛"
+  },
+  {
+    "id": "keyword-65083d8b183b313c",
+    "nameEn": "SMILES",
+    "nameZh": "SMILES分子表示"
+  },
+  {
+    "id": "keyword-ba24e0b47fcc97fb",
+    "nameEn": "SMILES Language Model",
+    "nameZh": "SMILES语言模型"
+  },
+  {
+    "id": "keyword-f7635bf3f0efe47d",
+    "nameEn": "SMILES Pre-training Model",
+    "nameZh": "SMILES预训练模型"
+  },
+  {
+    "id": "keyword-c1dfb3ef227b75e7",
+    "nameEn": "smooth nonconvex optimization",
+    "nameZh": "光滑非凸优化"
+  },
+  {
+    "id": "keyword-3a4c363978508790",
+    "nameEn": "smoothed analysis",
+    "nameZh": "平滑分析"
+  },
+  {
+    "id": "keyword-e7dee72668965386",
+    "nameEn": "Snapshot Data",
+    "nameZh": "快照数据"
+  },
+  {
+    "id": "keyword-4caddd2f9f5d49eb",
+    "nameEn": "SO(3)",
+    "nameZh": "三维旋转群SO(3)"
+  },
+  {
+    "id": "keyword-9de41df9305bafb4",
+    "nameEn": "SO(3) invariance",
+    "nameZh": "SO(3)不变性"
+  },
+  {
+    "id": "keyword-281c724be207ad79",
+    "nameEn": "SO(3)-equivariant representation learning",
+    "nameZh": "SO(3)等变表示学习"
+  },
+  {
+    "id": "keyword-00f1fde8c2dd30b5",
+    "nameEn": "Social behavior",
+    "nameZh": "社会行为"
+  },
+  {
+    "id": "keyword-1c134f5d32ca8641",
+    "nameEn": "social perception",
+    "nameZh": "社会感知"
+  },
+  {
+    "id": "keyword-75922e4f6fe78cd3",
+    "nameEn": "Soft Swimmer Agents",
+    "nameZh": "软体游泳智能体"
+  },
+  {
+    "id": "keyword-c5d952b19b70d5e0",
+    "nameEn": "Software libraries",
+    "nameZh": "软件库"
+  },
+  {
+    "id": "keyword-8ebdc7a7943b4058",
+    "nameEn": "solar prediction",
+    "nameZh": "太阳预测"
+  },
+  {
+    "id": "keyword-ed0f36a5ef1d3e13",
+    "nameEn": "Somatosensory Cortex",
+    "nameZh": "躯体感觉皮层"
+  },
+  {
+    "id": "keyword-693b81402394d76a",
+    "nameEn": "Source Separation",
+    "nameZh": "源分离"
+  },
+  {
+    "id": "keyword-6ca55aa53104c37c",
+    "nameEn": "source-free adaptation",
+    "nameZh": "无源域自适应"
+  },
+  {
+    "id": "keyword-9a6eef4a82b65757",
+    "nameEn": "space group",
+    "nameZh": "空间群"
+  },
+  {
+    "id": "keyword-f0cb13933eb63eed",
+    "nameEn": "space group symmetry",
+    "nameZh": "空间群对称性"
+  },
+  {
+    "id": "keyword-d7af78c1f4c4a2de",
+    "nameEn": "sparse",
+    "nameZh": "稀疏"
+  },
+  {
+    "id": "keyword-cedbaaf5b234247c",
+    "nameEn": "sparse autoencoder",
+    "nameZh": "稀疏自编码器"
+  },
+  {
+    "id": "keyword-7a76abe235b0f300",
+    "nameEn": "sparse autoencoders",
+    "nameZh": "稀疏自编码器"
+  },
+  {
+    "id": "keyword-31b1acc243f7eb31",
+    "nameEn": "sparse Bayesian generative modeling",
+    "nameZh": "稀疏贝叶斯生成建模"
+  },
+  {
+    "id": "keyword-c1d08845edb23d3d",
+    "nameEn": "sparse coding",
+    "nameZh": "稀疏编码"
+  },
+  {
+    "id": "keyword-46f614079adc9df3",
+    "nameEn": "Sparse CT reconstruction",
+    "nameZh": "稀疏CT重建"
+  },
+  {
+    "id": "keyword-e20c9d5ced9c5653",
+    "nameEn": "sparse data region optimization",
+    "nameZh": "稀疏数据区域优化"
+  },
+  {
+    "id": "keyword-f4e5ecac8ae748da",
+    "nameEn": "sparse decomposition",
+    "nameZh": "稀疏分解"
+  },
+  {
+    "id": "keyword-0fb64269b09928ec",
+    "nameEn": "Sparse Inference",
+    "nameZh": "稀疏推断"
+  },
+  {
+    "id": "keyword-03045b8df771a142",
+    "nameEn": "Sparse Sensing",
+    "nameZh": "稀疏感知"
+  },
+  {
+    "id": "keyword-53d33e062b3c74db",
+    "nameEn": "Sparse Sensor Measurement",
+    "nameZh": "稀疏传感器测量"
+  },
+  {
+    "id": "keyword-0e7c7ed834b52416",
+    "nameEn": "sparse solver",
+    "nameZh": "稀疏求解器"
+  },
+  {
+    "id": "keyword-4c12b69741574e8b",
+    "nameEn": "Sparsification",
+    "nameZh": "稀疏化"
+  },
+  {
+    "id": "keyword-9275c1fac83ff2ca",
+    "nameEn": "sparsity",
+    "nameZh": "稀疏性"
+  },
+  {
+    "id": "keyword-b9e998b692bd6442",
+    "nameEn": "Spatial",
+    "nameZh": "空间"
+  },
+  {
+    "id": "keyword-914a465a0b909b5b",
+    "nameEn": "spatial causal inference",
+    "nameZh": "空间因果推断"
+  },
+  {
+    "id": "keyword-ab4b2f1fdf74c61d",
+    "nameEn": "spatial diffusion",
+    "nameZh": "空间扩散"
+  },
+  {
+    "id": "keyword-f3b10c5dd1561510",
+    "nameEn": "spatial implicit neural representation",
+    "nameZh": "空间隐式神经表示"
+  },
+  {
+    "id": "keyword-7c2e8b541a870f0f",
+    "nameEn": "Spatial Intelligence",
+    "nameZh": "空间智能"
+  },
+  {
+    "id": "keyword-8febb079377b7875",
+    "nameEn": "spatial navigation and planning",
+    "nameZh": "空间导航与规划"
+  },
+  {
+    "id": "keyword-a1e5d0bbbe8cac58",
+    "nameEn": "spatial temporal learning",
+    "nameZh": "时空学习"
+  },
+  {
+    "id": "keyword-17c313848a5e3bd4",
+    "nameEn": "Spatial Transcriptomics",
+    "nameZh": "空间转录组学"
+  },
+  {
+    "id": "keyword-4772ae87f50cbd94",
+    "nameEn": "Spatial-Temporal Correlations",
+    "nameZh": "时空相关性"
+  },
+  {
+    "id": "keyword-f84ae05da7193574",
+    "nameEn": "Spatial-Temporal Position Embedding",
+    "nameZh": "时空位置嵌入"
+  },
+  {
+    "id": "keyword-7fbb3ce44da96946",
+    "nameEn": "Spatial-temporal prediction",
+    "nameZh": "时空预测"
+  },
+  {
+    "id": "keyword-a957140522e01cc4",
+    "nameEn": "spatially disentangled representations",
+    "nameZh": "空间解耦表示"
+  },
+  {
+    "id": "keyword-8156d2f5639c54c5",
+    "nameEn": "Spatially Resolved Transcriptomics",
+    "nameZh": "空间分辨转录组学"
+  },
+  {
+    "id": "keyword-8a55cd469f0a6d33",
+    "nameEn": "Spatio-Temporal Analysis",
+    "nameZh": "时空分析"
+  },
+  {
+    "id": "keyword-0e417325278cf2d3",
+    "nameEn": "Spatio-Temporal Data",
+    "nameZh": "时空数据"
+  },
+  {
+    "id": "keyword-5937367022513c9d",
+    "nameEn": "Spatio-Temporal Data Mining",
+    "nameZh": "时空数据挖掘"
+  },
+  {
+    "id": "keyword-e2e83112fcfaad39",
+    "nameEn": "spatio-temporal heterogeneity",
+    "nameZh": "时空异质性"
+  },
+  {
+    "id": "keyword-734f85170f7bfc16",
+    "nameEn": "spatio-temporal modeling",
+    "nameZh": "时空建模"
+  },
+  {
+    "id": "keyword-572a47b3060d4949",
+    "nameEn": "spatio-temporal modelling",
+    "nameZh": "时空建模"
+  },
+  {
+    "id": "keyword-74d2b950f9cadc10",
+    "nameEn": "Spatio-Temporal Prediction",
+    "nameZh": "时空预测"
+  },
+  {
+    "id": "keyword-16759fe0f86c3dc4",
+    "nameEn": "spatiotemporal",
+    "nameZh": "时空"
+  },
+  {
+    "id": "keyword-08892273ce818a74",
+    "nameEn": "spatiotemporal causal inference",
+    "nameZh": "时空因果推断"
+  },
+  {
+    "id": "keyword-18e8aa360f8737fd",
+    "nameEn": "spatiotemporal dynamics",
+    "nameZh": "时空动力学"
+  },
+  {
+    "id": "keyword-b7b81c4f0216e0c6",
+    "nameEn": "spatiotemporal forecasting",
+    "nameZh": "时空预测"
+  },
+  {
+    "id": "keyword-fefe42bacf32c52e",
+    "nameEn": "Spatiotemporal Inference",
+    "nameZh": "时空推断"
+  },
+  {
+    "id": "keyword-c2fc168ed7647feb",
+    "nameEn": "Spatiotemporal Learning",
+    "nameZh": "时空学习"
+  },
+  {
+    "id": "keyword-5989a41c6778f758",
+    "nameEn": "Spatiotemporal PDEs",
+    "nameZh": "时空偏微分方程"
+  },
+  {
+    "id": "keyword-6029f786b5bddd8c",
+    "nameEn": "Spatiotemporal prediction",
+    "nameZh": "时空预测"
+  },
+  {
+    "id": "keyword-0cfe966830e72abe",
+    "nameEn": "SPD manifolds",
+    "nameZh": "对称正定矩阵流形"
+  },
+  {
+    "id": "keyword-ae0bc2313aaf833a",
+    "nameEn": "species distribution modeling",
+    "nameZh": "物种分布建模"
+  },
+  {
+    "id": "keyword-5d28656c949a800b",
+    "nameEn": "species range modelling",
+    "nameZh": "物种分布范围建模"
+  },
+  {
+    "id": "keyword-f08c0d325d85618a",
+    "nameEn": "Spectral Analysis",
+    "nameZh": "谱分析"
+  },
+  {
+    "id": "keyword-64ca17ec979be0dc",
+    "nameEn": "Spectral Bias",
+    "nameZh": "谱偏差"
+  },
+  {
+    "id": "keyword-96f5cb20431b6adb",
+    "nameEn": "spectral clustering",
+    "nameZh": "谱聚类"
+  },
+  {
+    "id": "keyword-e61720dc58a926f7",
+    "nameEn": "spectral decomposition",
+    "nameZh": "谱分解"
+  },
+  {
+    "id": "keyword-b822e0a80e9bec4b",
+    "nameEn": "spectral methods",
+    "nameZh": "谱方法"
+  },
+  {
+    "id": "keyword-d20a1cecdf299cf9",
+    "nameEn": "Spectral radius minimization",
+    "nameZh": "谱半径最小化"
+  },
+  {
+    "id": "keyword-381e69a5af60ddf8",
+    "nameEn": "Spectral Reconstruction",
+    "nameZh": "光谱重建"
+  },
+  {
+    "id": "keyword-fb98e11c835bfea2",
+    "nameEn": "Spectral Theory",
+    "nameZh": "谱理论"
+  },
+  {
+    "id": "keyword-79eaa52f46f62294",
+    "nameEn": "speculative decoding",
+    "nameZh": "推测解码"
+  },
+  {
+    "id": "keyword-05fb617ad543807c",
+    "nameEn": "speech",
+    "nameZh": "语音"
+  },
+  {
+    "id": "keyword-e070194b36b99ca2",
+    "nameEn": "Speech Decoding",
+    "nameZh": "语音解码"
+  },
+  {
+    "id": "keyword-2b1d1a38ea283b2f",
+    "nameEn": "Speech Models",
+    "nameZh": "语音模型"
+  },
+  {
+    "id": "keyword-bab558816a1e8455",
+    "nameEn": "Speech Neuroprostheses",
+    "nameZh": "语音神经假体"
+  },
+  {
+    "id": "keyword-d74bfbb10ddeedd8",
+    "nameEn": "Speech Recognition",
+    "nameZh": "语音识别"
+  },
+  {
+    "id": "keyword-6d9875b0df86d9b3",
+    "nameEn": "Sperm Whale Communication",
+    "nameZh": "抹香鲸交流"
+  },
+  {
+    "id": "keyword-0f58b78bc54e0c3e",
+    "nameEn": "sphere",
+    "nameZh": "球面"
+  },
+  {
+    "id": "keyword-a22b495178223841",
+    "nameEn": "Spherical Data Analysis",
+    "nameZh": "球面数据分析"
+  },
+  {
+    "id": "keyword-a2e4c12084d9b533",
+    "nameEn": "spherical harmonics",
+    "nameZh": "球谐函数"
+  },
+  {
+    "id": "keyword-c766b2f1ccfc5354",
+    "nameEn": "spherical signal processing",
+    "nameZh": "球面信号处理"
+  },
+  {
+    "id": "keyword-805a0b0d34258a7d",
+    "nameEn": "Spherical Signals",
+    "nameZh": "球面信号"
+  },
+  {
+    "id": "keyword-c98d1d033285904a",
+    "nameEn": "spike frequency adaptation",
+    "nameZh": "脉冲频率适应"
+  },
+  {
+    "id": "keyword-5442fff3edde7f19",
+    "nameEn": "Spike Sorting",
+    "nameZh": "脉冲分类"
+  },
+  {
+    "id": "keyword-bd4879922a9d236f",
+    "nameEn": "Spike-timing-dependent plasticity",
+    "nameZh": "脉冲时序依赖可塑性"
+  },
+  {
+    "id": "keyword-1fc4a6cab4164344",
+    "nameEn": "Spiking Mechanisms",
+    "nameZh": "脉冲机制"
+  },
+  {
+    "id": "keyword-24c8ce929b521cf8",
+    "nameEn": "Spiking networks",
+    "nameZh": "脉冲网络"
+  },
+  {
+    "id": "keyword-3b75cb9520e3d5e8",
+    "nameEn": "Spiking Neural Network",
+    "nameZh": "脉冲神经网络"
+  },
+  {
+    "id": "keyword-8ab8e21dc7a82ec8",
+    "nameEn": "Spiking Neural Networks",
+    "nameZh": "脉冲神经网络"
+  },
+  {
+    "id": "keyword-dc5a2e46e9ef93ec",
+    "nameEn": "SSL",
+    "nameZh": "自监督学习"
+  },
+  {
+    "id": "keyword-b1e79532d5b97c77",
+    "nameEn": "Stability",
+    "nameZh": "稳定性"
+  },
+  {
+    "id": "keyword-e5c38a7f9b51e7d5",
+    "nameEn": "Stable Diffusion",
+    "nameZh": "稳定扩散模型"
+  },
+  {
+    "id": "keyword-80d86e5d3118c11a",
+    "nameEn": "Standard benchmark datasets",
+    "nameZh": "标准基准数据集"
+  },
+  {
+    "id": "keyword-21dee43e0154795b",
+    "nameEn": "State Estimation",
+    "nameZh": "状态估计"
+  },
+  {
+    "id": "keyword-bbf4fd087e117937",
+    "nameEn": "State Space Model",
+    "nameZh": "状态空间模型"
+  },
+  {
+    "id": "keyword-fa4d6986d2cd9a45",
+    "nameEn": "State Space Models",
+    "nameZh": "状态空间模型"
+  },
+  {
+    "id": "keyword-ca0a36939caa71c6",
+    "nameEn": "Statistical Inference",
+    "nameZh": "统计推断"
+  },
+  {
+    "id": "keyword-cb81d9a58d3d7ec3",
+    "nameEn": "statistical learning theory",
+    "nameZh": "统计学习理论"
+  },
+  {
+    "id": "keyword-66af68f892c1b9b2",
+    "nameEn": "statistical manifolds",
+    "nameZh": "统计流形"
+  },
+  {
+    "id": "keyword-28b9bf09e9811bf5",
+    "nameEn": "Statistical Mechanics",
+    "nameZh": "统计力学"
+  },
+  {
+    "id": "keyword-65e29723190d3506",
+    "nameEn": "Statistical Physics",
+    "nameZh": "统计物理"
+  },
+  {
+    "id": "keyword-49d4843163a72a45",
+    "nameEn": "statistics",
+    "nameZh": "统计学"
+  },
+  {
+    "id": "keyword-01f542f9e3cd2bc3",
+    "nameEn": "Steering",
+    "nameZh": "引导"
+  },
+  {
+    "id": "keyword-b191ab86f37f3cfa",
+    "nameEn": "Stiefel manifold",
+    "nameZh": "Stiefel流形"
+  },
+  {
+    "id": "keyword-3538899bb011ae4c",
+    "nameEn": "stimulus-independent variability",
+    "nameZh": "刺激无关变异"
+  },
+  {
+    "id": "keyword-c73dca5ee1243c48",
+    "nameEn": "stochastic differential equation",
+    "nameZh": "随机微分方程"
+  },
+  {
+    "id": "keyword-2333ab5856671b1f",
+    "nameEn": "Stochastic Differential Equations",
+    "nameZh": "随机微分方程"
+  },
+  {
+    "id": "keyword-4207d1100f0aa2f9",
+    "nameEn": "Stochastic Dynamic System",
+    "nameZh": "随机动力系统"
+  },
+  {
+    "id": "keyword-256b5f61c2865a57",
+    "nameEn": "stochastic dynamics",
+    "nameZh": "随机动力学"
+  },
+  {
+    "id": "keyword-304917dbd0e448ff",
+    "nameEn": "Stochastic Flow Matching",
+    "nameZh": "随机流匹配"
+  },
+  {
+    "id": "keyword-f928c5927973a978",
+    "nameEn": "stochastic gradient descent",
+    "nameZh": "随机梯度下降"
+  },
+  {
+    "id": "keyword-0a8ea0069f696eb2",
+    "nameEn": "stochastic Hopfield network",
+    "nameZh": "随机Hopfield网络"
+  },
+  {
+    "id": "keyword-c6d6dab41bcd7fac",
+    "nameEn": "stochastic interpolant",
+    "nameZh": "随机插值"
+  },
+  {
+    "id": "keyword-6b4f95bae684a38a",
+    "nameEn": "Stochastic Interpolants",
+    "nameZh": "随机插值"
+  },
+  {
+    "id": "keyword-aee907006b4ea7f0",
+    "nameEn": "Stochastic Neural Network",
+    "nameZh": "随机神经网络"
+  },
+  {
+    "id": "keyword-4c81e1020c0c860f",
+    "nameEn": "Stochastic Optimal Control",
+    "nameZh": "随机最优控制"
+  },
+  {
+    "id": "keyword-0476059ca0732ff2",
+    "nameEn": "stochastic optimization",
+    "nameZh": "随机优化"
+  },
+  {
+    "id": "keyword-269bcbd27d378dd3",
+    "nameEn": "stochastic poisson surface reconstruction",
+    "nameZh": "随机泊松曲面重建"
+  },
+  {
+    "id": "keyword-30a1f2ba26e41785",
+    "nameEn": "stochastic process",
+    "nameZh": "随机过程"
+  },
+  {
+    "id": "keyword-466d3dd0b4edfd26",
+    "nameEn": "stochastic processes",
+    "nameZh": "随机过程"
+  },
+  {
+    "id": "keyword-b70efa7655ab626e",
+    "nameEn": "Stochastic Resonance",
+    "nameZh": "随机共振"
+  },
+  {
+    "id": "keyword-ebf17cb09729d4e0",
+    "nameEn": "streaming algorithm",
+    "nameZh": "流式算法"
+  },
+  {
+    "id": "keyword-caaaee9dea003573",
+    "nameEn": "Streaming dynamical systems modeling",
+    "nameZh": "流式动力系统建模"
+  },
+  {
+    "id": "keyword-2b274e0418b9fdac",
+    "nameEn": "structural biology",
+    "nameZh": "结构生物学"
+  },
+  {
+    "id": "keyword-d2b5bb8415213a13",
+    "nameEn": "structural embeddings",
+    "nameZh": "结构嵌入"
+  },
+  {
+    "id": "keyword-858a4cdd80523cdf",
+    "nameEn": "structural encoding",
+    "nameZh": "结构编码"
+  },
+  {
+    "id": "keyword-77fc4eb5508901e5",
+    "nameEn": "Structural Encodings",
+    "nameZh": "结构编码"
+  },
+  {
+    "id": "keyword-785e38f23b061920",
+    "nameEn": "Structural Inductive Biases",
+    "nameZh": "结构归纳偏置"
+  },
+  {
+    "id": "keyword-055e10946cff158a",
+    "nameEn": "Structural Inference",
+    "nameZh": "结构推断"
+  },
+  {
+    "id": "keyword-eeb58f0c87e6b3fa",
+    "nameEn": "structural optimization",
+    "nameZh": "结构优化"
+  },
+  {
+    "id": "keyword-d3b83fd0c7e6edb6",
+    "nameEn": "Structural Similarity",
+    "nameZh": "结构相似性"
+  },
+  {
+    "id": "keyword-520cdb563bf80b19",
+    "nameEn": "structure",
+    "nameZh": "结构"
+  },
+  {
+    "id": "keyword-b2b703d59aa8c96d",
+    "nameEn": "Structure Alignments",
+    "nameZh": "结构比对"
+  },
+  {
+    "id": "keyword-a790007179982380",
+    "nameEn": "Structure Based Drug Discovery",
+    "nameZh": "基于结构的药物发现"
+  },
+  {
+    "id": "keyword-6cf352e370ec44e2",
+    "nameEn": "structure elucidation",
+    "nameZh": "结构解析"
+  },
+  {
+    "id": "keyword-e11bc963a678d03e",
+    "nameEn": "Structure Invariance",
+    "nameZh": "结构不变性"
+  },
+  {
+    "id": "keyword-06f27ae4ca4f2b1f",
+    "nameEn": "Structure learning",
+    "nameZh": "结构学习"
+  },
+  {
+    "id": "keyword-1c13bf92cd5f0604",
+    "nameEn": "Structure Prediction",
+    "nameZh": "结构预测"
+  },
+  {
+    "id": "keyword-fe973fa4202093e9",
+    "nameEn": "structure relaxation",
+    "nameZh": "结构弛豫"
+  },
+  {
+    "id": "keyword-a9a743bb139eefba",
+    "nameEn": "structure tokenization",
+    "nameZh": "结构词元化"
+  },
+  {
+    "id": "keyword-c9758383b1d0af34",
+    "nameEn": "structure-aware architectures",
+    "nameZh": "结构感知架构"
+  },
+  {
+    "id": "keyword-a457b6424fcabc3a",
+    "nameEn": "Structure-Based Drug Design",
+    "nameZh": "基于结构的药物设计"
+  },
+  {
+    "id": "keyword-a1fa197a0e575d15",
+    "nameEn": "structure-based molecule optimization",
+    "nameZh": "基于结构的分子优化"
+  },
+  {
+    "id": "keyword-7cf355c5ad0b4272",
+    "nameEn": "structure-function mapping",
+    "nameZh": "结构与功能映射"
+  },
+  {
+    "id": "keyword-841d84bc8f1dcd46",
+    "nameEn": "Structured Fusion",
+    "nameZh": "结构化融合"
+  },
+  {
+    "id": "keyword-e870dc3d194a1bd3",
+    "nameEn": "structured priors",
+    "nameZh": "结构化先验"
+  },
+  {
+    "id": "keyword-00ee03454825b57b",
+    "nameEn": "structured representation learning",
+    "nameZh": "结构化表示学习"
+  },
+  {
+    "id": "keyword-36e2f9f9e01e5a69",
+    "nameEn": "Structured Tokenization",
+    "nameZh": "结构化词元化"
+  },
+  {
+    "id": "keyword-7837c85076756824",
+    "nameEn": "Stucture-Based Drug Design",
+    "nameZh": "基于结构的药物设计"
+  },
+  {
+    "id": "keyword-01d20675119ca01a",
+    "nameEn": "Subgraph Matching",
+    "nameZh": "子图匹配"
+  },
+  {
+    "id": "keyword-649853d2d09c6053",
+    "nameEn": "Sublinear methods",
+    "nameZh": "次线性方法"
+  },
+  {
+    "id": "keyword-5fdcc23b156b8245",
+    "nameEn": "substrate specificity",
+    "nameZh": "底物特异性"
+  },
+  {
+    "id": "keyword-54740153b85d2161",
+    "nameEn": "Substructure Extraction",
+    "nameZh": "子结构提取"
+  },
+  {
+    "id": "keyword-92a578cf38511532",
+    "nameEn": "Substructures",
+    "nameZh": "子结构"
+  },
+  {
+    "id": "keyword-7571bccb5b32fcb2",
+    "nameEn": "Super-resolution",
+    "nameZh": "超分辨率"
+  },
+  {
+    "id": "keyword-f2cb73a7b4118204",
+    "nameEn": "Superposition",
+    "nameZh": "叠加"
+  },
+  {
+    "id": "keyword-9ad849dcff7b5dc9",
+    "nameEn": "Supervised Fine-tuning",
+    "nameZh": "监督微调"
+  },
+  {
+    "id": "keyword-cbebbd9b12f9e3eb",
+    "nameEn": "Supervised Learning",
+    "nameZh": "监督学习"
+  },
+  {
+    "id": "keyword-93298fa9af30c9b8",
+    "nameEn": "Suppressor Variables",
+    "nameZh": "抑制变量"
+  },
+  {
+    "id": "keyword-c9f914030b080943",
+    "nameEn": "surface methods",
+    "nameZh": "曲面方法"
+  },
+  {
+    "id": "keyword-8647fbe9c1491301",
+    "nameEn": "surface-based transformers",
+    "nameZh": "基于曲面的Transformer"
+  },
+  {
+    "id": "keyword-0832c0adf0541814",
+    "nameEn": "surprise",
+    "nameZh": "惊讶度"
+  },
+  {
+    "id": "keyword-8dc7e1ff18ccb788",
+    "nameEn": "Surrogate",
+    "nameZh": "代理模型"
+  },
+  {
+    "id": "keyword-0f7cd341a271558b",
+    "nameEn": "Surrogate Model",
+    "nameZh": "代理模型"
+  },
+  {
+    "id": "keyword-1b7b5d54f82d2eaf",
+    "nameEn": "Surrogate modeling",
+    "nameZh": "代理建模"
+  },
+  {
+    "id": "keyword-968e2875a3d9b0bd",
+    "nameEn": "Surrogate Models",
+    "nameZh": "代理模型"
+  },
+  {
+    "id": "keyword-c2c091944a4e7a0f",
+    "nameEn": "Surrogate Modes",
+    "nameZh": "代理模态"
+  },
+  {
+    "id": "keyword-2e64cce306a6d1ec",
+    "nameEn": "Surrogates",
+    "nameZh": "代理模型"
+  },
+  {
+    "id": "keyword-4fc68036f3493774",
+    "nameEn": "Survival Analysis",
+    "nameZh": "生存分析"
+  },
+  {
+    "id": "keyword-43029a964b518f9c",
+    "nameEn": "Sustainability",
+    "nameZh": "可持续性"
+  },
+  {
+    "id": "keyword-c9ab4ef9cb488c97",
+    "nameEn": "Swimming Simulation Environment",
+    "nameZh": "游泳模拟环境"
+  },
+  {
+    "id": "keyword-ee95cd958f6a42c8",
+    "nameEn": "Symbolic Discovery",
+    "nameZh": "符号发现"
+  },
+  {
+    "id": "keyword-435fe5e67395d6ec",
+    "nameEn": "Symbolic method",
+    "nameZh": "符号方法"
+  },
+  {
+    "id": "keyword-1a9c9b44c66f60bb",
+    "nameEn": "symbolic provers",
+    "nameZh": "符号证明器"
+  },
+  {
+    "id": "keyword-67c2531f1d7b3fda",
+    "nameEn": "Symbolic Reasoning",
+    "nameZh": "符号推理"
+  },
+  {
+    "id": "keyword-ff20931348c5448b",
+    "nameEn": "Symbolic Regression",
+    "nameZh": "符号回归"
+  },
+  {
+    "id": "keyword-004b044137fddebf",
+    "nameEn": "symbolic relationship",
+    "nameZh": "符号关系"
+  },
+  {
+    "id": "keyword-84d12924966f7d63",
+    "nameEn": "symmetric spaces",
+    "nameZh": "对称空间"
+  },
+  {
+    "id": "keyword-abf0f6b22395c9f2",
+    "nameEn": "symmetric tensors",
+    "nameZh": "对称张量"
+  },
+  {
+    "id": "keyword-9844d6b1e0eb8c09",
+    "nameEn": "Symmetries",
+    "nameZh": "对称性"
+  },
+  {
+    "id": "keyword-828256d1b86c30b4",
+    "nameEn": "Symmetrisation",
+    "nameZh": "对称化"
+  },
+  {
+    "id": "keyword-3781049acb7fd5d7",
+    "nameEn": "Symmetry",
+    "nameZh": "对称性"
+  },
+  {
+    "id": "keyword-5e45636b6d3626e3",
+    "nameEn": "symmetry breaking",
+    "nameZh": "对称性破缺"
+  },
+  {
+    "id": "keyword-3c0a0b0a370d4698",
+    "nameEn": "Symmetry Classification",
+    "nameZh": "对称性分类"
+  },
+  {
+    "id": "keyword-5fe8753034b15e50",
+    "nameEn": "Symmetry Discovery",
+    "nameZh": "对称性发现"
+  },
+  {
+    "id": "keyword-26197f5b2afeb71b",
+    "nameEn": "Symmetry Equivariance",
+    "nameZh": "对称等变性"
+  },
+  {
+    "id": "keyword-ba24c06ac85cb83d",
+    "nameEn": "symmetry preservation",
+    "nameZh": "对称性保持"
+  },
+  {
+    "id": "keyword-ac354c9c1fe3da11",
+    "nameEn": "Synaptic homeostasis",
+    "nameZh": "突触稳态"
+  },
+  {
+    "id": "keyword-2d244222e3b1ac50",
+    "nameEn": "Synaptic plasticity",
+    "nameZh": "突触可塑性"
+  },
+  {
+    "id": "keyword-290abd3147a14f4d",
+    "nameEn": "synergy",
+    "nameZh": "协同作用"
+  },
+  {
+    "id": "keyword-e5b793a6fcc1b6d5",
+    "nameEn": "Syntactic alignment",
+    "nameZh": "句法对齐"
+  },
+  {
+    "id": "keyword-59777b320caaaf9a",
+    "nameEn": "Syntactic structure processing",
+    "nameZh": "句法结构处理"
+  },
+  {
+    "id": "keyword-c64c46edee5e1d78",
+    "nameEn": "synthesis planning",
+    "nameZh": "合成规划"
+  },
+  {
+    "id": "keyword-f6012d645f988a8e",
+    "nameEn": "synthesizability",
+    "nameZh": "可合成性"
+  },
+  {
+    "id": "keyword-5531988c5c815cbd",
+    "nameEn": "synthesizable molecular design",
+    "nameZh": "可合成分子设计"
+  },
+  {
+    "id": "keyword-13fc162e2eb9ef54",
+    "nameEn": "Synthetic Data",
+    "nameZh": "合成数据"
+  },
+  {
+    "id": "keyword-252d656ae3225b18",
+    "nameEn": "system dynamics",
+    "nameZh": "系统动力学"
+  },
+  {
+    "id": "keyword-9adfba9743bf3c5d",
+    "nameEn": "system identification",
+    "nameZh": "系统辨识"
+  },
+  {
+    "id": "keyword-9dcb4338686180c7",
+    "nameEn": "System Identifications from Videos",
+    "nameZh": "基于视频的系统辨识"
+  },
+  {
+    "id": "keyword-65ca95c1877839c3",
+    "nameEn": "systems biology",
+    "nameZh": "系统生物学"
+  },
+  {
+    "id": "keyword-4ee028e1154f4055",
+    "nameEn": "systems neuroscience",
+    "nameZh": "系统神经科学"
+  },
+  {
+    "id": "keyword-43ab93d517b1142c",
+    "nameEn": "T-cell Receptor Embeddings",
+    "nameZh": "T细胞受体嵌入"
+  },
+  {
+    "id": "keyword-3b6fb3f653edc293",
+    "nameEn": "tabular data generation",
+    "nameZh": "表格数据生成"
+  },
+  {
+    "id": "keyword-50057e00294c529d",
+    "nameEn": "tabular learning",
+    "nameZh": "表格学习"
+  },
+  {
+    "id": "keyword-6485bc83a628a2d9",
+    "nameEn": "Tactile Perception",
+    "nameZh": "触觉感知"
+  },
+  {
+    "id": "keyword-06220cfe95447912",
+    "nameEn": "Tactile sensors",
+    "nameZh": "触觉传感器"
+  },
+  {
+    "id": "keyword-43eba2443d792929",
+    "nameEn": "Target-Aware Drug Design",
+    "nameZh": "靶点感知药物设计"
+  },
+  {
+    "id": "keyword-184fe77371e840db",
+    "nameEn": "Target-drug complex dynamic modeling",
+    "nameZh": "靶点-药物复合物动力学建模"
+  },
+  {
+    "id": "keyword-ee577c10c1810d80",
+    "nameEn": "target-ligand interaction",
+    "nameZh": "靶点-配体相互作用"
+  },
+  {
+    "id": "keyword-df99071b995e15cb",
+    "nameEn": "Task Automation",
+    "nameZh": "任务自动化"
+  },
+  {
+    "id": "keyword-877fec18c7be4d0a",
+    "nameEn": "Task complexity",
+    "nameZh": "任务复杂度"
+  },
+  {
+    "id": "keyword-a3e5d19c47ff103c",
+    "nameEn": "Taxonomic Classification",
+    "nameZh": "分类学分类"
+  },
+  {
+    "id": "keyword-4a9115003586bdea",
+    "nameEn": "Taylor mode",
+    "nameZh": "泰勒模式"
+  },
+  {
+    "id": "keyword-b8a11568c0c5e84d",
+    "nameEn": "template-guided docking",
+    "nameZh": "模板引导对接"
+  },
+  {
+    "id": "keyword-e4540a7c8404b1be",
+    "nameEn": "Temporal",
+    "nameZh": "时间"
+  },
+  {
+    "id": "keyword-942cc95a0fc13772",
+    "nameEn": "Temporal Difference error",
+    "nameZh": "时序差分误差"
+  },
+  {
+    "id": "keyword-02d63414fe3732c3",
+    "nameEn": "Temporal Difference Learning",
+    "nameZh": "时序差分学习"
+  },
+  {
+    "id": "keyword-a9859690ce504709",
+    "nameEn": "Temporal Graph Representation Learning",
+    "nameZh": "时序图表示学习"
+  },
+  {
+    "id": "keyword-f60a6d51951328c9",
+    "nameEn": "Temporal Neural Networks",
+    "nameZh": "时序神经网络"
+  },
+  {
+    "id": "keyword-6af3fcc93ceace46",
+    "nameEn": "Tensor Decomposition",
+    "nameZh": "张量分解"
+  },
+  {
+    "id": "keyword-d2e6ae660066a8da",
+    "nameEn": "tensor network",
+    "nameZh": "张量网络"
+  },
+  {
+    "id": "keyword-8e4e074aebd7e55f",
+    "nameEn": "Tensor Product",
+    "nameZh": "张量积"
+  },
+  {
+    "id": "keyword-2db4c7beeafa5293",
+    "nameEn": "Test-Time Adaptation",
+    "nameZh": "测试时自适应"
+  },
+  {
+    "id": "keyword-57dea92caf1d2943",
+    "nameEn": "test-time search",
+    "nameZh": "测试时搜索"
+  },
+  {
+    "id": "keyword-e18ea8cd264bf436",
+    "nameEn": "test-time steering",
+    "nameZh": "测试时引导"
+  },
+  {
+    "id": "keyword-cd47e4327549b5f0",
+    "nameEn": "test-time training",
+    "nameZh": "测试时训练"
+  },
+  {
+    "id": "keyword-0eeb376f995bc23f",
+    "nameEn": "text-guided mask",
+    "nameZh": "文本引导掩码"
+  },
+  {
+    "id": "keyword-a8452cf23a235449",
+    "nameEn": "text-image generation",
+    "nameZh": "文本图像生成"
+  },
+  {
+    "id": "keyword-4d59be094cbeb7f8",
+    "nameEn": "Text-to-Image Generation",
+    "nameZh": "文本到图像生成"
+  },
+  {
+    "id": "keyword-cdadd8ddf5337934",
+    "nameEn": "Text2PDE",
+    "nameZh": "文本到偏微分方程"
+  },
+  {
+    "id": "keyword-733d6fec7b1f0d40",
+    "nameEn": "Theorem Discovery",
+    "nameZh": "定理发现"
+  },
+  {
+    "id": "keyword-21a547e699ac7e50",
+    "nameEn": "Theorem Proving",
+    "nameZh": "定理证明"
+  },
+  {
+    "id": "keyword-0769722ae9de7203",
+    "nameEn": "Theoretical Analysis of Generative Model",
+    "nameZh": "生成模型理论分析"
+  },
+  {
+    "id": "keyword-5ef02f215bdea425",
+    "nameEn": "theoretical neuroscience",
+    "nameZh": "理论神经科学"
+  },
+  {
+    "id": "keyword-f4397b4805e00143",
+    "nameEn": "Theory",
+    "nameZh": "理论"
+  },
+  {
+    "id": "keyword-4b04ddf4f9e5a9bd",
+    "nameEn": "theory discovery",
+    "nameZh": "理论发现"
+  },
+  {
+    "id": "keyword-4300fc7ee1bc5673",
+    "nameEn": "Theory of Mind",
+    "nameZh": "心智理论"
+  },
+  {
+    "id": "keyword-033a2864c36feffe",
+    "nameEn": "theory-informed learning",
+    "nameZh": "理论引导学习"
+  },
+  {
+    "id": "keyword-206763e2c1e109d4",
+    "nameEn": "therapeutic peptides",
+    "nameZh": "治疗性肽"
+  },
+  {
+    "id": "keyword-0be32326052b70df",
+    "nameEn": "Thompson sampling",
+    "nameZh": "汤普森采样"
+  },
+  {
+    "id": "keyword-78292ad7aebc8501",
+    "nameEn": "three-dimensional fluid dynamics",
+    "nameZh": "三维流体动力学"
+  },
+  {
+    "id": "keyword-4f691bfe771e557c",
+    "nameEn": "Time Series",
+    "nameZh": "时间序列"
+  },
+  {
+    "id": "keyword-ce6df40b72ca110c",
+    "nameEn": "Time Series Analysis",
+    "nameZh": "时间序列分析"
+  },
+  {
+    "id": "keyword-3dbf6481fd9ba12d",
+    "nameEn": "Time Series Classification",
+    "nameZh": "时间序列分类"
+  },
+  {
+    "id": "keyword-058d494fdcbd20d3",
+    "nameEn": "Time series data",
+    "nameZh": "时间序列数据"
+  },
+  {
+    "id": "keyword-5b08c1d1d6f1f022",
+    "nameEn": "Time Series Forecasting",
+    "nameZh": "时间序列预测"
+  },
+  {
+    "id": "keyword-622cd1a518eefc40",
+    "nameEn": "Time Series Generation",
+    "nameZh": "时间序列生成"
+  },
+  {
+    "id": "keyword-1d3d2710e9788ae5",
+    "nameEn": "time series imputation",
+    "nameZh": "时间序列插补"
+  },
+  {
+    "id": "keyword-440745869929b510",
+    "nameEn": "time series modelling",
+    "nameZh": "时间序列建模"
+  },
+  {
+    "id": "keyword-6da508098789f7b1",
+    "nameEn": "Time-embedding",
+    "nameZh": "时间嵌入"
+  },
+  {
+    "id": "keyword-5391ab8f0bd8ac5e",
+    "nameEn": "time-series modeling",
+    "nameZh": "时间序列建模"
+  },
+  {
+    "id": "keyword-c81282e6ed5c6be0",
+    "nameEn": "time-shift operator",
+    "nameZh": "时间平移算子"
+  },
+  {
+    "id": "keyword-11af326fbdcf3dcb",
+    "nameEn": "time-varying confounding",
+    "nameZh": "时变混杂"
+  },
+  {
+    "id": "keyword-432088d15d40bf4b",
+    "nameEn": "Time-varying data visualization",
+    "nameZh": "时变数据可视化"
+  },
+  {
+    "id": "keyword-b179e7515844f557",
+    "nameEn": "timeseries",
+    "nameZh": "时间序列"
+  },
+  {
+    "id": "keyword-5c848bc470d3f4bc",
+    "nameEn": "Tokenization",
+    "nameZh": "词元化"
+  },
+  {
+    "id": "keyword-5f97e3774c51edd1",
+    "nameEn": "tokenizer",
+    "nameZh": "词元化器"
+  },
+  {
+    "id": "keyword-1bb0f76275a4830a",
+    "nameEn": "tomography",
+    "nameZh": "断层成像"
+  },
+  {
+    "id": "keyword-7f5835fec8d1ead8",
+    "nameEn": "tonal language",
+    "nameZh": "声调语言"
+  },
+  {
+    "id": "keyword-166be996d74fe7aa",
+    "nameEn": "top K",
+    "nameZh": "前K项"
+  },
+  {
+    "id": "keyword-e872cf950716f139",
+    "nameEn": "TopER",
+    "nameZh": "TopER方法"
+  },
+  {
+    "id": "keyword-571ecf9fd0a4407a",
+    "nameEn": "topic modeling",
+    "nameZh": "主题建模"
+  },
+  {
+    "id": "keyword-b737014efb552a51",
+    "nameEn": "topographical organization",
+    "nameZh": "地形组织"
+  },
+  {
+    "id": "keyword-bbf6baa61102d56b",
+    "nameEn": "topography",
+    "nameZh": "地形"
+  },
+  {
+    "id": "keyword-fb739c3016cb9131",
+    "nameEn": "Topological Data Analysis",
+    "nameZh": "拓扑数据分析"
+  },
+  {
+    "id": "keyword-46f3f2b0ba1f9f47",
+    "nameEn": "Topological Deep Learning",
+    "nameZh": "拓扑深度学习"
+  },
+  {
+    "id": "keyword-55f37c6f460e74c6",
+    "nameEn": "Topological Neural Networks",
+    "nameZh": "拓扑神经网络"
+  },
+  {
+    "id": "keyword-84d8fc48c253f973",
+    "nameEn": "topological shifts",
+    "nameZh": "拓扑变化"
+  },
+  {
+    "id": "keyword-e6e2b826e31fca5c",
+    "nameEn": "Topology",
+    "nameZh": "拓扑学"
+  },
+  {
+    "id": "keyword-63212e14078c4ec7",
+    "nameEn": "topology generation",
+    "nameZh": "拓扑生成"
+  },
+  {
+    "id": "keyword-09a97a4ba01c8fde",
+    "nameEn": "Topology Optimization",
+    "nameZh": "拓扑优化"
+  },
+  {
+    "id": "keyword-d910d886e012c4e9",
+    "nameEn": "Topology-aware",
+    "nameZh": "拓扑感知"
+  },
+  {
+    "id": "keyword-e2be7595eb0945e3",
+    "nameEn": "Total Variation Bound",
+    "nameZh": "全变差界"
+  },
+  {
+    "id": "keyword-90d974a8edbb0acd",
+    "nameEn": "Touch processing",
+    "nameZh": "触觉处理"
+  },
+  {
+    "id": "keyword-3a7e4d8ac991b3b0",
+    "nameEn": "Toy models",
+    "nameZh": "玩具模型"
+  },
+  {
+    "id": "keyword-5a95db2aa8e5d088",
+    "nameEn": "Tracking",
+    "nameZh": "跟踪"
+  },
+  {
+    "id": "keyword-c2fb788c7deedbea",
+    "nameEn": "training",
+    "nameZh": "训练"
+  },
+  {
+    "id": "keyword-62c246504d19b58a",
+    "nameEn": "Training-Free Adaptation",
+    "nameZh": "免训练自适应"
+  },
+  {
+    "id": "keyword-b63eeec7e44cbaa1",
+    "nameEn": "Training-free Conditional Generation",
+    "nameZh": "免训练条件生成"
+  },
+  {
+    "id": "keyword-8e12626f5701e042",
+    "nameEn": "training-free guidance",
+    "nameZh": "免训练引导"
+  },
+  {
+    "id": "keyword-b717dd6ffa8d63e1",
+    "nameEn": "Trajectory Inference",
+    "nameZh": "轨迹推断"
+  },
+  {
+    "id": "keyword-1f1512dad4809975",
+    "nameEn": "trans former",
+    "nameZh": "Transformer模型"
+  },
+  {
+    "id": "keyword-08245b6b82b3df8e",
+    "nameEn": "Transcriptomics",
+    "nameZh": "转录组学"
+  },
+  {
+    "id": "keyword-27f576cafbb263ed",
+    "nameEn": "transfer",
+    "nameZh": "迁移"
+  },
+  {
+    "id": "keyword-c63c69321437dc39",
+    "nameEn": "transfer function",
+    "nameZh": "传递函数"
+  },
+  {
+    "id": "keyword-96fd8f3f35462854",
+    "nameEn": "Transfer Learning",
+    "nameZh": "迁移学习"
+  },
+  {
+    "id": "keyword-b4af2781a022efb0",
+    "nameEn": "Transfer Operators",
+    "nameZh": "转移算子"
+  },
+  {
+    "id": "keyword-aa214ea38326805d",
+    "nameEn": "Transform",
+    "nameZh": "变换"
+  },
+  {
+    "id": "keyword-361b904b27614818",
+    "nameEn": "Transformer",
+    "nameZh": "Transformer模型"
+  },
+  {
+    "id": "keyword-7c0112251a488bd8",
+    "nameEn": "Transformer architecture",
+    "nameZh": "Transformer架构"
+  },
+  {
+    "id": "keyword-4c520ad4353d5d42",
+    "nameEn": "Transformer Architectures",
+    "nameZh": "Transformer架构"
+  },
+  {
+    "id": "keyword-5c005a33a3f9d67a",
+    "nameEn": "Transformer decoder",
+    "nameZh": "Transformer解码器"
+  },
+  {
+    "id": "keyword-ad9b0702bc418499",
+    "nameEn": "Transformers",
+    "nameZh": "Transformer模型"
+  },
+  {
+    "id": "keyword-083b79886f5390fe",
+    "nameEn": "Transition path sampling",
+    "nameZh": "跃迁路径采样"
+  },
+  {
+    "id": "keyword-5beaf4de20049f18",
+    "nameEn": "translation equivariance",
+    "nameZh": "平移等变性"
+  },
+  {
+    "id": "keyword-f45b59736bd986bf",
+    "nameEn": "transparency",
+    "nameZh": "透明度"
+  },
+  {
+    "id": "keyword-10e9f5602d2492b3",
+    "nameEn": "Transparent",
+    "nameZh": "透明性"
+  },
+  {
+    "id": "keyword-c2c9cf5118092502",
+    "nameEn": "Travel-time",
+    "nameZh": "传播时间"
+  },
+  {
+    "id": "keyword-f2d5bb095fb66d1a",
+    "nameEn": "treatment effect estimation",
+    "nameZh": "治疗效应估计"
+  },
+  {
+    "id": "keyword-6543ef5f206d79f0",
+    "nameEn": "treatment effects",
+    "nameZh": "治疗效应"
+  },
+  {
+    "id": "keyword-5e593af1ce779738",
+    "nameEn": "Tree Edit Distance.",
+    "nameZh": "树编辑距离"
+  },
+  {
+    "id": "keyword-956cc539bfdec26c",
+    "nameEn": "tree generation",
+    "nameZh": "树生成"
+  },
+  {
+    "id": "keyword-3e8adcaaae3d0010",
+    "nameEn": "Tree Search",
+    "nameZh": "树搜索"
+  },
+  {
+    "id": "keyword-573ee5fc5bee3a66",
+    "nameEn": "tree-based methods",
+    "nameZh": "基于树的方法"
+  },
+  {
+    "id": "keyword-1c5642743f8f1d92",
+    "nameEn": "tree-Wasserstein distance",
+    "nameZh": "树Wasserstein距离"
+  },
+  {
+    "id": "keyword-29d807300a961b0c",
+    "nameEn": "trees",
+    "nameZh": "树"
+  },
+  {
+    "id": "keyword-4df22b8c96752d24",
+    "nameEn": "trial-to-trial variation",
+    "nameZh": "试次间变异"
+  },
+  {
+    "id": "keyword-eb2881a08e2f9193",
+    "nameEn": "Tropical Cyclone",
+    "nameZh": "热带气旋"
+  },
+  {
+    "id": "keyword-3db4a0222b15b1c7",
+    "nameEn": "Tropical Cyclone Estimation",
+    "nameZh": "热带气旋估计"
+  },
+  {
+    "id": "keyword-00d9aca84471d9a6",
+    "nameEn": "tropical cyclones",
+    "nameZh": "热带气旋"
+  },
+  {
+    "id": "keyword-c72dee7fe8e800e2",
+    "nameEn": "Tuning",
+    "nameZh": "调优"
+  },
+  {
+    "id": "keyword-5800768b32a54c54",
+    "nameEn": "Turbulence",
+    "nameZh": "湍流"
+  },
+  {
+    "id": "keyword-1719408d7a43ce7e",
+    "nameEn": "twin world",
+    "nameZh": "孪生世界"
+  },
+  {
+    "id": "keyword-704dec66f628eb28",
+    "nameEn": "two-photon calcium imaging",
+    "nameZh": "双光子钙成像"
+  },
+  {
+    "id": "keyword-7d26b3308edb08b6",
+    "nameEn": "Two-photon recordings",
+    "nameZh": "双光子记录"
+  },
+  {
+    "id": "keyword-f8fd8e84e5d02929",
+    "nameEn": "typing",
+    "nameZh": "类型判定"
+  },
+  {
+    "id": "keyword-82b9430ce341701e",
+    "nameEn": "Ubiquitous computing",
+    "nameZh": "普适计算"
+  },
+  {
+    "id": "keyword-f2bc2b00a6c11a1b",
+    "nameEn": "Ultra-High-Resolution",
+    "nameZh": "超高分辨率"
+  },
+  {
+    "id": "keyword-356dd8282a835bd9",
+    "nameEn": "unbalanced optimal transport",
+    "nameZh": "非平衡最优传输"
+  },
+  {
+    "id": "keyword-2247f333f3aa8884",
+    "nameEn": "unbalanced transport",
+    "nameZh": "非平衡传输"
+  },
+  {
+    "id": "keyword-489932e2e8301778",
+    "nameEn": "unbiased estimators",
+    "nameZh": "无偏估计量"
+  },
+  {
+    "id": "keyword-35971d1656491ff7",
+    "nameEn": "Uncertain pattern classification",
+    "nameZh": "不确定模式分类"
+  },
+  {
+    "id": "keyword-9019f8058b99ac31",
+    "nameEn": "uncertainty",
+    "nameZh": "不确定性"
+  },
+  {
+    "id": "keyword-d40eac25afe6a60c",
+    "nameEn": "Uncertainty estimation",
+    "nameZh": "不确定性估计"
+  },
+  {
+    "id": "keyword-30b0c1eda43b4fe4",
+    "nameEn": "Uncertainty Quantification",
+    "nameZh": "不确定性量化"
+  },
+  {
+    "id": "keyword-d6a179ffb6943a60",
+    "nameEn": "Undergraduate-Level Math problems",
+    "nameZh": "本科数学问题"
+  },
+  {
+    "id": "keyword-a4ae7ae18d98e33f",
+    "nameEn": "unified 3D molecular pretraining",
+    "nameZh": "统一三维分子预训练"
+  },
+  {
+    "id": "keyword-9de08ddb04f1a3a5",
+    "nameEn": "Unified Generative Framework",
+    "nameZh": "统一生成框架"
+  },
+  {
+    "id": "keyword-1534b28d7c2b5078",
+    "nameEn": "unified representations",
+    "nameZh": "统一表示"
+  },
+  {
+    "id": "keyword-bb71d2b690d52001",
+    "nameEn": "Uniformity Regularization",
+    "nameZh": "均匀性正则化"
+  },
+  {
+    "id": "keyword-8ffd823d08ff865a",
+    "nameEn": "Universal Approximation",
+    "nameZh": "通用逼近"
+  },
+  {
+    "id": "keyword-ef951017b4a8b1ca",
+    "nameEn": "Universal Approximation Theory",
+    "nameZh": "通用逼近理论"
+  },
+  {
+    "id": "keyword-b596c95a1c0b055f",
+    "nameEn": "Unpaired data",
+    "nameZh": "非配对数据"
+  },
+  {
+    "id": "keyword-3bbdbe5710178c80",
+    "nameEn": "Unpaired Learning",
+    "nameZh": "非配对学习"
+  },
+  {
+    "id": "keyword-60954396b68feae5",
+    "nameEn": "unsupervised domain translation",
+    "nameZh": "无监督域转换"
+  },
+  {
+    "id": "keyword-13a47eae1a99741e",
+    "nameEn": "Unsupervised Learning",
+    "nameZh": "无监督学习"
+  },
+  {
+    "id": "keyword-8ead527f0892d447",
+    "nameEn": "Unsupervised Learning Methods",
+    "nameZh": "无监督学习方法"
+  },
+  {
+    "id": "keyword-7d04ae91b73369bc",
+    "nameEn": "Unsupervised Learning​",
+    "nameZh": "无监督学习"
+  },
+  {
+    "id": "keyword-f7b6a7e3d8e09a8c",
+    "nameEn": "Unsupervised Methods",
+    "nameZh": "无监督方法"
+  },
+  {
+    "id": "keyword-eaf124cf23b13da2",
+    "nameEn": "Unsupervised Protein Evolution",
+    "nameZh": "无监督蛋白质进化"
+  },
+  {
+    "id": "keyword-6f8d3ac0497b65e2",
+    "nameEn": "Unsupervised Representation Learning",
+    "nameZh": "无监督表示学习"
+  },
+  {
+    "id": "keyword-87fb3d79adb75602",
+    "nameEn": "Untrained Neural Network",
+    "nameZh": "未训练神经网络"
+  },
+  {
+    "id": "keyword-c1d69a2b1e17c10b",
+    "nameEn": "urban climate",
+    "nameZh": "城市气候"
+  },
+  {
+    "id": "keyword-3ff278d3ed9968dd",
+    "nameEn": "Urban Data Mining",
+    "nameZh": "城市数据挖掘"
+  },
+  {
+    "id": "keyword-c7bf3166816b44ec",
+    "nameEn": "Vaccinations",
+    "nameZh": "疫苗接种"
+  },
+  {
+    "id": "keyword-e089e84942af6414",
+    "nameEn": "VAE",
+    "nameZh": "变分自编码器"
+  },
+  {
+    "id": "keyword-313314976f76cb96",
+    "nameEn": "VAEs",
+    "nameZh": "变分自编码器"
+  },
+  {
+    "id": "keyword-285ef297b6fc39d0",
+    "nameEn": "value function approximation",
+    "nameZh": "价值函数逼近"
+  },
+  {
+    "id": "keyword-cbfa35ac38b0b696",
+    "nameEn": "VAMP",
+    "nameZh": "VAMP算法"
+  },
+  {
+    "id": "keyword-e2eab8e0bb47043f",
+    "nameEn": "Variable Selection",
+    "nameZh": "变量选择"
+  },
+  {
+    "id": "keyword-d8a85dd3f83b01c3",
+    "nameEn": "variance reduction",
+    "nameZh": "方差缩减"
+  },
+  {
+    "id": "keyword-81c8127e74fc2c0e",
+    "nameEn": "Variance-penalized temporal difference learning",
+    "nameZh": "方差惩罚时序差分学习"
+  },
+  {
+    "id": "keyword-819b60bb250f24cb",
+    "nameEn": "variation",
+    "nameZh": "变异"
+  },
+  {
+    "id": "keyword-703cd28ba7affb66",
+    "nameEn": "Variational Autoencoder",
+    "nameZh": "变分自编码器"
+  },
+  {
+    "id": "keyword-0415bd9fe31f09d3",
+    "nameEn": "Variational Autoencoders",
+    "nameZh": "变分自编码器"
+  },
+  {
+    "id": "keyword-5764147e7851d0d4",
+    "nameEn": "Variational Bayes",
+    "nameZh": "变分贝叶斯"
+  },
+  {
+    "id": "keyword-fd2a82fedd0116ff",
+    "nameEn": "variational encoding models",
+    "nameZh": "变分编码模型"
+  },
+  {
+    "id": "keyword-ab675e1d06e771e7",
+    "nameEn": "Variational Flow Matching",
+    "nameZh": "变分流匹配"
+  },
+  {
+    "id": "keyword-eb973676b33b13f8",
+    "nameEn": "variational formulation",
+    "nameZh": "变分形式"
+  },
+  {
+    "id": "keyword-c0e59d8237ab5032",
+    "nameEn": "Variational Inference",
+    "nameZh": "变分推断"
+  },
+  {
+    "id": "keyword-9dcd5629e7fcb4ba",
+    "nameEn": "Variational Methods",
+    "nameZh": "变分方法"
+  },
+  {
+    "id": "keyword-1203a34bf8bdc4c5",
+    "nameEn": "variational networks",
+    "nameZh": "变分网络"
+  },
+  {
+    "id": "keyword-d898a732d318f88e",
+    "nameEn": "Variational Quantum Algorithms",
+    "nameZh": "变分量子算法"
+  },
+  {
+    "id": "keyword-a567cb7f7647442c",
+    "nameEn": "variational quantum circuits",
+    "nameZh": "变分量子电路"
+  },
+  {
+    "id": "keyword-8da1df10c6f7c536",
+    "nameEn": "variational sampling",
+    "nameZh": "变分采样"
+  },
+  {
+    "id": "keyword-36635a5d72f4b708",
+    "nameEn": "vector bundles",
+    "nameZh": "向量丛"
+  },
+  {
+    "id": "keyword-80d57bbc1a3ff7f0",
+    "nameEn": "Vector Quantization",
+    "nameZh": "向量量化"
+  },
+  {
+    "id": "keyword-9bf454126413bd11",
+    "nameEn": "Vector Symbolic Architectures",
+    "nameZh": "向量符号架构"
+  },
+  {
+    "id": "keyword-ddaa2805c995606d",
+    "nameEn": "Ventral Visual Stream",
+    "nameZh": "腹侧视觉通路"
+  },
+  {
+    "id": "keyword-4183b7793fd28ba4",
+    "nameEn": "verification",
+    "nameZh": "验证"
+  },
+  {
+    "id": "keyword-b2a41a2ea645df89",
+    "nameEn": "Video & Document Understanding",
+    "nameZh": "视频与文档理解"
+  },
+  {
+    "id": "keyword-c49da497ca9d463b",
+    "nameEn": "video AI",
+    "nameZh": "视频人工智能"
+  },
+  {
+    "id": "keyword-8b463db10e08c90d",
+    "nameEn": "Video Generation",
+    "nameZh": "视频生成"
+  },
+  {
+    "id": "keyword-945c17e32f7ecf92",
+    "nameEn": "Video Prediction",
+    "nameZh": "视频预测"
+  },
+  {
+    "id": "keyword-42a9ddc0d8fe184e",
+    "nameEn": "Video Reconstruction",
+    "nameZh": "视频重建"
+  },
+  {
+    "id": "keyword-27894331d351bcd5",
+    "nameEn": "Video Score Distillation",
+    "nameZh": "视频得分蒸馏"
+  },
+  {
+    "id": "keyword-0d2538d54ed95960",
+    "nameEn": "Video Understanding",
+    "nameZh": "视频理解"
+  },
+  {
+    "id": "keyword-26760e7ce5a56f4b",
+    "nameEn": "videos",
+    "nameZh": "视频"
+  },
+  {
+    "id": "keyword-794b5b07edbe4dc8",
+    "nameEn": "Virtual Screening",
+    "nameZh": "虚拟筛选"
+  },
+  {
+    "id": "keyword-69b885caa2c29aaa",
+    "nameEn": "Virtual Staining",
+    "nameZh": "虚拟染色"
+  },
+  {
+    "id": "keyword-5944ae849448011c",
+    "nameEn": "Vision",
+    "nameZh": "视觉"
+  },
+  {
+    "id": "keyword-28f8e7cf62633083",
+    "nameEn": "Vision Foundation Models: Interpretability and Reasoning",
+    "nameZh": "视觉基础模型的可解释性与推理"
+  },
+  {
+    "id": "keyword-c34fdad4ce3c1e07",
+    "nameEn": "Vision Language Data",
+    "nameZh": "视觉语言数据"
+  },
+  {
+    "id": "keyword-d66a28eebf498f0c",
+    "nameEn": "Vision Language Model",
+    "nameZh": "视觉语言模型"
+  },
+  {
+    "id": "keyword-107736ca09b1f677",
+    "nameEn": "Vision Language Models (VLMs)",
+    "nameZh": "视觉语言模型"
+  },
+  {
+    "id": "keyword-4d82ebb43f96e862",
+    "nameEn": "Vision Transformer",
+    "nameZh": "视觉Transformer"
+  },
+  {
+    "id": "keyword-cb86a6c2ec0ca10d",
+    "nameEn": "vision-language",
+    "nameZh": "视觉语言"
+  },
+  {
+    "id": "keyword-f6a5b4802c495c11",
+    "nameEn": "Vision-language Dataset",
+    "nameZh": "视觉语言数据集"
+  },
+  {
+    "id": "keyword-0dd685e4adda489f",
+    "nameEn": "Vision-language models",
+    "nameZh": "视觉语言模型"
+  },
+  {
+    "id": "keyword-07aa43f8edc841f1",
+    "nameEn": "Vision-Language Models & Foundation Models",
+    "nameZh": "视觉语言模型与基础模型"
+  },
+  {
+    "id": "keyword-06ced1d44939767f",
+    "nameEn": "Vision-Language Modes",
+    "nameZh": "视觉语言模态"
+  },
+  {
+    "id": "keyword-c953ce3cd6fb6af9",
+    "nameEn": "Visual brain decoding",
+    "nameZh": "视觉脑解码"
+  },
+  {
+    "id": "keyword-a630246091ff554b",
+    "nameEn": "visual cognition",
+    "nameZh": "视觉认知"
+  },
+  {
+    "id": "keyword-a65c13fb5caa95e8",
+    "nameEn": "Visual Cortex",
+    "nameZh": "视觉皮层"
+  },
+  {
+    "id": "keyword-b6db22f2c4b1e7a3",
+    "nameEn": "Visual Decoding",
+    "nameZh": "视觉解码"
+  },
+  {
+    "id": "keyword-129fe998e75b163a",
+    "nameEn": "Visual Generation",
+    "nameZh": "视觉生成"
+  },
+  {
+    "id": "keyword-675442cf99aa9292",
+    "nameEn": "Visual Language Model",
+    "nameZh": "视觉语言模型"
+  },
+  {
+    "id": "keyword-88851062c5ffadbd",
+    "nameEn": "visual neuroscience",
+    "nameZh": "视觉神经科学"
+  },
+  {
+    "id": "keyword-bf52588a29b123e1",
+    "nameEn": "Visual Perception",
+    "nameZh": "视觉感知"
+  },
+  {
+    "id": "keyword-bba8db3e30f1f605",
+    "nameEn": "visual processing",
+    "nameZh": "视觉处理"
+  },
+  {
+    "id": "keyword-0badf3675b15e86b",
+    "nameEn": "Visual Question-Answering",
+    "nameZh": "视觉问答"
+  },
+  {
+    "id": "keyword-3f9f3da0e47267e9",
+    "nameEn": "visual reasonsing",
+    "nameZh": "视觉推理"
+  },
+  {
+    "id": "keyword-12fefce98bb72ebf",
+    "nameEn": "visual reconstruction",
+    "nameZh": "视觉重建"
+  },
+  {
+    "id": "keyword-27b9e3ffb876cd87",
+    "nameEn": "visual representations",
+    "nameZh": "视觉表征"
+  },
+  {
+    "id": "keyword-22fa21154c4e6911",
+    "nameEn": "visual selectivity",
+    "nameZh": "视觉选择性"
+  },
+  {
+    "id": "keyword-ae9ae25d433ec02c",
+    "nameEn": "visual stimuli",
+    "nameZh": "视觉刺激"
+  },
+  {
+    "id": "keyword-ba9f8fd050384b1e",
+    "nameEn": "VLM",
+    "nameZh": "视觉语言模型"
+  },
+  {
+    "id": "keyword-684cdd84d6df6754",
+    "nameEn": "VLSI backend design",
+    "nameZh": "超大规模集成电路后端设计"
+  },
+  {
+    "id": "keyword-56b2758e659a568a",
+    "nameEn": "VMC",
+    "nameZh": "变分蒙特卡洛"
+  },
+  {
+    "id": "keyword-9c0dea18e6a354ca",
+    "nameEn": "voxel-level",
+    "nameZh": "体素级"
+  },
+  {
+    "id": "keyword-b94636f7812381f8",
+    "nameEn": "VQ-VAE",
+    "nameZh": "向量量化变分自编码器"
+  },
+  {
+    "id": "keyword-04e9a4871a95a5fa",
+    "nameEn": "VQE",
+    "nameZh": "变分量子本征求解器"
+  },
+  {
+    "id": "keyword-f91357740b6e6900",
+    "nameEn": "Wasserstein distance",
+    "nameZh": "Wasserstein距离"
+  },
+  {
+    "id": "keyword-538e5339e257cc8c",
+    "nameEn": "Wasserstein gradient flow",
+    "nameZh": "Wasserstein梯度流"
+  },
+  {
+    "id": "keyword-49d2acd26ac02aa1",
+    "nameEn": "Wasserstein Gradient Flows",
+    "nameZh": "Wasserstein梯度流"
+  },
+  {
+    "id": "keyword-4928dd49738cdfa9",
+    "nameEn": "Watermark",
+    "nameZh": "水印"
+  },
+  {
+    "id": "keyword-f3bfbe83a439b28c",
+    "nameEn": "Wave Equation",
+    "nameZh": "波动方程"
+  },
+  {
+    "id": "keyword-032ea938d60199e0",
+    "nameEn": "wavelet",
+    "nameZh": "小波"
+  },
+  {
+    "id": "keyword-ed65c4e06e859b98",
+    "nameEn": "Wavelet canonical coherence",
+    "nameZh": "小波典型相干"
+  },
+  {
+    "id": "keyword-77047bfefeb0c838",
+    "nameEn": "Weak-to-strong Generalization",
+    "nameZh": "弱到强泛化"
+  },
+  {
+    "id": "keyword-96d5bcf0ca388fb8",
+    "nameEn": "Weakly Supervised Learning",
+    "nameZh": "弱监督学习"
+  },
+  {
+    "id": "keyword-3ad42b26b62c9630",
+    "nameEn": "weakly supervised method",
+    "nameZh": "弱监督方法"
+  },
+  {
+    "id": "keyword-bf0767a9b17bd82e",
+    "nameEn": "Wearable device",
+    "nameZh": "可穿戴设备"
+  },
+  {
+    "id": "keyword-d25922cd68b98817",
+    "nameEn": "Wearables",
+    "nameZh": "可穿戴设备"
+  },
+  {
+    "id": "keyword-4d6eaa281ab929fb",
+    "nameEn": "Weather and climate forecasting",
+    "nameZh": "天气与气候预测"
+  },
+  {
+    "id": "keyword-9b005a5b9fc453b1",
+    "nameEn": "weather downscaling",
+    "nameZh": "天气降尺度"
+  },
+  {
+    "id": "keyword-92729e626f82bf9a",
+    "nameEn": "Weather Forecast",
+    "nameZh": "天气预报"
+  },
+  {
+    "id": "keyword-2f3e9c2e64f6c371",
+    "nameEn": "Weather Forecast Dataset",
+    "nameZh": "天气预报数据集"
+  },
+  {
+    "id": "keyword-fb7993d8ca1f34ec",
+    "nameEn": "Weather Forecasting",
+    "nameZh": "天气预报"
+  },
+  {
+    "id": "keyword-f085e92aa035fcce",
+    "nameEn": "Weather foundation model",
+    "nameZh": "天气基础模型"
+  },
+  {
+    "id": "keyword-bdf34a8ab0ea41e6",
+    "nameEn": "Weather Nowcasting",
+    "nameZh": "天气临近预报"
+  },
+  {
+    "id": "keyword-babf7aabcb09467f",
+    "nameEn": "Weight initialization",
+    "nameZh": "权重初始化"
+  },
+  {
+    "id": "keyword-f341f86483c013a9",
+    "nameEn": "Weight Matrix Analysis",
+    "nameZh": "权重矩阵分析"
+  },
+  {
+    "id": "keyword-d0bf72818fdcddf1",
+    "nameEn": "Weisfeiler-Lehman Kernel",
+    "nameZh": "Weisfeiler-Lehman核"
+  },
+  {
+    "id": "keyword-03c07ca225ceedde",
+    "nameEn": "White Matter Tractography",
+    "nameZh": "白质纤维束成像"
+  },
+  {
+    "id": "keyword-4baa8e24f43ced5b",
+    "nameEn": "Whole Slide Image",
+    "nameZh": "全视野切片图像"
+  },
+  {
+    "id": "keyword-622fcca5445a851c",
+    "nameEn": "whole slide image classification",
+    "nameZh": "全视野切片图像分类"
+  },
+  {
+    "id": "keyword-c7b02a7a096018ef",
+    "nameEn": "Whole Slide Images",
+    "nameZh": "全视野切片图像"
+  },
+  {
+    "id": "keyword-1ac6731c54492b54",
+    "nameEn": "window attention",
+    "nameZh": "窗口注意力"
+  },
+  {
+    "id": "keyword-f5c74f6d65604bf7",
+    "nameEn": "wireless channel modeling",
+    "nameZh": "无线信道建模"
+  },
+  {
+    "id": "keyword-9d709a05ea3ef8e4",
+    "nameEn": "WL",
+    "nameZh": "Weisfeiler-Lehman算法"
+  },
+  {
+    "id": "keyword-1e8f470be4b7b37c",
+    "nameEn": "Woodbury Matrix Identity",
+    "nameZh": "Woodbury矩阵恒等式"
+  },
+  {
+    "id": "keyword-3bbcc7a2cc501118",
+    "nameEn": "Working Memory",
+    "nameZh": "工作记忆"
+  },
+  {
+    "id": "keyword-b54ac4601e311faf",
+    "nameEn": "World model",
+    "nameZh": "世界模型"
+  },
+  {
+    "id": "keyword-501541f4a9e2c6b4",
+    "nameEn": "World models",
+    "nameZh": "世界模型"
+  },
+  {
+    "id": "keyword-4a677e841bf0282d",
+    "nameEn": "worst-case complexity",
+    "nameZh": "最坏情况复杂度"
+  },
+  {
+    "id": "keyword-664a654a76f954df",
+    "nameEn": "Wyckoff",
+    "nameZh": "Wyckoff位置"
+  },
+  {
+    "id": "keyword-b1ed0cc0ae3a9477",
+    "nameEn": "Wyckoff position",
+    "nameZh": "Wyckoff位置"
+  },
+  {
+    "id": "keyword-3eea94cdecf73019",
+    "nameEn": "X-ray",
+    "nameZh": "X射线"
+  },
+  {
+    "id": "keyword-6fcba5d96a4fadfd",
+    "nameEn": "XAI",
+    "nameZh": "可解释人工智能"
+  },
+  {
+    "id": "keyword-207f5c1d8a3ec09f",
+    "nameEn": "XC",
+    "nameZh": "交换关联"
+  },
+  {
+    "id": "keyword-b82b2872d3b13553",
+    "nameEn": "xLSTM",
+    "nameZh": "扩展长短期记忆网络"
+  },
+  {
+    "id": "keyword-20b3ade1d79a1e3d",
+    "nameEn": "Yield Prediction",
+    "nameZh": "产量预测"
+  },
+  {
+    "id": "keyword-d075da24a84b9f60",
+    "nameEn": "zebrafish",
+    "nameZh": "斑马鱼"
+  },
+  {
+    "id": "keyword-abba4522e51561ca",
+    "nameEn": "Zeolite",
+    "nameZh": "沸石"
+  },
+  {
+    "id": "keyword-6f037f20560d8770",
+    "nameEn": "Zero-shot",
+    "nameZh": "零样本"
+  },
+  {
+    "id": "keyword-43e826c109a7d956",
+    "nameEn": "Zero-shot Blurriness Kernel",
+    "nameZh": "零样本模糊核"
+  },
+  {
+    "id": "keyword-7dde96e2032e2ccb",
+    "nameEn": "Zero-shot Brain Decoding",
+    "nameZh": "零样本脑解码"
+  },
+  {
+    "id": "keyword-8e79271c1fa4c325",
+    "nameEn": "zero-shot fitness prediction",
+    "nameZh": "零样本适应度预测"
+  },
+  {
+    "id": "keyword-eafd04de427cf4ca",
+    "nameEn": "Zero-shot Generalization",
+    "nameZh": "零样本泛化"
+  },
+  {
+    "id": "keyword-7165c671f00fc2a3",
+    "nameEn": "Zero-shot imputation",
+    "nameZh": "零样本插补"
+  },
+  {
+    "id": "keyword-1c5c24b48dfdef05",
+    "nameEn": "zero-shot inference",
+    "nameZh": "零样本推断"
+  },
+  {
+    "id": "keyword-a75cdce058242b56",
+    "nameEn": "zero-shot interpolation",
+    "nameZh": "零样本插值"
+  },
+  {
+    "id": "keyword-adf71e960fdb9919",
+    "nameEn": "zero-shot Learning",
+    "nameZh": "零样本学习"
+  },
+  {
+    "id": "keyword-82d57e9d7abe08df",
+    "nameEn": "zero-shot parameter estimation",
+    "nameZh": "零样本参数估计"
+  },
+  {
+    "id": "keyword-3caa776cda2f5a0e",
+    "nameEn": "zero-shot prediction",
+    "nameZh": "零样本预测"
+  },
+  {
+    "id": "keyword-fd8a00f8418b9816",
+    "nameEn": "Zero-shot Transfer",
+    "nameZh": "零样本迁移"
+  },
+  {
+    "id": "keyword-068498a97b696b2f",
+    "nameEn": "zero-sum games",
+    "nameZh": "零和博弈"
+  }
+]

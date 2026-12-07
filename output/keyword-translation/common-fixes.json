@@ -1,0 +1,287 @@
+[
+  {
+    "id": "keyword-8aeff776d45088d4",
+    "nameEn": "AI for Mathematics",
+    "nameZh": "数学人工智能"
+  },
+  {
+    "id": "keyword-4fdf22c7df7af5b0",
+    "nameEn": "Density functional theory",
+    "nameZh": "密度泛函理论"
+  },
+  {
+    "id": "keyword-9e4f1681de656e22",
+    "nameEn": "Density functional theory",
+    "nameZh": "密度泛函理论"
+  },
+  {
+    "id": "keyword-ba19f77c5930073a",
+    "nameEn": "Differentiable optimization",
+    "nameZh": "可微优化"
+  },
+  {
+    "id": "keyword-8c1a0e2879d29e66",
+    "nameEn": "Differential equations",
+    "nameZh": "微分方程"
+  },
+  {
+    "id": "keyword-151014a3ae7fe440",
+    "nameEn": "Diffusion",
+    "nameZh": "扩散"
+  },
+  {
+    "id": "keyword-109e0b60423627ff",
+    "nameEn": "Diffusion models",
+    "nameZh": "扩散模型"
+  },
+  {
+    "id": "keyword-f526cc7e57098d70",
+    "nameEn": "Diffusion models",
+    "nameZh": "扩散模型"
+  },
+  {
+    "id": "keyword-f1e3a4221bbef787",
+    "nameEn": "Diffusion models",
+    "nameZh": "扩散模型"
+  },
+  {
+    "id": "keyword-b310a9163476be28",
+    "nameEn": "Dimensionality reduction",
+    "nameZh": "降维"
+  },
+  {
+    "id": "keyword-b8a3087710e22e32",
+    "nameEn": "Explainability",
+    "nameZh": "可解释性"
+  },
+  {
+    "id": "keyword-08270dc4052d651c",
+    "nameEn": "Neural coding",
+    "nameZh": "神经编码"
+  },
+  {
+    "id": "keyword-3bcc3ee490f83289",
+    "nameEn": "Behavior as Guidance",
+    "nameZh": "以行为作为引导"
+  },
+  {
+    "id": "keyword-969c3b774be443ba",
+    "nameEn": "Cell Painting",
+    "nameZh": "细胞绘画成像"
+  },
+  {
+    "id": "keyword-a88bc107ddeb6c77",
+    "nameEn": "cytometry",
+    "nameZh": "细胞测量术"
+  },
+  {
+    "id": "keyword-040cf06807e8942a",
+    "nameEn": "Deep Ritz Method",
+    "nameZh": "深度Ritz方法"
+  },
+  {
+    "id": "keyword-2e39a382344f8b50",
+    "nameEn": "Deep Search",
+    "nameZh": "深度搜索"
+  },
+  {
+    "id": "keyword-72270f246101bba8",
+    "nameEn": "deep unsupervised learning",
+    "nameZh": "深度无监督学习"
+  },
+  {
+    "id": "keyword-41e74a9f9a665a6a",
+    "nameEn": "deformable objects",
+    "nameZh": "可变形物体"
+  },
+  {
+    "id": "keyword-3a77a549887bce0f",
+    "nameEn": "degradation",
+    "nameZh": "退化"
+  },
+  {
+    "id": "keyword-617e133a34cfda8a",
+    "nameEn": "Dempster's rule of combination",
+    "nameZh": "Dempster组合规则"
+  },
+  {
+    "id": "keyword-ede98c5e63b1c941",
+    "nameEn": "dendritic integration",
+    "nameZh": "树突整合"
+  },
+  {
+    "id": "keyword-7886478641b41585",
+    "nameEn": "denoising",
+    "nameZh": "去噪"
+  },
+  {
+    "id": "keyword-ed5b124dcdafe292",
+    "nameEn": "denoising models",
+    "nameZh": "去噪模型"
+  },
+  {
+    "id": "keyword-e77cb08682510058",
+    "nameEn": "Dependency parsing",
+    "nameZh": "依存句法分析"
+  },
+  {
+    "id": "keyword-13d167f4e870c70b",
+    "nameEn": "Design Automation",
+    "nameZh": "设计自动化"
+  },
+  {
+    "id": "keyword-f814218ecdf81f32",
+    "nameEn": "design optimization",
+    "nameZh": "设计优化"
+  },
+  {
+    "id": "keyword-82b8a72c562e7a27",
+    "nameEn": "determinantal point processes",
+    "nameZh": "行列式点过程"
+  },
+  {
+    "id": "keyword-ad2566edf0e588fc",
+    "nameEn": "developmental psychology",
+    "nameZh": "发展心理学"
+  },
+  {
+    "id": "keyword-b54e2b152c2135f4",
+    "nameEn": "Diagnosis",
+    "nameZh": "诊断"
+  },
+  {
+    "id": "keyword-690663c8fd165c8c",
+    "nameEn": "differentiable linear solver",
+    "nameZh": "可微线性求解器"
+  },
+  {
+    "id": "keyword-c15a9385b74f6446",
+    "nameEn": "Differentiable Numerical Solvers",
+    "nameZh": "可微数值求解器"
+  },
+  {
+    "id": "keyword-a8fedbe504768603",
+    "nameEn": "Differentiable Physics",
+    "nameZh": "可微物理"
+  },
+  {
+    "id": "keyword-32873205cc317bca",
+    "nameEn": "differentiable physics simulation",
+    "nameZh": "可微物理模拟"
+  },
+  {
+    "id": "keyword-775e8cb4993bd31c",
+    "nameEn": "differentiable simulation",
+    "nameZh": "可微模拟"
+  },
+  {
+    "id": "keyword-735f1e8692d59762",
+    "nameEn": "differentiable simulator",
+    "nameZh": "可微模拟器"
+  },
+  {
+    "id": "keyword-cee6e6bc9d8e12ec",
+    "nameEn": "differential equations constrained optimization",
+    "nameZh": "微分方程约束优化"
+  },
+  {
+    "id": "keyword-99389b93a00d847c",
+    "nameEn": "Differential geometry",
+    "nameZh": "微分几何"
+  },
+  {
+    "id": "keyword-52bc21a7b33d0fc9",
+    "nameEn": "Differential operators",
+    "nameZh": "微分算子"
+  },
+  {
+    "id": "keyword-9ec75414b3548ee5",
+    "nameEn": "Differential privacy",
+    "nameZh": "差分隐私"
+  },
+  {
+    "id": "keyword-423b526951c9c635",
+    "nameEn": "Diffusion Bridge model",
+    "nameZh": "扩散桥模型"
+  },
+  {
+    "id": "keyword-8f850c50bac49a40",
+    "nameEn": "diffusion generative model",
+    "nameZh": "扩散生成模型"
+  },
+  {
+    "id": "keyword-45c818c16c1c4a87",
+    "nameEn": "Diffusion MRI",
+    "nameZh": "扩散磁共振成像"
+  },
+  {
+    "id": "keyword-46c352eebddcd132",
+    "nameEn": "diffusion multipler",
+    "nameZh": "扩散乘子"
+  },
+  {
+    "id": "keyword-b8b05fe19f089a1d",
+    "nameEn": "Digital pathology",
+    "nameZh": "数字病理学"
+  },
+  {
+    "id": "keyword-382d645459e2d145",
+    "nameEn": "Dimension Agnostic",
+    "nameZh": "维度无关"
+  },
+  {
+    "id": "keyword-0e64e787573431f2",
+    "nameEn": "Dirac structure",
+    "nameZh": "狄拉克结构"
+  },
+  {
+    "id": "keyword-b90f4947d67122c7",
+    "nameEn": "Direct Feedback Alignment",
+    "nameZh": "直接反馈对齐"
+  },
+  {
+    "id": "keyword-d3740df1dd31274f",
+    "nameEn": "Direct Property Optimization",
+    "nameZh": "直接性质优化"
+  },
+  {
+    "id": "keyword-4f21d35b37bda4ba",
+    "nameEn": "Directed Graphs",
+    "nameZh": "有向图"
+  },
+  {
+    "id": "keyword-92b41caca1cdc4f7",
+    "nameEn": "discovery and inverse problems",
+    "nameZh": "发现与逆问题"
+  },
+  {
+    "id": "keyword-966877d108f945fa",
+    "nameEn": "discrete",
+    "nameZh": "离散"
+  },
+  {
+    "id": "keyword-e91a36d7e4b2c44a",
+    "nameEn": "discrete data",
+    "nameZh": "离散数据"
+  },
+  {
+    "id": "keyword-bac5851bd70ede02",
+    "nameEn": "Discrete Generative Model",
+    "nameZh": "离散生成模型"
+  },
+  {
+    "id": "keyword-8a379e75325e8860",
+    "nameEn": "Discrete Geometry",
+    "nameZh": "离散几何"
+  },
+  {
+    "id": "keyword-62a465fa81f3dcac",
+    "nameEn": "discrete gradient method",
+    "nameZh": "离散梯度法"
+  },
+  {
+    "id": "keyword-01f542f9e3cd2bc3",
+    "nameEn": "Steering",
+    "nameZh": "引导"
+  }
+]

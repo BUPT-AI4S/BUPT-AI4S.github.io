@@ -1,0 +1,297 @@
+[
+  {
+    "id": "keyword-7fb1ddd139c2d79e",
+    "nameEn": "Autoregression",
+    "nameZh": "自回归"
+  },
+  {
+    "id": "keyword-44b2d496abd1754e",
+    "nameEn": "Autoregression",
+    "nameZh": "自回归"
+  },
+  {
+    "id": "keyword-68dad4adaf8fd602",
+    "nameEn": "Multi-armed bandits",
+    "nameZh": "多臂老虎机"
+  },
+  {
+    "id": "keyword-659c8707d6f23fe4",
+    "nameEn": "Multi-armed bandits",
+    "nameZh": "多臂老虎机"
+  },
+  {
+    "id": "keyword-8a241a5c3e113838",
+    "nameEn": "Bayesian methods",
+    "nameZh": "贝叶斯方法"
+  },
+  {
+    "id": "keyword-0d5dde2c31018c38",
+    "nameEn": "Bayesian methods",
+    "nameZh": "贝叶斯方法"
+  },
+  {
+    "id": "keyword-f744584c7c7e68b6",
+    "nameEn": "Cognition",
+    "nameZh": "认知"
+  },
+  {
+    "id": "keyword-4931c8e54f8ade4b",
+    "nameEn": "Computational models of cognition",
+    "nameZh": "认知计算模型"
+  },
+  {
+    "id": "keyword-4db5966980f24bef",
+    "nameEn": "Computational models of cognition",
+    "nameZh": "认知计算模型"
+  },
+  {
+    "id": "keyword-ac843f887cb7a45a",
+    "nameEn": "Denoising diffusion",
+    "nameZh": "去噪扩散"
+  },
+  {
+    "id": "keyword-dff3082dab4609b8",
+    "nameEn": "Density estimation",
+    "nameZh": "密度估计"
+  },
+  {
+    "id": "keyword-cd50d436ce701a63",
+    "nameEn": "Dexterous grasping",
+    "nameZh": "灵巧抓取"
+  },
+  {
+    "id": "keyword-b2017aa92eb994ba",
+    "nameEn": "Dictionary learning",
+    "nameZh": "字典学习"
+  },
+  {
+    "id": "keyword-c5682b6db5758c45",
+    "nameEn": "Diffusion geometry",
+    "nameZh": "扩散几何"
+  },
+  {
+    "id": "keyword-f3894d173d4a4728",
+    "nameEn": "Diffusion process",
+    "nameZh": "扩散过程"
+  },
+  {
+    "id": "keyword-b6a516b3d7d58439",
+    "nameEn": "Diffusion Schrödinger bridge",
+    "nameZh": "扩散薛定谔桥"
+  },
+  {
+    "id": "keyword-22e363a1f0c7f79f",
+    "nameEn": "Discrete diffusion",
+    "nameZh": "离散扩散"
+  },
+  {
+    "id": "keyword-a7657f015fff04e0",
+    "nameEn": "Discrete optimization",
+    "nameZh": "离散优化"
+  },
+  {
+    "id": "keyword-356db767c2aedc2e",
+    "nameEn": "Earth sciences",
+    "nameZh": "地球科学"
+  },
+  {
+    "id": "keyword-9011e2be96ee602b",
+    "nameEn": "Emulation",
+    "nameZh": "代理模拟"
+  },
+  {
+    "id": "keyword-4c4910223fe3247d",
+    "nameEn": "Integrated learning",
+    "nameZh": "联合学习"
+  },
+  {
+    "id": "keyword-b8a3087710e22e32",
+    "nameEn": "Interpretability",
+    "nameZh": "可解释性"
+  },
+  {
+    "id": "keyword-6fcba5d96a4fadfd",
+    "nameEn": "Explainable AI",
+    "nameZh": "可解释人工智能"
+  },
+  {
+    "id": "keyword-4c306bcd8be69976",
+    "nameEn": "Few-shot learning",
+    "nameZh": "少样本学习"
+  },
+  {
+    "id": "keyword-5447497eb47fea90",
+    "nameEn": "Few-shot learning",
+    "nameZh": "少样本学习"
+  },
+  {
+    "id": "keyword-a18656752d6eb605",
+    "nameEn": "Functional magnetic resonance imaging",
+    "nameZh": "功能磁共振成像"
+  },
+  {
+    "id": "keyword-45063d452637acec",
+    "nameEn": "Functional magnetic resonance imaging",
+    "nameZh": "功能磁共振成像"
+  },
+  {
+    "id": "keyword-abb2a39d68dd5ed4",
+    "nameEn": "Forecasting",
+    "nameZh": "预测未来"
+  },
+  {
+    "id": "keyword-3b637864e75ab14e",
+    "nameEn": "Functionals",
+    "nameZh": "泛函"
+  },
+  {
+    "id": "keyword-e62330798358b17d",
+    "nameEn": "Graph convolutional networks",
+    "nameZh": "图卷积网络"
+  },
+  {
+    "id": "keyword-f8ffbbae8473c2d1",
+    "nameEn": "Geometry",
+    "nameZh": "几何"
+  },
+  {
+    "id": "keyword-1850ed70cc277a6e",
+    "nameEn": "Geometry",
+    "nameZh": "几何"
+  },
+  {
+    "id": "keyword-0f2a693e93e2ed70",
+    "nameEn": "Grid",
+    "nameZh": "规则网格"
+  },
+  {
+    "id": "keyword-01f542f9e3cd2bc3",
+    "nameEn": "Steering",
+    "nameZh": "行为引导"
+  },
+  {
+    "id": "keyword-569990a5fe3cd55d",
+    "nameEn": "Hybrid models",
+    "nameZh": "混合型模型"
+  },
+  {
+    "id": "keyword-22807dc1633d183b",
+    "nameEn": "Intracranial EEG",
+    "nameZh": "颅内脑电"
+  },
+  {
+    "id": "keyword-ecaefc183aca9dd5",
+    "nameEn": "Intracranial EEG",
+    "nameZh": "颅内脑电"
+  },
+  {
+    "id": "keyword-ad2dcf2185940361",
+    "nameEn": "Location encoding",
+    "nameZh": "地理位置编码"
+  },
+  {
+    "id": "keyword-221c35a4bce0823c",
+    "nameEn": "Machine learning for science",
+    "nameZh": "科学领域机器学习"
+  },
+  {
+    "id": "keyword-8dc37977ea9d8903",
+    "nameEn": "Machine learning for science",
+    "nameZh": "科学领域机器学习"
+  },
+  {
+    "id": "keyword-505a578305beff00",
+    "nameEn": "Molecular conformers",
+    "nameZh": "分子构象体"
+  },
+  {
+    "id": "keyword-fe2eef90a0b209dc",
+    "nameEn": "Exchange-correlation",
+    "nameZh": "交换相关"
+  },
+  {
+    "id": "keyword-207f5c1d8a3ec09f",
+    "nameEn": "Exchange-correlation",
+    "nameZh": "交换相关"
+  },
+  {
+    "id": "keyword-02a1af90c1a562ce",
+    "nameEn": "Lean theorem prover",
+    "nameZh": "Lean定理证明器"
+  },
+  {
+    "id": "keyword-05c0854b019d186d",
+    "nameEn": "AlphaFold",
+    "nameZh": "AlphaFold蛋白质结构预测"
+  },
+  {
+    "id": "keyword-ca502df648444738",
+    "nameEn": "AlphaFold 3",
+    "nameZh": "AlphaFold 3生物分子结构预测"
+  },
+  {
+    "id": "keyword-6e9f56575ad3d063",
+    "nameEn": "Balanced neural ODE",
+    "nameZh": "平衡神经常微分方程"
+  },
+  {
+    "id": "keyword-67905ad3cc2dd52b",
+    "nameEn": "CLIP",
+    "nameZh": "CLIP图文对比学习模型"
+  },
+  {
+    "id": "keyword-84c2816a0ee5d248",
+    "nameEn": "Criss-Cross Transformer",
+    "nameZh": "交叉注意力Transformer"
+  },
+  {
+    "id": "keyword-d0331ca087d69014",
+    "nameEn": "DNA",
+    "nameZh": "脱氧核糖核酸"
+  },
+  {
+    "id": "keyword-053ea4804ef1bb33",
+    "nameEn": "GPT",
+    "nameZh": "GPT生成式预训练Transformer"
+  },
+  {
+    "id": "keyword-60ce08d01713d95a",
+    "nameEn": "Lean 4",
+    "nameZh": "Lean 4定理证明器"
+  },
+  {
+    "id": "keyword-fad2dcf0ce75eb25",
+    "nameEn": "Lean 4",
+    "nameZh": "Lean 4定理证明器"
+  },
+  {
+    "id": "keyword-e558b8afb8f8dd27",
+    "nameEn": "OpenFWI",
+    "nameZh": "OpenFWI全波形反演数据集"
+  },
+  {
+    "id": "keyword-f80a47f0776944ec",
+    "nameEn": "Perturb-seq",
+    "nameZh": "Perturb-seq单细胞扰动测序"
+  },
+  {
+    "id": "keyword-75e3090289e2955d",
+    "nameEn": "DNA-encoded libraries",
+    "nameZh": "DNA编码化合物库"
+  },
+  {
+    "id": "keyword-fa0ccea1e4b54743",
+    "nameEn": "Dynamic mode decomposition",
+    "nameZh": "动态模态分解"
+  },
+  {
+    "id": "keyword-3adaa879dad7f31a",
+    "nameEn": "GWL",
+    "nameZh": "GWL几何图方法"
+  },
+  {
+    "id": "keyword-94274e74a489ca60",
+    "nameEn": "MRV",
+    "nameZh": "MRV核磁共振相关研究"
+  }
+]

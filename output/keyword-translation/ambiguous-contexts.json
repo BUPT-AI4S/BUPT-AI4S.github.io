@@ -1,0 +1,137 @@
+[
+  {
+    "id": "keyword-6e9f56575ad3d063",
+    "source": "B-NODE",
+    "translation": {
+      "id": "keyword-6e9f56575ad3d063",
+      "nameEn": "B-NODE",
+      "nameZh": "B-NODE"
+    },
+    "papers": [
+      {
+        "title": "Balanced Neural ODEs: nonlinear model order reduction and Koopman operator approximations",
+        "abstract": "Variational Autoencoders (VAEs) are a powerful framework for learning latent representations of reduced dimensionality, while Neural ODEs excel in learning transient system dynamics. This work combines the strengths of both to generate fast surrogate models with adjustable complexity reacting on time-varying inputs signals. By leveraging the VAE’s dimensionality reduction using a non-hierarchical prior, our method adaptively assigns stochastic noise, naturally complementing known NeuralODE training enhancements and enabling probabilistic time series modeling. We show that standard Latent ODEs struggle with dimensionality reduction in systems with time-varying inputs. Our approach mitigates this by continuously propagating variational parameters through time, establishing fixed information channels in latent space. This results in a flexible and robust method that can learn different system complexities, e.g. deep neural networks or linear matrices. Hereby, it enables efficient approximation of the Koopman operator without the need for predefining its dimensionality. As our method balances dimensionality reduction and reconstruction accuracy, we call it Balanced Neural ODE (B-NODE). We demonstrate the effectiveness of this methods on several academic and real-world test cases, e.g. a power plant or MuJoCo data."
+      }
+    ]
+  },
+  {
+    "id": "keyword-75e3090289e2955d",
+    "source": "DEL",
+    "translation": {
+      "id": "keyword-75e3090289e2955d",
+      "nameEn": "DEL",
+      "nameZh": "登普斯特组合规则"
+    },
+    "papers": [
+      {
+        "title": "KinDEL: DNA-Encoded Library Dataset for Kinase Inhibitors",
+        "abstract": "DNA-Encoded Libraries (DELs) represent a transformative technology in drug discovery, facilitating the high-throughput exploration of vast chemical spaces. Despite their potential, the scarcity of publicly available DEL datasets presents a bottleneck for the advancement of machine learning methodologies in this domain. To address this gap, we introduce KinDEL, one of the largest publicly accessible DEL datasets and the first one that includes binding poses from molecular docking experiments. Focused on two kinases, Mitogen-Activated Protein Kinase 14 (MAPK14) and Discoidin Domain Receptor Tyrosine Kinase 1 (DDR1), KinDEL includes 81 million compounds, offering a rich resource for computational exploration. Additionally, we provide comprehensive biophysical assay validation data, encompassing both on-DNA and off-DNA measurements, which we use to evaluate a suite of machine learning techniques, including novel structure-based probabilistic models. We hope that our benchmark, encompassing both 2D and 3D structures, will help advance the development of machine learning models for data-driven hit identification using DELs."
+      }
+    ]
+  },
+  {
+    "id": "keyword-fa0ccea1e4b54743",
+    "source": "DMD",
+    "translation": {
+      "id": "keyword-fa0ccea1e4b54743",
+      "nameEn": "DMD",
+      "nameZh": "动态模态分解"
+    },
+    "papers": [
+      {
+        "title": "Efficient Parametric SVD of Koopman Operator for Stochastic Dynamical Systems",
+        "abstract": "The Koopman operator provides a principled framework for analyzing nonlinear dynamical systems through linear operator theory. Recent advances in dynamic mode decomposition (DMD) have shown that trajectory data can be used to identify dominant modes of a system in a data-driven manner. Building on this idea, deep learning methods such as VAMPnet and DPNet have been proposed to learn the leading singular subspaces of the Koopman operator. However, these methods require backpropagation through potentially numerically unstable operations on empirical second moment matrices, such as singular value decomposition and matrix inversion, during objective computation, which can introduce biased gradient estimates and hinder scalability to large systems. In this work, we propose a scalable and conceptually simple method for learning the top-$k$ singular functions of the Koopman operator for stochastic dynamical systems based on the idea of low-rank approximation. Our approach eliminates the need for unstable linear-algebraic operations and integrates easily into modern deep learning pipelines. Empirical results demonstrate that the learned singular subspaces are both reliable and effective for downstream tasks such as eigen-analysis and multi-step prediction."
+      }
+    ]
+  },
+  {
+    "id": "keyword-e078c0b43a279947",
+    "source": "DPNets",
+    "translation": {
+      "id": "keyword-e078c0b43a279947",
+      "nameEn": "DPNets",
+      "nameZh": "DPNets网络"
+    },
+    "papers": [
+      {
+        "title": "Efficient Parametric SVD of Koopman Operator for Stochastic Dynamical Systems",
+        "abstract": "The Koopman operator provides a principled framework for analyzing nonlinear dynamical systems through linear operator theory. Recent advances in dynamic mode decomposition (DMD) have shown that trajectory data can be used to identify dominant modes of a system in a data-driven manner. Building on this idea, deep learning methods such as VAMPnet and DPNet have been proposed to learn the leading singular subspaces of the Koopman operator. However, these methods require backpropagation through potentially numerically unstable operations on empirical second moment matrices, such as singular value decomposition and matrix inversion, during objective computation, which can introduce biased gradient estimates and hinder scalability to large systems. In this work, we propose a scalable and conceptually simple method for learning the top-$k$ singular functions of the Koopman operator for stochastic dynamical systems based on the idea of low-rank approximation. Our approach eliminates the need for unstable linear-algebraic operations and integrates easily into modern deep learning pipelines. Empirical results demonstrate that the learned singular subspaces are both reliable and effective for downstream tasks such as eigen-analysis and multi-step prediction."
+      }
+    ]
+  },
+  {
+    "id": "keyword-500e30721a0702fd",
+    "source": "EDA",
+    "translation": {
+      "id": "keyword-500e30721a0702fd",
+      "nameEn": "Electronic design automation",
+      "nameZh": "电子设计自动化"
+    },
+    "papers": [
+      {
+        "title": "Circuit Transformer: A Transformer That Preserves Logical Equivalence",
+        "abstract": "Implementing Boolean functions with circuits consisting of logic gates is fundamental in digital computer design. However, the implemented circuit must be exactly equivalent, which hinders generative neural approaches on this task due to their occasionally wrong predictions. In this study, we introduce a generative neural model, the “Circuit Transformer”, which eliminates such wrong predictions and produces logic circuits strictly equivalent to given Boolean functions. The main idea is a carefully designed decoding mechanism that builds a circuit step-by-step by generating tokens, which has beneficial “cutoff properties” that block a candidate token once it invalidate equivalence. In such a way, the proposed model works similar to typical LLMs while logical equivalence is strictly preserved. A Markov decision process formulation is also proposed for optimizing certain objectives of circuits. Experimentally, we trained an 88-million-parameter Circuit Transformer to generate equivalent yet more compact forms of input circuits, outperforming existing neural approaches on both synthetic and real world benchmarks, without any violation of equivalence constraints. Code: https://github.com/snowkylin/circuit-transformer"
+      }
+    ]
+  },
+  {
+    "id": "keyword-9b5caa85b1e5d269",
+    "source": "FEAT",
+    "translation": {
+      "id": "keyword-9b5caa85b1e5d269",
+      "nameEn": "FEAT",
+      "nameZh": "FEAT方法"
+    },
+    "papers": [
+      {
+        "title": "FEAT-KD: Learning Concise Representations for Single and Multi-Target Regression via TabNet Knowledge Distillation",
+        "abstract": "In this work, we propose a novel approach that combines the strengths of FEAT and TabNet through knowledge distillation (KD), which we term FEAT-KD. FEAT is an intrinsically interpretable machine learning (ML) algorithm that constructs a weighted linear combination of concisely-represented features discovered via genetic programming optimization, which can often be inefficient. FEAT-KD leverages TabNet's deep-learning-based optimization and feature selection mechanisms instead. FEAT-KD finds a weighted linear combination of concisely-represented, symbolic features that are derived from piece-wise distillation of a trained TabNet model. We analyze FEAT-KD on regression tasks from two perspectives: (i) compared to TabNet, FEAT-KD significantly reduces model complexity while retaining competitive predictive performance, effectively converting a black-box deep learning model into a more interpretable white-box representation, (ii) compared to FEAT, our method consistently outperforms in prediction accuracy, produces more compact models, and reduces the complexity of learned symbolic expressions. In addition, we demonstrate that FEAT-KD easily supports multi-target regression, in which the shared features contribute to the interpretability of the system. Our results suggest that FEAT-KD is a promising direction for interpretable ML, bridging the gap between deep learning's predictive power and the intrinsic transparency of symbolic models."
+      }
+    ]
+  },
+  {
+    "id": "keyword-3adaa879dad7f31a",
+    "source": "GWL",
+    "translation": {
+      "id": "keyword-3adaa879dad7f31a",
+      "nameEn": "Geometric Weisfeiler-Lehman",
+      "nameZh": "几何Weisfeiler-Lehman方法"
+    },
+    "papers": [
+      {
+        "title": "On the Expressive Power of Sparse Geometric MPNNs",
+        "abstract": "Motivated by applications in chemistry and other sciences, we study the expressive power of message-passing neural networks for geometric graphs, whose node features correspond to 3-dimensional positions. Recent work has shown that such models can separate generic pairs of non-isomorphic geometric graphs, though they may fail to separate some rare and complicated instances. However, these results assume a fully connected graph, where each node possesses complete knowledge of all other nodes. In contrast, often, in application, every node only possesses knowledge of a small number of nearest neighbors. This paper shows that generic pairs of non-isomorphic geometric graphs can be separated by message-passing networks with rotation equivariant features as long as the underlying graph is connected. When only invariant intermediate features are allowed, generic separation is guaranteed for generically globally rigid graphs. We introduce a simple architecture, EGENNET, which achieves our theoretical guarantees and compares favorably with alternative architecture on synthetic and chemical benchmarks"
+      }
+    ]
+  },
+  {
+    "id": "keyword-94274e74a489ca60",
+    "source": "MRV",
+    "translation": {
+      "id": "keyword-94274e74a489ca60",
+      "nameEn": "MRV",
+      "nameZh": "MRV核磁共振方法"
+    },
+    "papers": [
+      {
+        "title": "Counting atoms faster: policy-based nuclear magnetic resonance pulse sequencing for atomic abundance measurement",
+        "abstract": "Quantifying the elemental composition of a material is a general scientific challenge with broad relevance to environmental sustainability. Existing techniques for the measurement of atomic abundances generally require laboratory conditions and expensive equipment. As a result, they cannot be deployed *in situ* without significant capital investment, limiting their proliferation. Measurement techniques based on nuclear magnetic resonance (NMR) hold promise in this setting due to their applicability across the periodic table, their non-destructive manipulation of samples, and their amenability to *in silico* optimization. In this work, we learn policies to modulate NMR pulses for rapid atomic abundance quantification. Our approach involves three inter-operating agents which (1) rapidly align nuclear spins for measurement, (2) quickly force relaxation to equilibrium, and (3) toggle control between agents (1) and (2) to minimize overall measurement time. To demonstrate this technique, we consider a specific use case of low-magnetic-field carbon-13 quantification for low-cost, portable analysis of foodstuffs and soils. We find significant performance improvements relative to traditional NMR pulse sequencing, and discuss limitations on the applicability of this approach."
+      }
+    ]
+  },
+  {
+    "id": "keyword-1b72ed78d2a973a7",
+    "source": "Non-aperiodic substructures",
+    "translation": {
+      "id": "keyword-1b72ed78d2a973a7",
+      "nameEn": "Non-aperiodic substructures",
+      "nameZh": "非非周期子结构"
+    },
+    "papers": [
+      {
+        "title": "From Theory to Practice: Rethinking Green and Martin Kernels for Unleashing Graph Transformers",
+        "abstract": "Graph Transformers (GTs) have emerged as a powerful alternative to message-passing neural networks, yet their performance heavily depends on effectively embedding structural inductive biases. In this work, we introduce novel structural encodings (SEs) grounded in a rigorous analysis of random walks (RWs), leveraging Green and Martin kernels that we have carefully redefined for AI applications while preserving their mathematical essence.These kernels capture the long-term behavior of RWs on graphs and allow for enhanced representation of complex topologies, including non-aperiodic and directed acyclic substructures.Empirical evaluations across eight benchmark datasets demonstrate strong performance across diverse tasks, notably in molecular and circuit domains.We attribute this performance boost to the improved ability of our kernel-based SEs to encode intricate structural information, thereby strengthening the global attention and inductive bias within GTs.This work highlights the effectiveness of theoretically grounded kernel methods in advancing Transformer-based models for graph learning."
+      }
+    ]
+  }
+]

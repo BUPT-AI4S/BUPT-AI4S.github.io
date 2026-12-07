@@ -1,0 +1,1922 @@
+[
+  {
+    "id": "keyword-f5b94695aa030ce1",
+    "nameEn": "Machine Learning based Solvers",
+    "nameZh": "基于机器学习的求解器"
+  },
+  {
+    "id": "keyword-9c5c9386ac75219b",
+    "nameEn": "Machine learning evaluation",
+    "nameZh": "机器学习评估"
+  },
+  {
+    "id": "keyword-75697ec6718e7624",
+    "nameEn": "Machine Learning for Chemistry",
+    "nameZh": "化学机器学习"
+  },
+  {
+    "id": "keyword-f5483f807db2600d",
+    "nameEn": "machine learning for physical sciences",
+    "nameZh": "物理科学机器学习"
+  },
+  {
+    "id": "keyword-221c35a4bce0823c",
+    "nameEn": "Machine learning for science",
+    "nameZh": "科学机器学习"
+  },
+  {
+    "id": "keyword-8f786d154b61ed00",
+    "nameEn": "Machine learning force fields",
+    "nameZh": "机器学习力场"
+  },
+  {
+    "id": "keyword-bbc6735ebfed9dc2",
+    "nameEn": "Machine learning force fields",
+    "nameZh": "机器学习力场"
+  },
+  {
+    "id": "keyword-32cd9840d176e89a",
+    "nameEn": "machine learning framework",
+    "nameZh": "机器学习框架"
+  },
+  {
+    "id": "keyword-01f341fc40cd7930",
+    "nameEn": "Machine learning for PDEs",
+    "nameZh": "偏微分方程机器学习"
+  },
+  {
+    "id": "keyword-3c5fe3c756e864a0",
+    "nameEn": "Machine learning interatomic potentials",
+    "nameZh": "机器学习原子间势"
+  },
+  {
+    "id": "keyword-8b92e668c532fc2a",
+    "nameEn": "machine learning platform",
+    "nameZh": "机器学习平台"
+  },
+  {
+    "id": "keyword-59ddab3c58ab2b69",
+    "nameEn": "Machine Learning Potentials",
+    "nameZh": "机器学习势能"
+  },
+  {
+    "id": "keyword-6c2725fa01135e08",
+    "nameEn": "Machine Learning Theory",
+    "nameZh": "机器学习理论"
+  },
+  {
+    "id": "keyword-b3b1c16ca6c5bdbe",
+    "nameEn": "machine learning-guided design",
+    "nameZh": "机器学习引导设计"
+  },
+  {
+    "id": "keyword-afb8f264699633b6",
+    "nameEn": "machine vision",
+    "nameZh": "机器视觉"
+  },
+  {
+    "id": "keyword-edeef1bea6a2ffe7",
+    "nameEn": "Machine learning interatomic potentials",
+    "nameZh": "机器学习原子间势"
+  },
+  {
+    "id": "keyword-434774a40e2231fe",
+    "nameEn": "Machine learning",
+    "nameZh": "机器学习"
+  },
+  {
+    "id": "keyword-222e292d98107dd3",
+    "nameEn": "Masked autoencoders",
+    "nameZh": "掩码自编码器"
+  },
+  {
+    "id": "keyword-8db75186a35196d1",
+    "nameEn": "Magnetic resonance imaging",
+    "nameZh": "磁共振成像"
+  },
+  {
+    "id": "keyword-32d26d36e57a58f8",
+    "nameEn": "magnetization",
+    "nameZh": "磁化"
+  },
+  {
+    "id": "keyword-d1c442889389871e",
+    "nameEn": "Magnetoencephalography",
+    "nameZh": "脑磁图"
+  },
+  {
+    "id": "keyword-1396c44d5f128c9b",
+    "nameEn": "Mamba",
+    "nameZh": "Mamba模型"
+  },
+  {
+    "id": "keyword-033feabbd0c1f0d2",
+    "nameEn": "Mamba Network",
+    "nameZh": "Mamba网络"
+  },
+  {
+    "id": "keyword-f193b6fb33728c6d",
+    "nameEn": "Manhattan represenetation",
+    "nameZh": "曼哈顿表示"
+  },
+  {
+    "id": "keyword-9dee647e873bda2d",
+    "nameEn": "Manifold Denoising",
+    "nameZh": "流形去噪"
+  },
+  {
+    "id": "keyword-8cf1e78958d1001c",
+    "nameEn": "Manifold Learning",
+    "nameZh": "流形学习"
+  },
+  {
+    "id": "keyword-c0f580d8306c4909",
+    "nameEn": "manipulation",
+    "nameZh": "操作"
+  },
+  {
+    "id": "keyword-6862ca54ce9da9a5",
+    "nameEn": "many-body methods",
+    "nameZh": "多体方法"
+  },
+  {
+    "id": "keyword-09984aec40ba29e8",
+    "nameEn": "Many-body System",
+    "nameZh": "多体系统"
+  },
+  {
+    "id": "keyword-a20274ee2f7f1697",
+    "nameEn": "MAPF",
+    "nameZh": "多智能体路径规划"
+  },
+  {
+    "id": "keyword-65154460121de589",
+    "nameEn": "Marchenko-Pastur Law",
+    "nameZh": "Marchenko-Pastur定律"
+  },
+  {
+    "id": "keyword-133c9cf86595e4b2",
+    "nameEn": "Marginal recoverability",
+    "nameZh": "边缘可恢复性"
+  },
+  {
+    "id": "keyword-5d05d33d7404cef1",
+    "nameEn": "Markov bridges",
+    "nameZh": "马尔可夫桥"
+  },
+  {
+    "id": "keyword-89aab92b3300b0bf",
+    "nameEn": "Markov bridges",
+    "nameZh": "马尔可夫桥"
+  },
+  {
+    "id": "keyword-66afd2388e4a513b",
+    "nameEn": "Markov Categories",
+    "nameZh": "马尔可夫范畴"
+  },
+  {
+    "id": "keyword-14ae9608704f258e",
+    "nameEn": "Markov chain Monte Carlo",
+    "nameZh": "马尔可夫链蒙特卡洛"
+  },
+  {
+    "id": "keyword-1f3bb9a2d27ba6fe",
+    "nameEn": "Markov process",
+    "nameZh": "马尔可夫过程"
+  },
+  {
+    "id": "keyword-e08584baac6f178b",
+    "nameEn": "Markovian Gaussian Processes",
+    "nameZh": "马尔可夫高斯过程"
+  },
+  {
+    "id": "keyword-67011d678884edb6",
+    "nameEn": "Markovian Regularization",
+    "nameZh": "马尔可夫正则化"
+  },
+  {
+    "id": "keyword-65b8ffdc93088cf7",
+    "nameEn": "markovian simulators",
+    "nameZh": "马尔可夫模拟器"
+  },
+  {
+    "id": "keyword-6bf8c68c7236258a",
+    "nameEn": "Martin Kernel",
+    "nameZh": "马丁核"
+  },
+  {
+    "id": "keyword-b02f9ac1b054d568",
+    "nameEn": "Mask-based pretraining",
+    "nameZh": "基于掩码的预训练"
+  },
+  {
+    "id": "keyword-9d802774a842e22a",
+    "nameEn": "Masked Acoustic Token Modeling",
+    "nameZh": "掩码声学词元建模"
+  },
+  {
+    "id": "keyword-ccc7a7d3c1a32ace",
+    "nameEn": "Masked autoencoders",
+    "nameZh": "掩码自编码器"
+  },
+  {
+    "id": "keyword-964775fe6f0564b7",
+    "nameEn": "masked autoregressive models",
+    "nameZh": "掩码自回归模型"
+  },
+  {
+    "id": "keyword-feee0baeb399750b",
+    "nameEn": "masked image modeling",
+    "nameZh": "掩码图像建模"
+  },
+  {
+    "id": "keyword-3c00f532672cce14",
+    "nameEn": "masked language modeling",
+    "nameZh": "掩码语言建模"
+  },
+  {
+    "id": "keyword-196836ba1712fd44",
+    "nameEn": "Masked loss",
+    "nameZh": "掩码损失"
+  },
+  {
+    "id": "keyword-0ba6b85d20e579de",
+    "nameEn": "masked modeling",
+    "nameZh": "掩码建模"
+  },
+  {
+    "id": "keyword-bd2d26e79a308d19",
+    "nameEn": "masking diffusion",
+    "nameZh": "掩码扩散"
+  },
+  {
+    "id": "keyword-b5a38b4ad590ec54",
+    "nameEn": "mass conservation",
+    "nameZh": "质量守恒"
+  },
+  {
+    "id": "keyword-504ffbb5e6ed2541",
+    "nameEn": "Mass spectra",
+    "nameZh": "质谱"
+  },
+  {
+    "id": "keyword-b51d2b8f407c1713",
+    "nameEn": "Mass Spectrometry",
+    "nameZh": "质谱法"
+  },
+  {
+    "id": "keyword-a2f7c9cfad46f88a",
+    "nameEn": "Mass spectra",
+    "nameZh": "质谱"
+  },
+  {
+    "id": "keyword-e0705e68b0468289",
+    "nameEn": "matching",
+    "nameZh": "匹配"
+  },
+  {
+    "id": "keyword-2083c31984673920",
+    "nameEn": "Matching & Motion",
+    "nameZh": "匹配与运动"
+  },
+  {
+    "id": "keyword-40b30b4e8f0d1370",
+    "nameEn": "Materials",
+    "nameZh": "材料"
+  },
+  {
+    "id": "keyword-31dd6e2368b3aaaf",
+    "nameEn": "Materials design",
+    "nameZh": "材料设计"
+  },
+  {
+    "id": "keyword-2661aa63c02bfcd3",
+    "nameEn": "Material Discovery",
+    "nameZh": "材料发现"
+  },
+  {
+    "id": "keyword-e7247fe73ad8a699",
+    "nameEn": "material estimation",
+    "nameZh": "材料估计"
+  },
+  {
+    "id": "keyword-466e998d5c6c9810",
+    "nameEn": "Materials generation",
+    "nameZh": "材料生成"
+  },
+  {
+    "id": "keyword-1ef6f0601b3e64e7",
+    "nameEn": "Material property prediction",
+    "nameZh": "材料性质预测"
+  },
+  {
+    "id": "keyword-5ef3d76cb409e1cd",
+    "nameEn": "Materials science",
+    "nameZh": "材料科学"
+  },
+  {
+    "id": "keyword-223d37a610ffa2a6",
+    "nameEn": "material structure prediction",
+    "nameZh": "材料结构预测"
+  },
+  {
+    "id": "keyword-67aa9978cb4f10c0",
+    "nameEn": "Material structure representation",
+    "nameZh": "材料结构表示"
+  },
+  {
+    "id": "keyword-afba1a0ce1c8af74",
+    "nameEn": "Materials",
+    "nameZh": "材料"
+  },
+  {
+    "id": "keyword-07529bf7ce0fb941",
+    "nameEn": "Materials design",
+    "nameZh": "材料设计"
+  },
+  {
+    "id": "keyword-85bc1d04f7fe1b0e",
+    "nameEn": "Materials generation",
+    "nameZh": "材料生成"
+  },
+  {
+    "id": "keyword-820f9546a3cc4db0",
+    "nameEn": "Materials science",
+    "nameZh": "材料科学"
+  },
+  {
+    "id": "keyword-58a6d6801ae771e6",
+    "nameEn": "Mathematics",
+    "nameZh": "数学"
+  },
+  {
+    "id": "keyword-95902e3a2300ae4d",
+    "nameEn": "math QA",
+    "nameZh": "数学问答"
+  },
+  {
+    "id": "keyword-22c19519bb928b57",
+    "nameEn": "Mathematical reasoning",
+    "nameZh": "数学推理"
+  },
+  {
+    "id": "keyword-4f55d4663b896876",
+    "nameEn": "Mathematical Constants",
+    "nameZh": "数学常数"
+  },
+  {
+    "id": "keyword-9593cff2c8bf3944",
+    "nameEn": "Mathematical Discovery",
+    "nameZh": "数学发现"
+  },
+  {
+    "id": "keyword-9c5912b3b4e424b6",
+    "nameEn": "Mathematical Modeling Agent",
+    "nameZh": "数学建模智能体"
+  },
+  {
+    "id": "keyword-850ce57e71c3066c",
+    "nameEn": "Mathematical reasoning",
+    "nameZh": "数学推理"
+  },
+  {
+    "id": "keyword-c90e097e46db1931",
+    "nameEn": "Mathematics",
+    "nameZh": "数学"
+  },
+  {
+    "id": "keyword-df7c7c91f2d58231",
+    "nameEn": "Matrix Completion",
+    "nameZh": "矩阵补全"
+  },
+  {
+    "id": "keyword-ee1a492f755071a9",
+    "nameEn": "matrix factorization",
+    "nameZh": "矩阵分解"
+  },
+  {
+    "id": "keyword-9eee7e418f8d4df9",
+    "nameEn": "Matrix Preconditioning",
+    "nameZh": "矩阵预条件"
+  },
+  {
+    "id": "keyword-f10fd13542eec303",
+    "nameEn": "Maximum marginal likelihood estimation",
+    "nameZh": "最大边缘似然估计"
+  },
+  {
+    "id": "keyword-06a9fcfd1facc643",
+    "nameEn": "Monte Carlo tree search",
+    "nameZh": "蒙特卡洛树搜索"
+  },
+  {
+    "id": "keyword-39dfc11612a10fba",
+    "nameEn": "MDRNN",
+    "nameZh": "多维循环神经网络"
+  },
+  {
+    "id": "keyword-b2bf1e9fd4a4fafa",
+    "nameEn": "Mean Field Equations",
+    "nameZh": "平均场方程"
+  },
+  {
+    "id": "keyword-e7bb27f9865a57f7",
+    "nameEn": "mean field game",
+    "nameZh": "平均场博弈"
+  },
+  {
+    "id": "keyword-ad6819cc30a689de",
+    "nameEn": "mean-field Langevin dynamics",
+    "nameZh": "平均场朗之万动力学"
+  },
+  {
+    "id": "keyword-416a22c0fd5659ba",
+    "nameEn": "Mean-field limits",
+    "nameZh": "平均场极限"
+  },
+  {
+    "id": "keyword-b8fb7d640e16f6e2",
+    "nameEn": "Mean-field limits",
+    "nameZh": "平均场极限"
+  },
+  {
+    "id": "keyword-75401129ddb48b74",
+    "nameEn": "Measurement Overhead",
+    "nameZh": "测量开销"
+  },
+  {
+    "id": "keyword-94858baf06e606e1",
+    "nameEn": "mechanical design",
+    "nameZh": "机械设计"
+  },
+  {
+    "id": "keyword-2676f994e2a51aa2",
+    "nameEn": "mechanism design",
+    "nameZh": "机制设计"
+  },
+  {
+    "id": "keyword-7b04d5e9e62e0196",
+    "nameEn": "Mechanistic Interpretability",
+    "nameZh": "机制可解释性"
+  },
+  {
+    "id": "keyword-463770b500b29fc0",
+    "nameEn": "mechanistic modelling",
+    "nameZh": "机理建模"
+  },
+  {
+    "id": "keyword-a99285290574d84a",
+    "nameEn": "medial entorhinal cortex",
+    "nameZh": "内嗅皮层内侧区"
+  },
+  {
+    "id": "keyword-66c78d8465fa5a94",
+    "nameEn": "Mediation Pathways Inference",
+    "nameZh": "中介路径推断"
+  },
+  {
+    "id": "keyword-948dbde67a8ef961",
+    "nameEn": "medical",
+    "nameZh": "医学"
+  },
+  {
+    "id": "keyword-738ac76417394ca0",
+    "nameEn": "Medical & Scientific Vision",
+    "nameZh": "医学与科学视觉"
+  },
+  {
+    "id": "keyword-dc789cc6396123de",
+    "nameEn": "Medical AI",
+    "nameZh": "医学人工智能"
+  },
+  {
+    "id": "keyword-a8f89ac32d849a50",
+    "nameEn": "Medical application",
+    "nameZh": "医学应用"
+  },
+  {
+    "id": "keyword-22b66719230c7614",
+    "nameEn": "medical data",
+    "nameZh": "医疗数据"
+  },
+  {
+    "id": "keyword-db8ef4d6ed9fe2e4",
+    "nameEn": "Medical Dataset",
+    "nameZh": "医疗数据集"
+  },
+  {
+    "id": "keyword-8f51367925da514f",
+    "nameEn": "Medical foundation model",
+    "nameZh": "医学基础模型"
+  },
+  {
+    "id": "keyword-4b1c7f521bc84227",
+    "nameEn": "medical image analysis",
+    "nameZh": "医学图像分析"
+  },
+  {
+    "id": "keyword-619cb699989490ab",
+    "nameEn": "Medical Image Denoising",
+    "nameZh": "医学图像去噪"
+  },
+  {
+    "id": "keyword-6fef6bed7807be21",
+    "nameEn": "Medical image segmentaton",
+    "nameZh": "医学图像分割"
+  },
+  {
+    "id": "keyword-1cf02826b37b2fdd",
+    "nameEn": "Medical Imaging",
+    "nameZh": "医学成像"
+  },
+  {
+    "id": "keyword-b16f9762aad109f5",
+    "nameEn": "Medical Lay Language Generation",
+    "nameZh": "医学通俗语言生成"
+  },
+  {
+    "id": "keyword-05c5c2439c09fee1",
+    "nameEn": "medical machine learning",
+    "nameZh": "医学机器学习"
+  },
+  {
+    "id": "keyword-a429e98bd1789b47",
+    "nameEn": "Medical video generation",
+    "nameZh": "医学视频生成"
+  },
+  {
+    "id": "keyword-a01b3a1b0fcccc7a",
+    "nameEn": "MedMNIST3D",
+    "nameZh": "MedMNIST3D医学图像数据集"
+  },
+  {
+    "id": "keyword-8e27a54bdd369248",
+    "nameEn": "Magnetoencephalography",
+    "nameZh": "脑磁图"
+  },
+  {
+    "id": "keyword-7717a57ec3d7fb93",
+    "nameEn": "MEI",
+    "nameZh": "最大激活输入"
+  },
+  {
+    "id": "keyword-c064fbca9d9de8dd",
+    "nameEn": "Memory",
+    "nameZh": "记忆"
+  },
+  {
+    "id": "keyword-4d6410dae7922672",
+    "nameEn": "Memory efficiency",
+    "nameZh": "内存效率"
+  },
+  {
+    "id": "keyword-23c2df83c5810ac5",
+    "nameEn": "Memory efficiency",
+    "nameZh": "内存效率"
+  },
+  {
+    "id": "keyword-cb61bcc5128e1340",
+    "nameEn": "memory efficient fine tuning",
+    "nameZh": "内存高效微调"
+  },
+  {
+    "id": "keyword-c7546d297d6b70dc",
+    "nameEn": "memory models",
+    "nameZh": "记忆模型"
+  },
+  {
+    "id": "keyword-1f8018343c8f0027",
+    "nameEn": "memory optimization",
+    "nameZh": "内存优化"
+  },
+  {
+    "id": "keyword-936d6d5fe0793f28",
+    "nameEn": "Memory-based architecture",
+    "nameZh": "基于记忆的架构"
+  },
+  {
+    "id": "keyword-49672ed5a4198a33",
+    "nameEn": "MEMS Gyroscopes",
+    "nameZh": "微机电系统陀螺仪"
+  },
+  {
+    "id": "keyword-32612f71119a02d8",
+    "nameEn": "Mental Disorders",
+    "nameZh": "精神障碍"
+  },
+  {
+    "id": "keyword-d30ca7a7a32bf577",
+    "nameEn": "mesh",
+    "nameZh": "网格"
+  },
+  {
+    "id": "keyword-ae254a7be5d03027",
+    "nameEn": "Mesh adaptation",
+    "nameZh": "网格自适应"
+  },
+  {
+    "id": "keyword-2dd5e071ea3cacce",
+    "nameEn": "Mesh adaptation",
+    "nameZh": "网格自适应"
+  },
+  {
+    "id": "keyword-975a383ed93b4e99",
+    "nameEn": "Mesh Generation",
+    "nameZh": "网格生成"
+  },
+  {
+    "id": "keyword-e0ff10bced7fb9a9",
+    "nameEn": "message flows",
+    "nameZh": "消息流"
+  },
+  {
+    "id": "keyword-1b9491601a342f3f",
+    "nameEn": "Message Passing",
+    "nameZh": "消息传递"
+  },
+  {
+    "id": "keyword-011bf1e5912b9863",
+    "nameEn": "Message Passing Networks",
+    "nameZh": "消息传递网络"
+  },
+  {
+    "id": "keyword-3cff06a101505082",
+    "nameEn": "Messenger RNA (mRNA)",
+    "nameZh": "信使RNA"
+  },
+  {
+    "id": "keyword-654da3fa6b439fcd",
+    "nameEn": "Meta Learning",
+    "nameZh": "元学习"
+  },
+  {
+    "id": "keyword-e0aefb27335f3826",
+    "nameEn": "Meta pseudo label",
+    "nameZh": "元伪标签"
+  },
+  {
+    "id": "keyword-96842ddef8b80edf",
+    "nameEn": "Meta-Black-Box Optimization",
+    "nameZh": "元黑箱优化"
+  },
+  {
+    "id": "keyword-80235ab6b70687ee",
+    "nameEn": "Meta-stability",
+    "nameZh": "亚稳态"
+  },
+  {
+    "id": "keyword-2ac0f9b9c6ccd2cd",
+    "nameEn": "Metabolomics",
+    "nameZh": "代谢组学"
+  },
+  {
+    "id": "keyword-051f622c5e0b87f0",
+    "nameEn": "metagenomics",
+    "nameZh": "宏基因组学"
+  },
+  {
+    "id": "keyword-1fd4137f16b3cea9",
+    "nameEn": "Metal-organic frameworks",
+    "nameZh": "金属有机框架"
+  },
+  {
+    "id": "keyword-8197aa9e5a2fd51d",
+    "nameEn": "Metal-organic frameworks",
+    "nameZh": "金属有机框架"
+  },
+  {
+    "id": "keyword-b674eec73ad14b8a",
+    "nameEn": "metamaterial",
+    "nameZh": "超材料"
+  },
+  {
+    "id": "keyword-c08571c7dcd04b9a",
+    "nameEn": "Meteorological Post-processing",
+    "nameZh": "气象后处理"
+  },
+  {
+    "id": "keyword-4fe809b0f0f74873",
+    "nameEn": "metric graphs",
+    "nameZh": "度量图"
+  },
+  {
+    "id": "keyword-8593c45048d3ed1f",
+    "nameEn": "Metric Learning",
+    "nameZh": "度量学习"
+  },
+  {
+    "id": "keyword-3fa1feeb5033ec6b",
+    "nameEn": "Microstimulation",
+    "nameZh": "微刺激"
+  },
+  {
+    "id": "keyword-3a738c174768e70f",
+    "nameEn": "microenvironments",
+    "nameZh": "微环境"
+  },
+  {
+    "id": "keyword-834fedc514ace386",
+    "nameEn": "Microscopic Blood Cell Analysis",
+    "nameZh": "显微血细胞分析"
+  },
+  {
+    "id": "keyword-da4bdbf1c059d032",
+    "nameEn": "Microscopy",
+    "nameZh": "显微镜技术"
+  },
+  {
+    "id": "keyword-a03cb9eceea8bd84",
+    "nameEn": "Microscopy Imaging",
+    "nameZh": "显微成像"
+  },
+  {
+    "id": "keyword-0009cdee4152af08",
+    "nameEn": "Microstimulation",
+    "nameZh": "微刺激"
+  },
+  {
+    "id": "keyword-e55537248df1354f",
+    "nameEn": "mid-level vision",
+    "nameZh": "中层视觉"
+  },
+  {
+    "id": "keyword-4950e74609c15771",
+    "nameEn": "minimax optimization",
+    "nameZh": "极小极大优化"
+  },
+  {
+    "id": "keyword-3cd63b6625b921d3",
+    "nameEn": "minimum description length",
+    "nameZh": "最小描述长度"
+  },
+  {
+    "id": "keyword-10d21c6354c4e983",
+    "nameEn": "Minimum entropy coupling",
+    "nameZh": "最小熵耦合"
+  },
+  {
+    "id": "keyword-9c83934b7fa2e191",
+    "nameEn": "Mirror descent",
+    "nameZh": "镜像下降"
+  },
+  {
+    "id": "keyword-ab1f4ed43e89ce76",
+    "nameEn": "mirror maps",
+    "nameZh": "镜像映射"
+  },
+  {
+    "id": "keyword-6be3ec2910ffddac",
+    "nameEn": "Model misspecification",
+    "nameZh": "模型设定错误"
+  },
+  {
+    "id": "keyword-c63a2e9079237f40",
+    "nameEn": "Missing Data",
+    "nameZh": "缺失数据"
+  },
+  {
+    "id": "keyword-eb3d7aaec1c24aa8",
+    "nameEn": "Missing Not at Random",
+    "nameZh": "非随机缺失"
+  },
+  {
+    "id": "keyword-7fd27e6c11be2f32",
+    "nameEn": "missing values",
+    "nameZh": "缺失值"
+  },
+  {
+    "id": "keyword-db562f84d8e6af53",
+    "nameEn": "Model misspecification",
+    "nameZh": "模型设定错误"
+  },
+  {
+    "id": "keyword-6fa1b11b3ea8e302",
+    "nameEn": "Mixture models",
+    "nameZh": "混合模型"
+  },
+  {
+    "id": "keyword-784844405855546a",
+    "nameEn": "Mixture models",
+    "nameZh": "混合模型"
+  },
+  {
+    "id": "keyword-49b907abe37c49ed",
+    "nameEn": "Mixture of experts",
+    "nameZh": "混合专家模型"
+  },
+  {
+    "id": "keyword-4fce3d74827982cb",
+    "nameEn": "Mixture Property Prediction",
+    "nameZh": "混合物性质预测"
+  },
+  {
+    "id": "keyword-4affd50faa427d2e",
+    "nameEn": "Mixture of experts",
+    "nameZh": "混合专家模型"
+  },
+  {
+    "id": "keyword-f42e8fbfe164f917",
+    "nameEn": "ML for Drug Discovery",
+    "nameZh": "药物发现机器学习"
+  },
+  {
+    "id": "keyword-03f919b328d77d1b",
+    "nameEn": "Machine learning for PDEs",
+    "nameZh": "偏微分方程机器学习"
+  },
+  {
+    "id": "keyword-dc52775c29a770a9",
+    "nameEn": "ML4Materials",
+    "nameZh": "材料机器学习"
+  },
+  {
+    "id": "keyword-8dc37977ea9d8903",
+    "nameEn": "Machine learning for science",
+    "nameZh": "科学机器学习"
+  },
+  {
+    "id": "keyword-71f70c97827b8211",
+    "nameEn": "Multimodal large language models",
+    "nameZh": "多模态大语言模型"
+  },
+  {
+    "id": "keyword-75d68d8b4d9ace5d",
+    "nameEn": "mllm-as-a-judge",
+    "nameZh": "多模态大语言模型评判"
+  },
+  {
+    "id": "keyword-2a3db12abb1d6a9e",
+    "nameEn": "Multimodal large language models",
+    "nameZh": "多模态大语言模型"
+  },
+  {
+    "id": "keyword-16314fa6adb68da6",
+    "nameEn": "MLM",
+    "nameZh": "掩码语言模型"
+  },
+  {
+    "id": "keyword-836430136760a5a6",
+    "nameEn": "Model aggregation",
+    "nameZh": "模型聚合"
+  },
+  {
+    "id": "keyword-92cfcb9ed3b8bd76",
+    "nameEn": "Model Alignment",
+    "nameZh": "模型对齐"
+  },
+  {
+    "id": "keyword-69eb415cfa1975f9",
+    "nameEn": "Model Evaluation",
+    "nameZh": "模型评估"
+  },
+  {
+    "id": "keyword-91c836d87163413d",
+    "nameEn": "model evidence",
+    "nameZh": "模型证据"
+  },
+  {
+    "id": "keyword-bbb23593e1363d7b",
+    "nameEn": "model merging",
+    "nameZh": "模型合并"
+  },
+  {
+    "id": "keyword-8b743e0d3c9390c5",
+    "nameEn": "Model predictive control",
+    "nameZh": "模型预测控制"
+  },
+  {
+    "id": "keyword-42d16186a5b8a622",
+    "nameEn": "Model Recovery",
+    "nameZh": "模型恢复"
+  },
+  {
+    "id": "keyword-18ad02dd8d7e98f5",
+    "nameEn": "Model Security",
+    "nameZh": "模型安全"
+  },
+  {
+    "id": "keyword-026ee92c48f309f0",
+    "nameEn": "model selection",
+    "nameZh": "模型选择"
+  },
+  {
+    "id": "keyword-13a682cfba0225bf",
+    "nameEn": "model-based architecture",
+    "nameZh": "基于模型的架构"
+  },
+  {
+    "id": "keyword-60027a74aab3e2cf",
+    "nameEn": "Model-Based Clustering",
+    "nameZh": "基于模型的聚类"
+  },
+  {
+    "id": "keyword-7b4e9c38773a41b2",
+    "nameEn": "Model-Based Optimization",
+    "nameZh": "基于模型的优化"
+  },
+  {
+    "id": "keyword-ddaed4421873e03e",
+    "nameEn": "Model-free Selective Inference",
+    "nameZh": "无模型选择性推断"
+  },
+  {
+    "id": "keyword-15912daf2e6b3628",
+    "nameEn": "Model-level explanation",
+    "nameZh": "模型级解释"
+  },
+  {
+    "id": "keyword-8bf0a310cd7671da",
+    "nameEn": "model-order reduction",
+    "nameZh": "模型降阶"
+  },
+  {
+    "id": "keyword-bb86c6755eba7cbe",
+    "nameEn": "Modeling Derivatives",
+    "nameZh": "导数建模"
+  },
+  {
+    "id": "keyword-cb86499f75a7fb3b",
+    "nameEn": "modular systems",
+    "nameZh": "模块化系统"
+  },
+  {
+    "id": "keyword-92efb49a3bc6365f",
+    "nameEn": "modularisation",
+    "nameZh": "模块化"
+  },
+  {
+    "id": "keyword-f06fe3a6065d5e73",
+    "nameEn": "Modularity",
+    "nameZh": "模块性"
+  },
+  {
+    "id": "keyword-d852aeebe7e6b7b4",
+    "nameEn": "Molecular Activity",
+    "nameZh": "分子活性"
+  },
+  {
+    "id": "keyword-8a613f3dc4b921ee",
+    "nameEn": "molecular assembly",
+    "nameZh": "分子组装"
+  },
+  {
+    "id": "keyword-4395648a4af7e0b2",
+    "nameEn": "Molecular Binder Design",
+    "nameZh": "分子结合剂设计"
+  },
+  {
+    "id": "keyword-3470eda74ab51078",
+    "nameEn": "Molecular Comprehension",
+    "nameZh": "分子理解"
+  },
+  {
+    "id": "keyword-401aa2184f8c92fd",
+    "nameEn": "molecular conformation prediction",
+    "nameZh": "分子构象预测"
+  },
+  {
+    "id": "keyword-3ac45932552b3338",
+    "nameEn": "Molecular Conformations",
+    "nameZh": "分子构象"
+  },
+  {
+    "id": "keyword-0e8d326768bfa2d1",
+    "nameEn": "molecular conformer generation",
+    "nameZh": "分子构象生成"
+  },
+  {
+    "id": "keyword-505a578305beff00",
+    "nameEn": "Molecular Conformers",
+    "nameZh": "分子构象"
+  },
+  {
+    "id": "keyword-cf239627c0ab9643",
+    "nameEn": "molecular crystallization",
+    "nameZh": "分子结晶"
+  },
+  {
+    "id": "keyword-8456471bc0389a40",
+    "nameEn": "molecular data",
+    "nameZh": "分子数据"
+  },
+  {
+    "id": "keyword-a17755a956f9c959",
+    "nameEn": "Molecular design",
+    "nameZh": "分子设计"
+  },
+  {
+    "id": "keyword-256851c86aa85c2c",
+    "nameEn": "Molecular Docking",
+    "nameZh": "分子对接"
+  },
+  {
+    "id": "keyword-4c5eb4f4043c8060",
+    "nameEn": "Molecular Dynamics",
+    "nameZh": "分子动力学"
+  },
+  {
+    "id": "keyword-a14c806902eff0b4",
+    "nameEn": "Molecular force fields",
+    "nameZh": "分子力场"
+  },
+  {
+    "id": "keyword-61c77e3ebf601a11",
+    "nameEn": "Molecular force fields",
+    "nameZh": "分子力场"
+  },
+  {
+    "id": "keyword-ae4dd5bc28bfadd0",
+    "nameEn": "Molecular generation",
+    "nameZh": "分子生成"
+  },
+  {
+    "id": "keyword-57e063bf5ffaaf4d",
+    "nameEn": "molecular grammar",
+    "nameZh": "分子语法"
+  },
+  {
+    "id": "keyword-bb22c112e067037b",
+    "nameEn": "Molecular ground-state conformation",
+    "nameZh": "分子基态构象"
+  },
+  {
+    "id": "keyword-270d5136a844b5ea",
+    "nameEn": "Molecular modeling",
+    "nameZh": "分子建模"
+  },
+  {
+    "id": "keyword-1a0cdf1c30314fae",
+    "nameEn": "Molecular optimization",
+    "nameZh": "分子优化"
+  },
+  {
+    "id": "keyword-23a4649b9aff3984",
+    "nameEn": "Molecular Pre-training Model",
+    "nameZh": "分子预训练模型"
+  },
+  {
+    "id": "keyword-42fd8fa7360e7929",
+    "nameEn": "Molecular pretrained representation",
+    "nameZh": "分子预训练表示"
+  },
+  {
+    "id": "keyword-01672609612103ce",
+    "nameEn": "Molecular Property",
+    "nameZh": "分子性质"
+  },
+  {
+    "id": "keyword-b0239c4ae4879749",
+    "nameEn": "Molecular property prediction",
+    "nameZh": "分子性质预测"
+  },
+  {
+    "id": "keyword-2adaa75cff9cfe9a",
+    "nameEn": "Molecular relational learning",
+    "nameZh": "分子关系学习"
+  },
+  {
+    "id": "keyword-a1e19d0fafc0a22f",
+    "nameEn": "Molecular Representation",
+    "nameZh": "分子表示"
+  },
+  {
+    "id": "keyword-f05aeb0cc6888cbf",
+    "nameEn": "Molecular representation learning",
+    "nameZh": "分子表示学习"
+  },
+  {
+    "id": "keyword-34f17d747201d7ec",
+    "nameEn": "Molecular Science",
+    "nameZh": "分子科学"
+  },
+  {
+    "id": "keyword-4f44dcdb73b11775",
+    "nameEn": "molecular spectra",
+    "nameZh": "分子光谱"
+  },
+  {
+    "id": "keyword-813518e8df975ec5",
+    "nameEn": "Molecular Surfaces",
+    "nameZh": "分子表面"
+  },
+  {
+    "id": "keyword-018b9341bf8124ca",
+    "nameEn": "molecular systems",
+    "nameZh": "分子系统"
+  },
+  {
+    "id": "keyword-c84bf02419eeac55",
+    "nameEn": "molecular-language alignment",
+    "nameZh": "分子与语言对齐"
+  },
+  {
+    "id": "keyword-cd282cd375dcc40a",
+    "nameEn": "Molecules",
+    "nameZh": "分子"
+  },
+  {
+    "id": "keyword-c5c297aa8cb73e95",
+    "nameEn": "Molecular design",
+    "nameZh": "分子设计"
+  },
+  {
+    "id": "keyword-7d51598a85e07786",
+    "nameEn": "Molecular generation",
+    "nameZh": "分子生成"
+  },
+  {
+    "id": "keyword-0945b9c76c1055b2",
+    "nameEn": "Molecule Generation Benchmark",
+    "nameZh": "分子生成基准"
+  },
+  {
+    "id": "keyword-f4ec9428aaa6143b",
+    "nameEn": "molecule graph",
+    "nameZh": "分子图"
+  },
+  {
+    "id": "keyword-52579429b8395a62",
+    "nameEn": "Molecular modeling",
+    "nameZh": "分子建模"
+  },
+  {
+    "id": "keyword-4693e141b3582874",
+    "nameEn": "Molecular optimization",
+    "nameZh": "分子优化"
+  },
+  {
+    "id": "keyword-15fa223d95ffb974",
+    "nameEn": "molecule property classification",
+    "nameZh": "分子性质分类"
+  },
+  {
+    "id": "keyword-95325ac0079d2992",
+    "nameEn": "Molecular property prediction",
+    "nameZh": "分子性质预测"
+  },
+  {
+    "id": "keyword-23afd9c3a13ce9c9",
+    "nameEn": "Molecular relational learning",
+    "nameZh": "分子关系学习"
+  },
+  {
+    "id": "keyword-e3a11430f1a72827",
+    "nameEn": "Molecular representation learning",
+    "nameZh": "分子表示学习"
+  },
+  {
+    "id": "keyword-8e402066aff0481d",
+    "nameEn": "molecule tokenization",
+    "nameZh": "分子词元化"
+  },
+  {
+    "id": "keyword-73f6b7d8f97127c5",
+    "nameEn": "molecule-text modeling",
+    "nameZh": "分子文本建模"
+  },
+  {
+    "id": "keyword-dc5da87038a5ceb7",
+    "nameEn": "Molecule-text understanding",
+    "nameZh": "分子文本理解"
+  },
+  {
+    "id": "keyword-94383bb2b086f3dc",
+    "nameEn": "Molecules",
+    "nameZh": "分子"
+  },
+  {
+    "id": "keyword-446be308664e1964",
+    "nameEn": "Momentum",
+    "nameZh": "动量"
+  },
+  {
+    "id": "keyword-ba281317317ce7e3",
+    "nameEn": "Monge–Ampere",
+    "nameZh": "Monge–Ampère方程"
+  },
+  {
+    "id": "keyword-cd85925809d5c7da",
+    "nameEn": "Monotone Variational Inequality",
+    "nameZh": "单调变分不等式"
+  },
+  {
+    "id": "keyword-df135c0b5e1d20bf",
+    "nameEn": "Monte Carlo methods",
+    "nameZh": "蒙特卡洛方法"
+  },
+  {
+    "id": "keyword-61e26df11d55e7c2",
+    "nameEn": "Monte Carlo methods",
+    "nameZh": "蒙特卡洛方法"
+  },
+  {
+    "id": "keyword-6cec3dd3766cec49",
+    "nameEn": "Monte Carlo tree search",
+    "nameZh": "蒙特卡洛树搜索"
+  },
+  {
+    "id": "keyword-4c9b9d2a341dc928",
+    "nameEn": "Morphological Generalization",
+    "nameZh": "形态泛化"
+  },
+  {
+    "id": "keyword-be3be3a7ea1e9c43",
+    "nameEn": "Morphology",
+    "nameZh": "形态学"
+  },
+  {
+    "id": "keyword-881e5777ab3fafb8",
+    "nameEn": "Most exciting inputs",
+    "nameZh": "最大激活输入"
+  },
+  {
+    "id": "keyword-7d0c43beb087fdf3",
+    "nameEn": "Motif",
+    "nameZh": "基序"
+  },
+  {
+    "id": "keyword-d922e6e4df33df21",
+    "nameEn": "Motion Correction",
+    "nameZh": "运动校正"
+  },
+  {
+    "id": "keyword-6d9435efac40a8c8",
+    "nameEn": "Motion Field",
+    "nameZh": "运动场"
+  },
+  {
+    "id": "keyword-b53b6747fdb9b34b",
+    "nameEn": "Motion Planning",
+    "nameZh": "运动规划"
+  },
+  {
+    "id": "keyword-a34fb66d033cb934",
+    "nameEn": "Motor Cortex",
+    "nameZh": "运动皮层"
+  },
+  {
+    "id": "keyword-beba4e252f9af162",
+    "nameEn": "motor imagery",
+    "nameZh": "运动想象"
+  },
+  {
+    "id": "keyword-080cc3789f0f0ffa",
+    "nameEn": "motor unit decomposition",
+    "nameZh": "运动单元分解"
+  },
+  {
+    "id": "keyword-3d4f03995066b32a",
+    "nameEn": "movie-watching experiment",
+    "nameZh": "观影实验"
+  },
+  {
+    "id": "keyword-5dc08b9948a4e0c2",
+    "nameEn": "MPNN",
+    "nameZh": "消息传递神经网络"
+  },
+  {
+    "id": "keyword-86b37331530f5e63",
+    "nameEn": "Magnetic resonance imaging",
+    "nameZh": "磁共振成像"
+  },
+  {
+    "id": "keyword-8371e25185e1a19c",
+    "nameEn": "MRI Reconstruction",
+    "nameZh": "磁共振图像重建"
+  },
+  {
+    "id": "keyword-9b60744023244ada",
+    "nameEn": "mRNA sequence generation",
+    "nameZh": "信使RNA序列生成"
+  },
+  {
+    "id": "keyword-7d988f7008a6d18f",
+    "nameEn": "mRNA Sequence Modeling",
+    "nameZh": "信使RNA序列建模"
+  },
+  {
+    "id": "keyword-94274e74a489ca60",
+    "nameEn": "MRV",
+    "nameZh": "磁共振静脉成像"
+  },
+  {
+    "id": "keyword-9a8666dffacddd4f",
+    "nameEn": "MS/MS spectra",
+    "nameZh": "串联质谱"
+  },
+  {
+    "id": "keyword-73ea0bc44e436dd0",
+    "nameEn": "MSA",
+    "nameZh": "多序列比对"
+  },
+  {
+    "id": "keyword-db35d6113b3cf224",
+    "nameEn": "Multi-agent systems",
+    "nameZh": "多智能体系统"
+  },
+  {
+    "id": "keyword-c61868c3e6a4e80b",
+    "nameEn": "Multi-agent",
+    "nameZh": "多智能体"
+  },
+  {
+    "id": "keyword-79420a82119e7947",
+    "nameEn": "Multi-agent collaboration",
+    "nameZh": "多智能体协作"
+  },
+  {
+    "id": "keyword-1f9092a0acfe879d",
+    "nameEn": "multi-agent reinforcement learning",
+    "nameZh": "多智能体强化学习"
+  },
+  {
+    "id": "keyword-7fca3e5192ad4c52",
+    "nameEn": "Multi-agent systems",
+    "nameZh": "多智能体系统"
+  },
+  {
+    "id": "keyword-659c8707d6f23fe4",
+    "nameEn": "Multi-armed Bandit",
+    "nameZh": "多臂老虎机"
+  },
+  {
+    "id": "keyword-4eea6986b6745c79",
+    "nameEn": "Multi-Cell Dynamics",
+    "nameZh": "多细胞动力学"
+  },
+  {
+    "id": "keyword-b426cd81ec31e26e",
+    "nameEn": "multi-chain protein",
+    "nameZh": "多链蛋白质"
+  },
+  {
+    "id": "keyword-3d4366c4a6eb725b",
+    "nameEn": "multi-component",
+    "nameZh": "多组分"
+  },
+  {
+    "id": "keyword-55d8b14aba603887",
+    "nameEn": "multi-dimensional data",
+    "nameZh": "多维数据"
+  },
+  {
+    "id": "keyword-00e62b369d4343ff",
+    "nameEn": "Multi-Fidelity Gaussian Process",
+    "nameZh": "多保真高斯过程"
+  },
+  {
+    "id": "keyword-5f82355dd2d6c054",
+    "nameEn": "multi-fidelity learning",
+    "nameZh": "多保真学习"
+  },
+  {
+    "id": "keyword-0d0800cdefdbba8c",
+    "nameEn": "Multi-Granular Interpretability",
+    "nameZh": "多粒度可解释性"
+  },
+  {
+    "id": "keyword-1d398e30e5344f78",
+    "nameEn": "Multi-granularity Fusion",
+    "nameZh": "多粒度融合"
+  },
+  {
+    "id": "keyword-86a91c34c069c996",
+    "nameEn": "Multiple instance learning",
+    "nameZh": "多实例学习"
+  },
+  {
+    "id": "keyword-bdcb8e481ecff1d3",
+    "nameEn": "Multi-Instance Learning ,Distributed Training,Gradient Compression,Whole Slide Image Analysis,Medical Image Classification",
+    "nameZh": "多实例学习、分布式训练、梯度压缩、全切片图像分析与医学图像分类"
+  },
+  {
+    "id": "keyword-236f63729bbd7ce0",
+    "nameEn": "multi-label",
+    "nameZh": "多标签"
+  },
+  {
+    "id": "keyword-e9ff9fb21f6a8a72",
+    "nameEn": "Multi-label Segmentation",
+    "nameZh": "多标签分割"
+  },
+  {
+    "id": "keyword-20ef97d8c1eb0e21",
+    "nameEn": "Multi-Marginal Optimal Transport",
+    "nameZh": "多边缘最优传输"
+  },
+  {
+    "id": "keyword-4615e124b04ed5fb",
+    "nameEn": "Multimodality",
+    "nameZh": "多模态"
+  },
+  {
+    "id": "keyword-feeeb9cf096bb1a1",
+    "nameEn": "multi-modal analysis",
+    "nameZh": "多模态分析"
+  },
+  {
+    "id": "keyword-18872869b70e9eb7",
+    "nameEn": "multi-modal data",
+    "nameZh": "多模态数据"
+  },
+  {
+    "id": "keyword-55c6c4a91ceaec58",
+    "nameEn": "Multi-Modal Dataset",
+    "nameZh": "多模态数据集"
+  },
+  {
+    "id": "keyword-e6c8bc61755643c2",
+    "nameEn": "Multimodal large language models",
+    "nameZh": "多模态大语言模型"
+  },
+  {
+    "id": "keyword-91c6d01050938e02",
+    "nameEn": "Multimodal learning",
+    "nameZh": "多模态学习"
+  },
+  {
+    "id": "keyword-8ebe405134f7ea36",
+    "nameEn": "Multimodal models",
+    "nameZh": "多模态模型"
+  },
+  {
+    "id": "keyword-dfe4605e04c42f58",
+    "nameEn": "Multimodal reasoning",
+    "nameZh": "多模态推理"
+  },
+  {
+    "id": "keyword-07a088c19b2786da",
+    "nameEn": "Multimodal representation learning",
+    "nameZh": "多模态表示学习"
+  },
+  {
+    "id": "keyword-86f622f660e604db",
+    "nameEn": "multi-modal stimuli",
+    "nameZh": "多模态刺激"
+  },
+  {
+    "id": "keyword-580df359494c09ce",
+    "nameEn": "multi-modal understanding",
+    "nameZh": "多模态理解"
+  },
+  {
+    "id": "keyword-381acaa93630a7d7",
+    "nameEn": "Multimodality",
+    "nameZh": "多模态"
+  },
+  {
+    "id": "keyword-f5fc69782808496e",
+    "nameEn": "multi-objective",
+    "nameZh": "多目标"
+  },
+  {
+    "id": "keyword-e86653ee58d4ae92",
+    "nameEn": "multi-objective Bayesian optimization",
+    "nameZh": "多目标贝叶斯优化"
+  },
+  {
+    "id": "keyword-66da9a9800ea129a",
+    "nameEn": "multi-objective drug discovery",
+    "nameZh": "多目标药物发现"
+  },
+  {
+    "id": "keyword-c771b240a68c3876",
+    "nameEn": "multi-objective generation",
+    "nameZh": "多目标生成"
+  },
+  {
+    "id": "keyword-088c93a04d9c85e3",
+    "nameEn": "multi-objective optimization",
+    "nameZh": "多目标优化"
+  },
+  {
+    "id": "keyword-673823213b6fec25",
+    "nameEn": "Multi-Objective Reinforcement Learning",
+    "nameZh": "多目标强化学习"
+  },
+  {
+    "id": "keyword-2aaf5ee070a96df8",
+    "nameEn": "Multi-omics integration",
+    "nameZh": "多组学整合"
+  },
+  {
+    "id": "keyword-9b4ac7b7e942a5cd",
+    "nameEn": "Multiphysics",
+    "nameZh": "多物理场"
+  },
+  {
+    "id": "keyword-09fa29df5f590141",
+    "nameEn": "multi-regional brain interactions",
+    "nameZh": "多脑区交互"
+  },
+  {
+    "id": "keyword-2f388215653d9ae5",
+    "nameEn": "Multi-Representation fMRI Analysis",
+    "nameZh": "多表示功能磁共振分析"
+  },
+  {
+    "id": "keyword-554c269e774cf48c",
+    "nameEn": "multi-resolution",
+    "nameZh": "多分辨率"
+  },
+  {
+    "id": "keyword-4bdcd3b6c263b84c",
+    "nameEn": "Multiscale",
+    "nameZh": "多尺度"
+  },
+  {
+    "id": "keyword-6ef2070167a55e82",
+    "nameEn": "Multi-session models",
+    "nameZh": "多会话模型"
+  },
+  {
+    "id": "keyword-2125c9850f93ccdf",
+    "nameEn": "Multi-slice integration",
+    "nameZh": "多切片整合"
+  },
+  {
+    "id": "keyword-eb08a96fbca1bcfb",
+    "nameEn": "Multi-solid Systems",
+    "nameZh": "多固体系统"
+  },
+  {
+    "id": "keyword-6dbee760a0e3badd",
+    "nameEn": "Multi-task",
+    "nameZh": "多任务"
+  },
+  {
+    "id": "keyword-eb1653f5a2b2cedd",
+    "nameEn": "Multitask learning",
+    "nameZh": "多任务学习"
+  },
+  {
+    "id": "keyword-4498279eeee40ef7",
+    "nameEn": "Multi-view Clustering",
+    "nameZh": "多视图聚类"
+  },
+  {
+    "id": "keyword-f551570a52cec2d8",
+    "nameEn": "Multi-View Learning",
+    "nameZh": "多视图学习"
+  },
+  {
+    "id": "keyword-90f6998afff50d9d",
+    "nameEn": "multiclass classification",
+    "nameZh": "多类别分类"
+  },
+  {
+    "id": "keyword-6f31aee859ce0e4a",
+    "nameEn": "Multilevel Monte Carlo",
+    "nameZh": "多层蒙特卡洛"
+  },
+  {
+    "id": "keyword-8d5a31906a9e2a5b",
+    "nameEn": "Multilevel sampling",
+    "nameZh": "多层采样"
+  },
+  {
+    "id": "keyword-1420c4801739ae6d",
+    "nameEn": "multilingual language models",
+    "nameZh": "多语言语言模型"
+  },
+  {
+    "id": "keyword-5d393ccec148583b",
+    "nameEn": "multimer",
+    "nameZh": "多聚体"
+  },
+  {
+    "id": "keyword-9caff5d2d21a7379",
+    "nameEn": "Multimodality",
+    "nameZh": "多模态"
+  },
+  {
+    "id": "keyword-8c66347191a548c8",
+    "nameEn": "Multimodal coordination",
+    "nameZh": "多模态协调"
+  },
+  {
+    "id": "keyword-e7893d53bb23ac51",
+    "nameEn": "Multimodal Deep Learning",
+    "nameZh": "多模态深度学习"
+  },
+  {
+    "id": "keyword-706db80c3ae179f6",
+    "nameEn": "Multimodal Foundation Model",
+    "nameZh": "多模态基础模型"
+  },
+  {
+    "id": "keyword-bd1be2d231096110",
+    "nameEn": "multimodal generative model",
+    "nameZh": "多模态生成模型"
+  },
+  {
+    "id": "keyword-f8bb5c3d47c8f18e",
+    "nameEn": "multimodal images",
+    "nameZh": "多模态图像"
+  },
+  {
+    "id": "keyword-18d132a0d5d8958c",
+    "nameEn": "multimodal instruction-tuned models",
+    "nameZh": "多模态指令微调模型"
+  },
+  {
+    "id": "keyword-77b724447f3e4307",
+    "nameEn": "multimodal language model",
+    "nameZh": "多模态语言模型"
+  },
+  {
+    "id": "keyword-0d714d43a5e1b34a",
+    "nameEn": "Multimodal large language models",
+    "nameZh": "多模态大语言模型"
+  },
+  {
+    "id": "keyword-66e99c2b0cb0e9fa",
+    "nameEn": "Multimodal large language models",
+    "nameZh": "多模态大语言模型"
+  },
+  {
+    "id": "keyword-a503aa96f95b969b",
+    "nameEn": "Multimodal large language models",
+    "nameZh": "多模态大语言模型"
+  },
+  {
+    "id": "keyword-72495cd7527d70d6",
+    "nameEn": "Multimodal large language models",
+    "nameZh": "多模态大语言模型"
+  },
+  {
+    "id": "keyword-ecdfecd13c028699",
+    "nameEn": "Multimodal learning",
+    "nameZh": "多模态学习"
+  },
+  {
+    "id": "keyword-0ea89f5de5e7f23d",
+    "nameEn": "Multimodal large language models",
+    "nameZh": "多模态大语言模型"
+  },
+  {
+    "id": "keyword-0cc95377bfdea0dc",
+    "nameEn": "Multimodal models",
+    "nameZh": "多模态模型"
+  },
+  {
+    "id": "keyword-2d25a11584f9b323",
+    "nameEn": "Multimodal modeling",
+    "nameZh": "多模态建模"
+  },
+  {
+    "id": "keyword-9f827966cb38e4ee",
+    "nameEn": "Multimodal models",
+    "nameZh": "多模态模型"
+  },
+  {
+    "id": "keyword-168e08f225838309",
+    "nameEn": "Multimodal Neuroimaging",
+    "nameZh": "多模态神经影像"
+  },
+  {
+    "id": "keyword-77246cc14b020862",
+    "nameEn": "multimodal observations",
+    "nameZh": "多模态观测"
+  },
+  {
+    "id": "keyword-ae7eea77f7ee6c1c",
+    "nameEn": "Multimodal Physiological Signals",
+    "nameZh": "多模态生理信号"
+  },
+  {
+    "id": "keyword-5a05f249f23e9020",
+    "nameEn": "Multimodal Pretraining",
+    "nameZh": "多模态预训练"
+  },
+  {
+    "id": "keyword-374c39f7f0c031db",
+    "nameEn": "Multimodal protein language model",
+    "nameZh": "多模态蛋白质语言模型"
+  },
+  {
+    "id": "keyword-7a827d1b84a5e248",
+    "nameEn": "Multimodal reasoning",
+    "nameZh": "多模态推理"
+  },
+  {
+    "id": "keyword-5142c57b487cfc27",
+    "nameEn": "Multimodal representation learning",
+    "nameZh": "多模态表示学习"
+  },
+  {
+    "id": "keyword-35d3e861449767b9",
+    "nameEn": "Multimodal Review System",
+    "nameZh": "多模态评审系统"
+  },
+  {
+    "id": "keyword-2bd510a611e53bae",
+    "nameEn": "multimodal text and timeseries models",
+    "nameZh": "多模态文本与时间序列模型"
+  },
+  {
+    "id": "keyword-a90e6cfda6ac68c4",
+    "nameEn": "Multimodality",
+    "nameZh": "多模态"
+  },
+  {
+    "id": "keyword-219f6200a5920147",
+    "nameEn": "Multiomics",
+    "nameZh": "多组学"
+  },
+  {
+    "id": "keyword-848fd26b7dfdb392",
+    "nameEn": "Multiphysics",
+    "nameZh": "多物理场"
+  },
+  {
+    "id": "keyword-d3d37a173c9beccc",
+    "nameEn": "Multiple Brain Region Communications",
+    "nameZh": "多脑区通信"
+  },
+  {
+    "id": "keyword-e113a9182d1adf79",
+    "nameEn": "Multiple instance learning",
+    "nameZh": "多实例学习"
+  },
+  {
+    "id": "keyword-f690095647e8edb9",
+    "nameEn": "multiregion",
+    "nameZh": "多脑区"
+  },
+  {
+    "id": "keyword-1a644e8fe57c5266",
+    "nameEn": "Multiscale",
+    "nameZh": "多尺度"
+  },
+  {
+    "id": "keyword-b2c6744a48c06f01",
+    "nameEn": "Multiscale GNNs",
+    "nameZh": "多尺度图神经网络"
+  },
+  {
+    "id": "keyword-f7eac876b3050eca",
+    "nameEn": "Multiscale Models",
+    "nameZh": "多尺度模型"
+  },
+  {
+    "id": "keyword-fe2bfc017d092195",
+    "nameEn": "multiscale time stepping",
+    "nameZh": "多尺度时间步进"
+  },
+  {
+    "id": "keyword-effd9d9a38678819",
+    "nameEn": "Multispectral and hyperspectral image fusion",
+    "nameZh": "多光谱与高光谱图像融合"
+  },
+  {
+    "id": "keyword-ec94235eb9cb2966",
+    "nameEn": "Multispectral Image",
+    "nameZh": "多光谱图像"
+  },
+  {
+    "id": "keyword-f842f08da12f755f",
+    "nameEn": "Multitask learning",
+    "nameZh": "多任务学习"
+  },
+  {
+    "id": "keyword-f6a0ede3ec5602c9",
+    "nameEn": "Multivariate p-generalized normal distribution",
+    "nameZh": "多元p广义正态分布"
+  },
+  {
+    "id": "keyword-546e1629a30ca8c3",
+    "nameEn": "Multivariate Responses",
+    "nameZh": "多元响应"
+  },
+  {
+    "id": "keyword-2c7deff63888161e",
+    "nameEn": "Multivariate time series",
+    "nameZh": "多变量时间序列"
+  },
+  {
+    "id": "keyword-05a7b21cf9ffaa50",
+    "nameEn": "Mutation Detection",
+    "nameZh": "突变检测"
+  },
+  {
+    "id": "keyword-9173adc7d6b092dd",
+    "nameEn": "Mutation Effect Prediction",
+    "nameZh": "突变效应预测"
+  },
+  {
+    "id": "keyword-39ea2f816aaa2a71",
+    "nameEn": "Mutation Preference Explanation",
+    "nameZh": "突变偏好解释"
+  },
+  {
+    "id": "keyword-cdc15a408446f7a2",
+    "nameEn": "Mutational Effects",
+    "nameZh": "突变效应"
+  },
+  {
+    "id": "keyword-f90f02ab59518af0",
+    "nameEn": "Mutual Information",
+    "nameZh": "互信息"
+  },
+  {
+    "id": "keyword-aeed73f835fa3382",
+    "nameEn": "Mutual information estimation",
+    "nameZh": "互信息估计"
+  },
+  {
+    "id": "keyword-2932ccd32964247e",
+    "nameEn": "Möbius inversion",
+    "nameZh": "莫比乌斯反演"
+  },
+  {
+    "id": "keyword-5fdb74dcb0807aaf",
+    "nameEn": "Möbius transform",
+    "nameZh": "莫比乌斯变换"
+  },
+  {
+    "id": "keyword-92588d578cb90d52",
+    "nameEn": "Natural gradients",
+    "nameZh": "自然梯度"
+  },
+  {
+    "id": "keyword-5a26dbc9d4b6a8fd",
+    "nameEn": "Natural Gradient Descent",
+    "nameZh": "自然梯度下降"
+  },
+  {
+    "id": "keyword-71f0539a3341317f",
+    "nameEn": "Natural gradients",
+    "nameZh": "自然梯度"
+  },
+  {
+    "id": "keyword-c42c6881ab059b97",
+    "nameEn": "Natural Products",
+    "nameZh": "天然产物"
+  },
+  {
+    "id": "keyword-764155c33c50e11a",
+    "nameEn": "naturalistic behavior",
+    "nameZh": "自然行为"
+  },
+  {
+    "id": "keyword-71cfe5747804ce77",
+    "nameEn": "Navier-Stokes equations",
+    "nameZh": "纳维-斯托克斯方程"
+  },
+  {
+    "id": "keyword-b71bbb49b1b5f9dc",
+    "nameEn": "Navier-Stokes equations",
+    "nameZh": "纳维-斯托克斯方程"
+  },
+  {
+    "id": "keyword-d70d5a7909ed5910",
+    "nameEn": "navigation",
+    "nameZh": "导航"
+  },
+  {
+    "id": "keyword-138b5a9ee61028fc",
+    "nameEn": "Nearest Neighbors",
+    "nameZh": "最近邻"
+  },
+  {
+    "id": "keyword-77c7937367f0f3c2",
+    "nameEn": "Nearest-Neighbor Graphs",
+    "nameZh": "最近邻图"
+  },
+  {
+    "id": "keyword-aee44f3966da5774",
+    "nameEn": "Neighborhood Attention",
+    "nameZh": "邻域注意力"
+  },
+  {
+    "id": "keyword-5a450e54f50243d4",
+    "nameEn": "NeRF",
+    "nameZh": "神经辐射场"
+  },
+  {
+    "id": "keyword-1c0f5f4a91a9efa0",
+    "nameEn": "nested expectation",
+    "nameZh": "嵌套期望"
+  },
+  {
+    "id": "keyword-07b56626b788bd9b",
+    "nameEn": "network automata",
+    "nameZh": "网络自动机"
+  },
+  {
+    "id": "keyword-54f02ea96c9902e7",
+    "nameEn": "network models",
+    "nameZh": "网络模型"
+  },
+  {
+    "id": "keyword-db15b0b8e57d9062",
+    "nameEn": "network science",
+    "nameZh": "网络科学"
+  },
+  {
+    "id": "keyword-83aee1c97ec10a00",
+    "nameEn": "network-based testing",
+    "nameZh": "基于网络的检验"
+  }
+]

@@ -1,0 +1,559 @@
+{
+  "sameChineseDifferentEnglish": [
+    [
+      {
+        "id": "keyword-7fb1ddd139c2d79e",
+        "nameEn": "auto-regression",
+        "nameZh": "自回归"
+      },
+      {
+        "id": "keyword-44b2d496abd1754e",
+        "nameEn": "autoregressive",
+        "nameZh": "自回归"
+      }
+    ],
+    [
+      {
+        "id": "keyword-68dad4adaf8fd602",
+        "nameEn": "bandits",
+        "nameZh": "多臂老虎机"
+      },
+      {
+        "id": "keyword-659c8707d6f23fe4",
+        "nameEn": "Multi-armed Bandit",
+        "nameZh": "多臂老虎机"
+      }
+    ],
+    [
+      {
+        "id": "keyword-8a241a5c3e113838",
+        "nameEn": "Bayesian",
+        "nameZh": "贝叶斯方法"
+      },
+      {
+        "id": "keyword-0d5dde2c31018c38",
+        "nameEn": "Bayesian Methods",
+        "nameZh": "贝叶斯方法"
+      }
+    ],
+    [
+      {
+        "id": "keyword-ac32f27ba7a1346f",
+        "nameEn": "Cognition",
+        "nameZh": "认知"
+      },
+      {
+        "id": "keyword-f744584c7c7e68b6",
+        "nameEn": "cognitive",
+        "nameZh": "认知"
+      }
+    ],
+    [
+      {
+        "id": "keyword-4931c8e54f8ade4b",
+        "nameEn": "Cognitive computational models",
+        "nameZh": "认知计算模型"
+      },
+      {
+        "id": "keyword-4db5966980f24bef",
+        "nameEn": "computational models of cognition",
+        "nameZh": "认知计算模型"
+      }
+    ],
+    [
+      {
+        "id": "keyword-ac843f887cb7a45a",
+        "nameEn": "denoising diffusion",
+        "nameZh": "去噪扩散概率模型"
+      },
+      {
+        "id": "keyword-571c62476671044d",
+        "nameEn": "Denoising diffusion probabilistic models",
+        "nameZh": "去噪扩散概率模型"
+      },
+      {
+        "id": "keyword-8c217dd1bf3e1555",
+        "nameEn": "Denoising diffusion probabilistic models",
+        "nameZh": "去噪扩散概率模型"
+      }
+    ],
+    [
+      {
+        "id": "keyword-dff3082dab4609b8",
+        "nameEn": "Density Estimation",
+        "nameZh": "密度泛函理论"
+      },
+      {
+        "id": "keyword-cd50d436ce701a63",
+        "nameEn": "dexterous grasping",
+        "nameZh": "密度泛函理论"
+      }
+    ],
+    [
+      {
+        "id": "keyword-b2017aa92eb994ba",
+        "nameEn": "Dictionary learning",
+        "nameZh": "微分同胚"
+      },
+      {
+        "id": "keyword-5a81063d46b593e2",
+        "nameEn": "Diffeomorphisms",
+        "nameZh": "微分同胚"
+      },
+      {
+        "id": "keyword-e255d92eca7b4848",
+        "nameEn": "Diffeomorphisms",
+        "nameZh": "微分同胚"
+      }
+    ],
+    [
+      {
+        "id": "keyword-c5682b6db5758c45",
+        "nameEn": "Diffusion geometry",
+        "nameZh": "扩散语言模型"
+      },
+      {
+        "id": "keyword-241945433c59882e",
+        "nameEn": "Diffusion language models",
+        "nameZh": "扩散语言模型"
+      },
+      {
+        "id": "keyword-be6e35aeadd14662",
+        "nameEn": "Diffusion language models",
+        "nameZh": "扩散语言模型"
+      }
+    ],
+    [
+      {
+        "id": "keyword-f3894d173d4a4728",
+        "nameEn": "diffusion process",
+        "nameZh": "扩散采样器"
+      },
+      {
+        "id": "keyword-73e54389f2c29407",
+        "nameEn": "Diffusion samplers",
+        "nameZh": "扩散采样器"
+      },
+      {
+        "id": "keyword-b1c236349edd0247",
+        "nameEn": "Diffusion samplers",
+        "nameZh": "扩散采样器"
+      }
+    ],
+    [
+      {
+        "id": "keyword-b6a516b3d7d58439",
+        "nameEn": "Diffusion Schrödinger bridge",
+        "nameZh": "扩散Transformer"
+      },
+      {
+        "id": "keyword-35256debf7bd165d",
+        "nameEn": "Diffusion transformers",
+        "nameZh": "扩散Transformer"
+      },
+      {
+        "id": "keyword-d92f029fea72fcc9",
+        "nameEn": "Diffusion transformers",
+        "nameZh": "扩散Transformer"
+      }
+    ],
+    [
+      {
+        "id": "keyword-22e363a1f0c7f79f",
+        "nameEn": "Discrete Diffusion",
+        "nameZh": "离散扩散模型"
+      },
+      {
+        "id": "keyword-eeb372bb893582cb",
+        "nameEn": "Discrete diffusion models",
+        "nameZh": "离散扩散模型"
+      },
+      {
+        "id": "keyword-1860ac862e2b1230",
+        "nameEn": "Discrete diffusion models",
+        "nameZh": "离散扩散模型"
+      }
+    ],
+    [
+      {
+        "id": "keyword-a7657f015fff04e0",
+        "nameEn": "discrete optimization",
+        "nameZh": "离散序列生成"
+      },
+      {
+        "id": "keyword-4bc50d9840be78e6",
+        "nameEn": "discrete sequence generation",
+        "nameZh": "离散序列生成"
+      }
+    ],
+    [
+      {
+        "id": "keyword-c6c0d3a2290343fc",
+        "nameEn": "Earth sciences",
+        "nameZh": "地球科学"
+      },
+      {
+        "id": "keyword-32a57b471aa660c1",
+        "nameEn": "Earth sciences",
+        "nameZh": "地球科学"
+      },
+      {
+        "id": "keyword-356db767c2aedc2e",
+        "nameEn": "Geoscience",
+        "nameZh": "地球科学"
+      }
+    ],
+    [
+      {
+        "id": "keyword-9011e2be96ee602b",
+        "nameEn": "emulation",
+        "nameZh": "模拟"
+      },
+      {
+        "id": "keyword-32e4bc02a7ccf34d",
+        "nameEn": "Simulation",
+        "nameZh": "模拟"
+      }
+    ],
+    [
+      {
+        "id": "keyword-3dc7ffc627abc067",
+        "nameEn": "Ensemble Learning",
+        "nameZh": "集成学习"
+      },
+      {
+        "id": "keyword-4c4910223fe3247d",
+        "nameEn": "Integrated Learning",
+        "nameZh": "集成学习"
+      }
+    ],
+    [
+      {
+        "id": "keyword-b8a3087710e22e32",
+        "nameEn": "explainability",
+        "nameZh": "可解释性"
+      },
+      {
+        "id": "keyword-3a596e60345f9517",
+        "nameEn": "Interpretability",
+        "nameZh": "可解释性"
+      },
+      {
+        "id": "keyword-28aafeeb04ffd57d",
+        "nameEn": "Interpretability",
+        "nameZh": "可解释性"
+      },
+      {
+        "id": "keyword-970a11fca6acc49d",
+        "nameEn": "Interpretability",
+        "nameZh": "可解释性"
+      }
+    ],
+    [
+      {
+        "id": "keyword-7528ed6665b9e83d",
+        "nameEn": "Explainable AI",
+        "nameZh": "可解释人工智能"
+      },
+      {
+        "id": "keyword-1d1d68988f5b9d84",
+        "nameEn": "Explainable AI",
+        "nameZh": "可解释人工智能"
+      },
+      {
+        "id": "keyword-6fcba5d96a4fadfd",
+        "nameEn": "XAI",
+        "nameZh": "可解释人工智能"
+      }
+    ],
+    [
+      {
+        "id": "keyword-4c306bcd8be69976",
+        "nameEn": "Few-Shot Learning",
+        "nameZh": "少样本学习"
+      },
+      {
+        "id": "keyword-5447497eb47fea90",
+        "nameEn": "low-shot learning",
+        "nameZh": "少样本学习"
+      }
+    ],
+    [
+      {
+        "id": "keyword-a18656752d6eb605",
+        "nameEn": "fMRI",
+        "nameZh": "功能磁共振成像"
+      },
+      {
+        "id": "keyword-45063d452637acec",
+        "nameEn": "functional magnetic resonance imaging",
+        "nameZh": "功能磁共振成像"
+      }
+    ],
+    [
+      {
+        "id": "keyword-abb2a39d68dd5ed4",
+        "nameEn": "Forecasting",
+        "nameZh": "预测"
+      },
+      {
+        "id": "keyword-70ad7b8f9a1c6c89",
+        "nameEn": "prediction",
+        "nameZh": "预测"
+      }
+    ],
+    [
+      {
+        "id": "keyword-3b637864e75ab14e",
+        "nameEn": "Functional",
+        "nameZh": "泛函"
+      },
+      {
+        "id": "keyword-f5a5641a8786fc31",
+        "nameEn": "Functionals",
+        "nameZh": "泛函"
+      }
+    ],
+    [
+      {
+        "id": "keyword-e62330798358b17d",
+        "nameEn": "gcn",
+        "nameZh": "图卷积网络"
+      },
+      {
+        "id": "keyword-47d051f3fba280dc",
+        "nameEn": "Graph convolutional networks",
+        "nameZh": "图卷积网络"
+      },
+      {
+        "id": "keyword-1403d2622e00a7db",
+        "nameEn": "Graph convolutional networks",
+        "nameZh": "图卷积网络"
+      }
+    ],
+    [
+      {
+        "id": "keyword-f8ffbbae8473c2d1",
+        "nameEn": "Geometric",
+        "nameZh": "几何"
+      },
+      {
+        "id": "keyword-1850ed70cc277a6e",
+        "nameEn": "Geometric",
+        "nameZh": "几何"
+      },
+      {
+        "id": "keyword-8148b7fefaf89ebf",
+        "nameEn": "Geometry",
+        "nameZh": "几何"
+      }
+    ],
+    [
+      {
+        "id": "keyword-0f2a693e93e2ed70",
+        "nameEn": "Grid",
+        "nameZh": "网格"
+      },
+      {
+        "id": "keyword-d30ca7a7a32bf577",
+        "nameEn": "mesh",
+        "nameZh": "网格"
+      }
+    ],
+    [
+      {
+        "id": "keyword-f8aac527f9c928fc",
+        "nameEn": "Guidance",
+        "nameZh": "引导"
+      },
+      {
+        "id": "keyword-01f542f9e3cd2bc3",
+        "nameEn": "Steering",
+        "nameZh": "引导"
+      }
+    ],
+    [
+      {
+        "id": "keyword-569990a5fe3cd55d",
+        "nameEn": "hybrid model",
+        "nameZh": "混合模型"
+      },
+      {
+        "id": "keyword-6fa1b11b3ea8e302",
+        "nameEn": "Mixture models",
+        "nameZh": "混合模型"
+      },
+      {
+        "id": "keyword-784844405855546a",
+        "nameEn": "Mixture models",
+        "nameZh": "混合模型"
+      }
+    ],
+    [
+      {
+        "id": "keyword-22807dc1633d183b",
+        "nameEn": "ieeg",
+        "nameZh": "颅内脑电"
+      },
+      {
+        "id": "keyword-ecaefc183aca9dd5",
+        "nameEn": "intracranial eeg",
+        "nameZh": "颅内脑电"
+      }
+    ],
+    [
+      {
+        "id": "keyword-ad2dcf2185940361",
+        "nameEn": "location encoding",
+        "nameZh": "位置编码"
+      },
+      {
+        "id": "keyword-bab2bb24c830107a",
+        "nameEn": "Positional encoding",
+        "nameZh": "位置编码"
+      },
+      {
+        "id": "keyword-cce6a3c0f604214c",
+        "nameEn": "Positional encoding",
+        "nameZh": "位置编码"
+      }
+    ],
+    [
+      {
+        "id": "keyword-221c35a4bce0823c",
+        "nameEn": "Machine learning for science",
+        "nameZh": "科学机器学习"
+      },
+      {
+        "id": "keyword-8dc37977ea9d8903",
+        "nameEn": "Machine learning for science",
+        "nameZh": "科学机器学习"
+      },
+      {
+        "id": "keyword-0af47991e7eff415",
+        "nameEn": "Scientific machine learning",
+        "nameZh": "科学机器学习"
+      },
+      {
+        "id": "keyword-c8d5cc6bf32bcd8e",
+        "nameEn": "Scientific machine learning",
+        "nameZh": "科学机器学习"
+      },
+      {
+        "id": "keyword-a9bb7a4a8392b765",
+        "nameEn": "Scientific machine learning",
+        "nameZh": "科学机器学习"
+      },
+      {
+        "id": "keyword-e320e66c61944581",
+        "nameEn": "Scientific machine learning",
+        "nameZh": "科学机器学习"
+      }
+    ],
+    [
+      {
+        "id": "keyword-3ac45932552b3338",
+        "nameEn": "Molecular Conformations",
+        "nameZh": "分子构象"
+      },
+      {
+        "id": "keyword-505a578305beff00",
+        "nameEn": "Molecular Conformers",
+        "nameZh": "分子构象"
+      }
+    ]
+  ],
+  "sameEnglishDifferentChinese": [
+    [
+      {
+        "id": "keyword-fe2eef90a0b209dc",
+        "nameEn": "Exchange Correlation",
+        "nameZh": "交换相关"
+      },
+      {
+        "id": "keyword-207f5c1d8a3ec09f",
+        "nameEn": "Exchange-correlation",
+        "nameZh": "交换关联"
+      }
+    ],
+    [
+      {
+        "id": "keyword-92e89a1ed0d39215",
+        "nameEn": "Lean theorem prover",
+        "nameZh": "Lean定理证明器"
+      },
+      {
+        "id": "keyword-02a1af90c1a562ce",
+        "nameEn": "Lean theorem prover",
+        "nameZh": "Lean证明助手"
+      },
+      {
+        "id": "keyword-0eb0e70b4a92179f",
+        "nameEn": "Lean theorem prover",
+        "nameZh": "Lean定理证明器"
+      },
+      {
+        "id": "keyword-ad42ea02847260a0",
+        "nameEn": "Lean theorem prover",
+        "nameZh": "Lean定理证明器"
+      }
+    ]
+  ],
+  "withoutChinese": [
+    {
+      "id": "keyword-05c0854b019d186d",
+      "nameEn": "AlphaFold",
+      "nameZh": "AlphaFold"
+    },
+    {
+      "id": "keyword-ca502df648444738",
+      "nameEn": "alphafold3",
+      "nameZh": "AlphaFold 3"
+    },
+    {
+      "id": "keyword-6e9f56575ad3d063",
+      "nameEn": "B-NODE",
+      "nameZh": "B-NODE"
+    },
+    {
+      "id": "keyword-67905ad3cc2dd52b",
+      "nameEn": "CLIP",
+      "nameZh": "CLIP"
+    },
+    {
+      "id": "keyword-84c2816a0ee5d248",
+      "nameEn": "Criss-Cross Transformer",
+      "nameZh": "Criss-Cross Transformer"
+    },
+    {
+      "id": "keyword-d0331ca087d69014",
+      "nameEn": "DNA",
+      "nameZh": "DNA"
+    },
+    {
+      "id": "keyword-053ea4804ef1bb33",
+      "nameEn": "GPT",
+      "nameZh": "GPT"
+    },
+    {
+      "id": "keyword-60ce08d01713d95a",
+      "nameEn": "Lean 4",
+      "nameZh": "Lean 4"
+    },
+    {
+      "id": "keyword-fad2dcf0ce75eb25",
+      "nameEn": "Lean 4",
+      "nameZh": "Lean 4"
+    },
+    {
+      "id": "keyword-e558b8afb8f8dd27",
+      "nameEn": "OpenFWI",
+      "nameZh": "OpenFWI"
+    },
+    {
+      "id": "keyword-f80a47f0776944ec",
+      "nameEn": "Perturb-seq",
+      "nameZh": "Perturb-seq"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+import json, tempfile, unittest
+from pathlib import Path
+from tools.build_review_monitor import build
+
+class MonitorTest(unittest.TestCase):
+    def test_snapshot_review_and_feedback_keep_unknown_distinct(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); (p/'metadata/2024').mkdir(parents=True); (p/'reviews/2024').mkdir(parents=True)
+            (p/'metadata/2024/snapshot.json').write_text(json.dumps({'year':2024,'captured_at':'2026-01-01','sources':[{'source':'v','state':'completed','papers':10,'with_abstract':7,'ai4s':2}]}), encoding='utf8')
+            (p/'metadata/2024/ai4s.json').write_text(json.dumps([{'venue':'v','year':2024,'id':str(i),'abstract':None} for i in range(3)]),encoding='utf8')
+            (p/'reviews/venue-review.csv').write_text('source_code,title,owner,是否建议纳入\nv,Venue,A,建议纳入\n',encoding='utf8')
+            (p/'reviews/2024/a.json').write_text(json.dumps([{'venue':'v','year':2024,'id':'1','ai4s_review':{'owner':'A','decision':'include'}},{'venue':'v','year':2024,'id':'2','ai4s_review':{'owner':'A','decision':'pending'}}]),encoding='utf8')
+            x=build(p); v=x['years'][0]['sources'][0]
+            self.assertEqual(v['missing_abstract'],3); self.assertEqual(v['decisions']['include'],1); self.assertEqual(v['decisions']['pending'],1)
+            self.assertIsNone(v['official_total']); self.assertTrue(any('官网' in i for i in v['issues']))
+            self.assertEqual(v['owner'],'A')
+
+    def test_feedback_requires_same_snapshot_for_count_comparison(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); (p/'metadata/2024').mkdir(parents=True); (p/'reviews/2024/feedback').mkdir(parents=True)
+            (p/'metadata/2024/snapshot.json').write_text(json.dumps({'year':2024,'captured_at':'new','sources':[{'source':'v','state':'completed','papers':10,'with_abstract':10,'ai4s':0}]}),encoding='utf8')
+            (p/'reviews/2024/feedback/a.json').write_text(json.dumps({'year':2024,'source_code':'v','snapshot_at':'old','official_total':11,'official_scope':'research','issues':['problem'],'next_actions':['check']}),encoding='utf8')
+            v=build(p)['years'][0]['sources'][0]
+            self.assertIsNone(v['official_total']); self.assertTrue(any('快照' in i for i in v['issues']))
+
+if __name__ == '__main__': unittest.main()
+
+class ReviewConflictTest(unittest.TestCase):
+    def test_mixed_snapshots_and_duplicate_conflicts_are_visible(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); (p/'metadata/2024').mkdir(parents=True); (p/'reviews/2024').mkdir(parents=True)
+            (p/'metadata/2024/snapshot.json').write_text(json.dumps({'year':2024,'captured_at':'current','sources':[{'source':'v','state':'completed','papers':2,'with_abstract':2,'ai4s':1}]}),encoding='utf8')
+            for name,decision in [('a','include'),('b','exclude')]:
+                (p/f'reviews/2024/{name}.json').write_text(json.dumps([{'venue':'v','year':2024,'id':'1','ai4s_review':{'decision':decision,'snapshot_at':'old'}}]),encoding='utf8')
+            s=build(p)['years'][0]['sources'][0]
+            self.assertTrue(any('快照' in x for x in s['issues']))
+            self.assertTrue(any('冲突' in x for x in s['issues']))
+
+class ReportedCoverageTest(unittest.TestCase):
+    def test_existing_coverage_total_is_attributed_and_snapshot_matched(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); (p/'metadata/2024').mkdir(parents=True); (p/'reviews/2024/a').mkdir(parents=True)
+            (p/'metadata/2024/snapshot.json').write_text(json.dumps({'year':2024,'captured_at':'same','sources':[{'source':'v','papers':3,'with_abstract':3,'ai4s':0}]}),encoding='utf8')
+            (p/'reviews/2024/a/coverage.json').write_text(json.dumps({'snapshot':{'snapshot_at':'same'},'sources':[{'source_code':'v','official_total':4,'coverage_rationale':'official 2024 directory','evidence_urls':['https://example.org/']}]}),encoding='utf8')
+            s=build(p)['years'][0]['sources'][0]
+            self.assertEqual(s['official_total'],4)
+            self.assertIn('official 2024 directory',s['official_scope'])
+
+class YearAssignmentTest(unittest.TestCase):
+    def test_prior_year_assignments_do_not_imply_new_year_ownership(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); (p/'metadata/2026').mkdir(parents=True); (p/'reviews').mkdir()
+            (p/'metadata/2026/snapshot.json').write_text(json.dumps({'year':2026,'sources':[{'source':'v','papers':1,'with_abstract':1,'ai4s':0}]}),encoding='utf8')
+            (p/'reviews/venue-review.csv').write_text('source_code,title,owner,是否建议纳入\nv,Venue,A,建议纳入\n',encoding='utf8')
+            s=build(p)['years'][0]['sources'][0]
+            self.assertEqual(s['owner'],''); self.assertEqual(s['venue_decision'],'')
+
+class ActionFilesTest(unittest.TestCase):
+    def test_owner_actions_contain_only_assigned_sources_and_source_commit(self):
+        from tools.generate_review_actions import write_actions
+        with tempfile.TemporaryDirectory() as d:
+            data={'repository':'https://example.test/abc/','commit':'abc','years':[{'year':2024,'captured_at':'stamp','sources':[{'code':'v','title':'Venue','owner':'A','issues':['gap'],'actions':['check'],'files':['reviews/a.json']},{'code':'z','title':'Other','owner':'B','issues':['other'],'actions':['other action'],'files':[]}]}]}
+            out=Path(d); write_actions(data,out)
+            text=(out/'2024/actions/A.md').read_text(encoding='utf8')
+            self.assertIn('Venue',text); self.assertIn('gap',text); self.assertIn('abc',text); self.assertNotIn('Other',text)
+
+class CurrentScopeAndCandidateTest(unittest.TestCase):
+    def test_current_scope_overrides_old_assignment_and_counts_candidate_abstracts(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); (p/'metadata/2024').mkdir(parents=True); (p/'reviews').mkdir()
+            (p/'metadata/2024/snapshot.json').write_text(json.dumps({'year':2024,'captured_at':'x','sources':[{'source':'v','state':'completed','papers':100,'with_abstract':10,'ai4s':3},{'source':'removed','state':'completed','papers':7,'with_abstract':0,'ai4s':0}]}),encoding='utf8')
+            (p/'reviews/venue-review.csv').write_text('source_code,title,owner,是否建议纳入\nv,Venue,Old,不建议纳入\n',encoding='utf8')
+            (p/'reviews/source-assignments-2024.json').write_text(json.dumps({'year':2024,'sources':[{'code':'v','title':'Venue','owner':'New'}]}),encoding='utf8')
+            (p/'metadata/2024/ai4s.json').write_text(json.dumps([{'venue':'v','year':2024,'id':'1','abstract':'abc'},{'venue':'v','year':2024,'id':'2','abstract':None},{'venue':'v','year':2024,'id':'3','abstract':'  '}]),encoding='utf8')
+            rows=build(p)['years'][0]['sources']; self.assertEqual(len(rows),1)
+            self.assertEqual(rows[0]['owner'],'New'); self.assertEqual(rows[0]['missing_abstract'],2); self.assertEqual(rows[0]['candidates'],3)
+    def test_missing_candidate_file_yields_unknown_abstract_count(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); (p/'metadata/2024').mkdir(parents=True)
+            (p/'metadata/2024/snapshot.json').write_text(json.dumps({'year':2024,'sources':[{'source':'v','papers':100,'with_abstract':10,'ai4s':3}]}),encoding='utf8')
+            self.assertIsNone(build(p)['years'][0]['sources'][0]['missing_abstract'])
+
+class CandidateOnlyYearTest(unittest.TestCase):
+    def test_discovers_year_without_snapshot_and_preserves_unknown_totals(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); (p/'metadata/2025').mkdir(parents=True)
+            (p/'metadata/2025/ai4s.json').write_text(json.dumps([{'venue':'cvpr','year':2025,'id':'x','abstract':'study'},{'venue':'cvpr','year':2025,'id':'y','abstract':None}]),encoding='utf8')
+            year=build(p)['years'][0]; self.assertEqual(year['year'],2025)
+            self.assertIsNone(year['captured_at']); self.assertIsNone(year['snapshot_file'])
+            self.assertEqual(len(year['sources']),1); row=year['sources'][0]
+            self.assertEqual(row['candidates'],2); self.assertEqual(row['missing_abstract'],1)
+            self.assertIsNone(row['papers']); self.assertEqual(row['owner'],'')
+            self.assertTrue(any('快照' in x for x in row['issues']))
+
+class CandidateYearFeedbackTest(unittest.TestCase):
+    def test_unavailable_snapshot_does_not_validate_feedback_totals(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); (p/'metadata/2025').mkdir(parents=True); (p/'reviews/2025/feedback').mkdir(parents=True)
+            (p/'metadata/2025/ai4s.json').write_text(json.dumps([{'venue':'v','year':2025,'id':'x','abstract':'a'}]),encoding='utf8')
+            (p/'reviews/2025/feedback/a.json').write_text(json.dumps({'year':2025,'source_code':'v','snapshot_at':None,'official_total':1,'official_scope':'official','issues':['实际问题'],'next_actions':['实际行动']}),encoding='utf8')
+            row=build(p)['years'][0]['sources'][0]
+            self.assertIsNone(row['official_total']); self.assertIn('实际问题',row['issues']); self.assertIn('实际行动',row['actions'])
+            self.assertTrue(any('快照' in x for x in row['issues']))
+
+class CandidateOnlyAssignedYearTest(unittest.TestCase):
+    def test_assignments_keep_zero_candidate_sources_without_inventing_totals(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); (p/'metadata/2025').mkdir(parents=True); (p/'reviews').mkdir()
+            (p/'metadata/2025/ai4s.json').write_text(json.dumps([{'venue':'v','year':2025,'id':'x','abstract':'a'}]),encoding='utf8')
+            (p/'reviews/source-assignments-2025.json').write_text(json.dumps({'year':2025,'sources':[{'code':'v','owner':'A','title':'Venue'},{'code':'w','owner':'B','title':'Other'}]}),encoding='utf8')
+            rows={r['code']:r for r in build(p)['years'][0]['sources']}
+            self.assertEqual(set(rows),{'v','w'}); self.assertEqual(rows['w']['candidates'],0)
+            self.assertEqual(rows['w']['owner'],'B'); self.assertIsNone(rows['w']['papers'])
+
+class ConferenceCrawlFeedbackTest(unittest.TestCase):
+    def test_conference_blocking_reasons_and_next_actions_are_visible(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); (p/'metadata/2024').mkdir(parents=True); (p/'reviews/2024/reviewer').mkdir(parents=True)
+            (p/'metadata/2024/snapshot.json').write_text(json.dumps({'year':2024,'sources':[{'source':'sigmod','state':'completed','papers':10,'ai4s':0}]}),encoding='utf8')
+            (p/'reviews/2024/reviewer/conference-crawl-check.csv').write_text('source_code,directory_status,blocking_reason,next_action,official_urls\nsigmod,尚未对齐,论文集访问受限,核对 ACM 目录,https://example.org\n',encoding='utf8')
+            row=build(p)['years'][0]['sources'][0]
+            self.assertIn('论文集访问受限',row['issues']); self.assertIn('核对 ACM 目录',row['actions'])
+            self.assertIn('reviews/2024/reviewer/conference-crawl-check.csv',row['files'])
+            self.assertIn('https://example.org',row['evidence_urls'])

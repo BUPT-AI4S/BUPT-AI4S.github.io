@@ -1,0 +1,972 @@
+[
+  {
+    "id": "keyword-104de5d3654b63ab",
+    "nameEn": "Free Energy Estimation",
+    "nameZh": "自由能估计"
+  },
+  {
+    "id": "keyword-aaa6abd266531dd9",
+    "nameEn": "Full-Waveform Inversion",
+    "nameZh": "全波形反演"
+  },
+  {
+    "id": "keyword-78f9ac018e554365",
+    "nameEn": "function",
+    "nameZh": "函数"
+  },
+  {
+    "id": "keyword-d3d299b82bc8d39e",
+    "nameEn": "Function Approximation",
+    "nameZh": "函数逼近"
+  },
+  {
+    "id": "keyword-f321a61e88c74318",
+    "nameEn": "Function Interpolation",
+    "nameZh": "函数插值"
+  },
+  {
+    "id": "keyword-2aee9372051f078d",
+    "nameEn": "Function Spaces",
+    "nameZh": "函数空间"
+  },
+  {
+    "id": "keyword-fa835057adca4245",
+    "nameEn": "function-based protein design",
+    "nameZh": "基于功能的蛋白质设计"
+  },
+  {
+    "id": "keyword-3b637864e75ab14e",
+    "nameEn": "Functional",
+    "nameZh": "泛函"
+  },
+  {
+    "id": "keyword-f28a4861f4a0e15b",
+    "nameEn": "Functional Alignment",
+    "nameZh": "功能对齐"
+  },
+  {
+    "id": "keyword-386157fe2f30e106",
+    "nameEn": "functional brain networks",
+    "nameZh": "功能脑网络"
+  },
+  {
+    "id": "keyword-2e44c56a186e3dde",
+    "nameEn": "functional connectivity",
+    "nameZh": "功能连接"
+  },
+  {
+    "id": "keyword-3b0281bdbcb3806b",
+    "nameEn": "Functional Diffusion",
+    "nameZh": "功能扩散"
+  },
+  {
+    "id": "keyword-e776cf5f0fb0edc2",
+    "nameEn": "Functional Gradient Descent",
+    "nameZh": "函数梯度下降"
+  },
+  {
+    "id": "keyword-3e41ef54a2c735f7",
+    "nameEn": "functional guidance",
+    "nameZh": "功能引导"
+  },
+  {
+    "id": "keyword-45063d452637acec",
+    "nameEn": "functional magnetic resonance imaging",
+    "nameZh": "功能磁共振成像"
+  },
+  {
+    "id": "keyword-5ecc11fbd7cb49a9",
+    "nameEn": "functional organization",
+    "nameZh": "功能组织"
+  },
+  {
+    "id": "keyword-f5a5641a8786fc31",
+    "nameEn": "Functionals",
+    "nameZh": "泛函"
+  },
+  {
+    "id": "keyword-f5d36c673cea1d80",
+    "nameEn": "fusion",
+    "nameZh": "融合"
+  },
+  {
+    "id": "keyword-3a4da8bf755e3fe6",
+    "nameEn": "G-computation",
+    "nameZh": "G计算"
+  },
+  {
+    "id": "keyword-85f04ee142ef179f",
+    "nameEn": "gain-based core subset selection",
+    "nameZh": "基于增益的核心子集选择"
+  },
+  {
+    "id": "keyword-48f48cb69192e11b",
+    "nameEn": "Game Theory",
+    "nameZh": "博弈论"
+  },
+  {
+    "id": "keyword-2a99130aeeee5aa3",
+    "nameEn": "Generative adversarial networks",
+    "nameZh": "生成对抗网络"
+  },
+  {
+    "id": "keyword-44d4be1f5f2aab66",
+    "nameEn": "Generative adversarial networks",
+    "nameZh": "生成对抗网络"
+  },
+  {
+    "id": "keyword-31662311795556de",
+    "nameEn": "Gauge Equivariant Networks",
+    "nameZh": "规范等变网络"
+  },
+  {
+    "id": "keyword-c93afbe24a570405",
+    "nameEn": "gauge equivariant neural network",
+    "nameZh": "规范等变神经网络"
+  },
+  {
+    "id": "keyword-55d26276031408f7",
+    "nameEn": "Gaussian Mixture Models",
+    "nameZh": "高斯混合模型"
+  },
+  {
+    "id": "keyword-0f91e23b18d1cd3b",
+    "nameEn": "Gaussian processes",
+    "nameZh": "高斯过程"
+  },
+  {
+    "id": "keyword-73de4f7f4f1ad0f7",
+    "nameEn": "Gaussian processes",
+    "nameZh": "高斯过程"
+  },
+  {
+    "id": "keyword-efd732ca5390ac9f",
+    "nameEn": "Gaussian Sparsity",
+    "nameZh": "高斯稀疏性"
+  },
+  {
+    "id": "keyword-d2b7134bfe01b4d1",
+    "nameEn": "Gaussian Splatting",
+    "nameZh": "高斯溅射"
+  },
+  {
+    "id": "keyword-148ae5d108bdd782",
+    "nameEn": "Gaussian Splatting & Neural Rendering",
+    "nameZh": "高斯溅射与神经渲染"
+  },
+  {
+    "id": "keyword-2f8d9d4947dca414",
+    "nameEn": "Gaussians",
+    "nameZh": "高斯分布"
+  },
+  {
+    "id": "keyword-e62330798358b17d",
+    "nameEn": "gcn",
+    "nameZh": "图卷积网络"
+  },
+  {
+    "id": "keyword-cbc8488b00632758",
+    "nameEn": "gedi",
+    "nameZh": "GEDI"
+  },
+  {
+    "id": "keyword-92549e98b4082ed4",
+    "nameEn": "Gene Expression",
+    "nameZh": "基因表达"
+  },
+  {
+    "id": "keyword-a929a37931aef675",
+    "nameEn": "Gene Expression Prediction",
+    "nameZh": "基因表达预测"
+  },
+  {
+    "id": "keyword-c12fcfcbf96f88ef",
+    "nameEn": "Gene Functional Networks",
+    "nameZh": "基因功能网络"
+  },
+  {
+    "id": "keyword-48bae7846e920347",
+    "nameEn": "Gene Module Discovery",
+    "nameZh": "基因模块发现"
+  },
+  {
+    "id": "keyword-cadc5ed547cda563",
+    "nameEn": "Gene regulatory network",
+    "nameZh": "基因调控网络"
+  },
+  {
+    "id": "keyword-8d7348a41582bdee",
+    "nameEn": "Gene regulatory network inference",
+    "nameZh": "基因调控网络推断"
+  },
+  {
+    "id": "keyword-68977d33888d6842",
+    "nameEn": "Gene regulatory network inference",
+    "nameZh": "基因调控网络推断"
+  },
+  {
+    "id": "keyword-cc2459f694e44566",
+    "nameEn": "Gene regulatory network inference",
+    "nameZh": "基因调控网络推断"
+  },
+  {
+    "id": "keyword-d0d9f42536bb7d25",
+    "nameEn": "Gene Relationships",
+    "nameZh": "基因关系"
+  },
+  {
+    "id": "keyword-322390fa081fd922",
+    "nameEn": "General-purpose Assistant for Molecular Analysis",
+    "nameZh": "通用分子分析助手"
+  },
+  {
+    "id": "keyword-48d88ab79c541384",
+    "nameEn": "General-purpose preconditioner",
+    "nameZh": "通用预条件器"
+  },
+  {
+    "id": "keyword-da6c15d511c2db08",
+    "nameEn": "Generalised Bayes",
+    "nameZh": "广义贝叶斯"
+  },
+  {
+    "id": "keyword-23d5e1e004ec63f2",
+    "nameEn": "Generalization",
+    "nameZh": "泛化"
+  },
+  {
+    "id": "keyword-12f88f9b35d9558e",
+    "nameEn": "Generalization Analysis",
+    "nameZh": "泛化分析"
+  },
+  {
+    "id": "keyword-47778875e8eb9f32",
+    "nameEn": "Generalization bound",
+    "nameZh": "泛化界"
+  },
+  {
+    "id": "keyword-5ee8ecb6bb224c8c",
+    "nameEn": "generalized deconvolution",
+    "nameZh": "广义反卷积"
+  },
+  {
+    "id": "keyword-8e9b838c4e12f45d",
+    "nameEn": "Generalized Denoising Score Matching",
+    "nameZh": "广义去噪分数匹配"
+  },
+  {
+    "id": "keyword-b13787d6ea00c4c1",
+    "nameEn": "Generalized EEG Decoding",
+    "nameZh": "广义脑电解码"
+  },
+  {
+    "id": "keyword-481235ff0f48a682",
+    "nameEn": "Generalized linear models",
+    "nameZh": "广义线性模型"
+  },
+  {
+    "id": "keyword-d5c4aeb61253ce35",
+    "nameEn": "Generalized linear models",
+    "nameZh": "广义线性模型"
+  },
+  {
+    "id": "keyword-707b2ec664132530",
+    "nameEn": "Generalizing to unseen subjects",
+    "nameZh": "向未见受试者泛化"
+  },
+  {
+    "id": "keyword-e661f4c935e8a5a8",
+    "nameEn": "Generation",
+    "nameZh": "生成"
+  },
+  {
+    "id": "keyword-0cb58c382d84f46b",
+    "nameEn": "Generation and Multimodal Learning",
+    "nameZh": "生成与多模态学习"
+  },
+  {
+    "id": "keyword-4c7047d4bc759e60",
+    "nameEn": "generative",
+    "nameZh": "生成式"
+  },
+  {
+    "id": "keyword-7dd9d5f010e8a9a7",
+    "nameEn": "Generative AI",
+    "nameZh": "生成式人工智能"
+  },
+  {
+    "id": "keyword-a78e35b07a44eabd",
+    "nameEn": "Generative Audio Models",
+    "nameZh": "生成式音频模型"
+  },
+  {
+    "id": "keyword-44d02b25b5c439e3",
+    "nameEn": "Generative Design",
+    "nameZh": "生成式设计"
+  },
+  {
+    "id": "keyword-271b92fc74ed02c1",
+    "nameEn": "generative diffusion model",
+    "nameZh": "生成式扩散模型"
+  },
+  {
+    "id": "keyword-69ce98709ddc35d9",
+    "nameEn": "Generative Energy-based Model",
+    "nameZh": "生成式能量模型"
+  },
+  {
+    "id": "keyword-2b592cd52f659729",
+    "nameEn": "Generative flow networks",
+    "nameZh": "生成流网络"
+  },
+  {
+    "id": "keyword-7f7dfbb83317902e",
+    "nameEn": "Generative flow networks",
+    "nameZh": "生成流网络"
+  },
+  {
+    "id": "keyword-69f7c7e48ea2b058",
+    "nameEn": "Generative models",
+    "nameZh": "生成模型"
+  },
+  {
+    "id": "keyword-e8ca0f9aa513bee8",
+    "nameEn": "Generative Model in Function Space",
+    "nameZh": "函数空间生成模型"
+  },
+  {
+    "id": "keyword-891a1b4237aae873",
+    "nameEn": "Generative modeling",
+    "nameZh": "生成建模"
+  },
+  {
+    "id": "keyword-3f978ec76af2b634",
+    "nameEn": "Generative modeling",
+    "nameZh": "生成建模"
+  },
+  {
+    "id": "keyword-942d6441cd23a218",
+    "nameEn": "Generative models",
+    "nameZh": "生成模型"
+  },
+  {
+    "id": "keyword-0794d0e90f584754",
+    "nameEn": "generative optimization",
+    "nameZh": "生成式优化"
+  },
+  {
+    "id": "keyword-09da4b5e15d4ded7",
+    "nameEn": "generative perception",
+    "nameZh": "生成式感知"
+  },
+  {
+    "id": "keyword-8662f5318c529f9e",
+    "nameEn": "Generative Pre-training",
+    "nameZh": "生成式预训练"
+  },
+  {
+    "id": "keyword-6adcda9e9f7d1d9f",
+    "nameEn": "generative protein design",
+    "nameZh": "生成式蛋白质设计"
+  },
+  {
+    "id": "keyword-274fb34d502b290b",
+    "nameEn": "generative replay",
+    "nameZh": "生成式重放"
+  },
+  {
+    "id": "keyword-36931da2693a8e43",
+    "nameEn": "Genetic algorithm",
+    "nameZh": "遗传算法"
+  },
+  {
+    "id": "keyword-5d368ea5c36ec744",
+    "nameEn": "Genetic Programming",
+    "nameZh": "遗传编程"
+  },
+  {
+    "id": "keyword-4e3752420f537ead",
+    "nameEn": "genomic data augmentation",
+    "nameZh": "基因组数据增强"
+  },
+  {
+    "id": "keyword-544100a378d920cf",
+    "nameEn": "Genomic Foundation Models",
+    "nameZh": "基因组基础模型"
+  },
+  {
+    "id": "keyword-a590c1303ca12907",
+    "nameEn": "Genomic Language Model",
+    "nameZh": "基因组语言模型"
+  },
+  {
+    "id": "keyword-463f23c6b87c57a7",
+    "nameEn": "Genomic Perturbations",
+    "nameZh": "基因组扰动"
+  },
+  {
+    "id": "keyword-002a5a2ed5f23fdb",
+    "nameEn": "genomic profile prediction",
+    "nameZh": "基因组特征预测"
+  },
+  {
+    "id": "keyword-bb0764f1b5b3d426",
+    "nameEn": "Genomics",
+    "nameZh": "基因组学"
+  },
+  {
+    "id": "keyword-cd0d76afa73746d5",
+    "nameEn": "GeoAI",
+    "nameZh": "地理人工智能"
+  },
+  {
+    "id": "keyword-a4236eb59c6eae8a",
+    "nameEn": "Geographic Information Retrieval",
+    "nameZh": "地理信息检索"
+  },
+  {
+    "id": "keyword-420fd546a84cd408",
+    "nameEn": "Geographical Modeling",
+    "nameZh": "地理建模"
+  },
+  {
+    "id": "keyword-f8ffbbae8473c2d1",
+    "nameEn": "Geometric",
+    "nameZh": "几何"
+  },
+  {
+    "id": "keyword-1850ed70cc277a6e",
+    "nameEn": "Geometric",
+    "nameZh": "几何"
+  },
+  {
+    "id": "keyword-da11ea079030e7f9",
+    "nameEn": "Geometric Algebra",
+    "nameZh": "几何代数"
+  },
+  {
+    "id": "keyword-b0e736c091fa9c64",
+    "nameEn": "Geometric and Physical Constraints",
+    "nameZh": "几何与物理约束"
+  },
+  {
+    "id": "keyword-b079c2623eb8efd1",
+    "nameEn": "Geometric Deep Learning",
+    "nameZh": "几何深度学习"
+  },
+  {
+    "id": "keyword-b61ac5faf4f58345",
+    "nameEn": "geometric framework",
+    "nameZh": "几何框架"
+  },
+  {
+    "id": "keyword-71f81082c32fbf0c",
+    "nameEn": "geometric gaussian processes",
+    "nameZh": "几何高斯过程"
+  },
+  {
+    "id": "keyword-141d032af9cee565",
+    "nameEn": "Geometric graph neural networks",
+    "nameZh": "几何图神经网络"
+  },
+  {
+    "id": "keyword-4f5e4d719c121795",
+    "nameEn": "Geometric graph neural networks",
+    "nameZh": "几何图神经网络"
+  },
+  {
+    "id": "keyword-0c48fa7684434c9d",
+    "nameEn": "Geometric Latent Diffusion",
+    "nameZh": "几何潜在扩散"
+  },
+  {
+    "id": "keyword-bbfc080fbd2b508f",
+    "nameEn": "Geometric Machine Learning",
+    "nameZh": "几何机器学习"
+  },
+  {
+    "id": "keyword-3c8c772cfad9068d",
+    "nameEn": "Geometric Neural Network",
+    "nameZh": "几何神经网络"
+  },
+  {
+    "id": "keyword-a0e97c5048da1115",
+    "nameEn": "Geometric reularization",
+    "nameZh": "几何正则化"
+  },
+  {
+    "id": "keyword-e9e3517a90f3e062",
+    "nameEn": "geometrically constrained generation",
+    "nameZh": "几何约束生成"
+  },
+  {
+    "id": "keyword-8148b7fefaf89ebf",
+    "nameEn": "Geometry",
+    "nameZh": "几何"
+  },
+  {
+    "id": "keyword-95b07bb26ea181d0",
+    "nameEn": "geometry encoding",
+    "nameZh": "几何编码"
+  },
+  {
+    "id": "keyword-8ec112d2204cf4cb",
+    "nameEn": "geometry optimization",
+    "nameZh": "几何优化"
+  },
+  {
+    "id": "keyword-ff21c18ca4155d9f",
+    "nameEn": "Geometry Problem Solving",
+    "nameZh": "几何问题求解"
+  },
+  {
+    "id": "keyword-278c5c9f1ad418a5",
+    "nameEn": "Geometry-preserving time integration",
+    "nameZh": "保几何时间积分"
+  },
+  {
+    "id": "keyword-356db767c2aedc2e",
+    "nameEn": "Geoscience",
+    "nameZh": "地球科学"
+  },
+  {
+    "id": "keyword-65004536c4a78302",
+    "nameEn": "geospatial applications",
+    "nameZh": "地理空间应用"
+  },
+  {
+    "id": "keyword-5a3f3c54f95d6ca8",
+    "nameEn": "Geospatial data",
+    "nameZh": "地理空间数据"
+  },
+  {
+    "id": "keyword-827dbad8c0b17022",
+    "nameEn": "geospatial modeling",
+    "nameZh": "地理空间建模"
+  },
+  {
+    "id": "keyword-cfea7b69d8b851f0",
+    "nameEn": "Geospatial Predictions",
+    "nameZh": "地理空间预测"
+  },
+  {
+    "id": "keyword-8b9a4af1d2ad8c0d",
+    "nameEn": "Gesture Recognition",
+    "nameZh": "手势识别"
+  },
+  {
+    "id": "keyword-98800aa90932e548",
+    "nameEn": "Generative flow networks",
+    "nameZh": "生成流网络"
+  },
+  {
+    "id": "keyword-e1ac0c8d42e5b8a4",
+    "nameEn": "Generative flow networks",
+    "nameZh": "生成流网络"
+  },
+  {
+    "id": "keyword-8e862664dc762da7",
+    "nameEn": "Ghost Imaging",
+    "nameZh": "鬼成像"
+  },
+  {
+    "id": "keyword-58c82c9d3840bc5b",
+    "nameEn": "gittins index",
+    "nameZh": "吉廷斯指数"
+  },
+  {
+    "id": "keyword-132a1a391cce181c",
+    "nameEn": "glass",
+    "nameZh": "玻璃"
+  },
+  {
+    "id": "keyword-0898a04d7d07bef7",
+    "nameEn": "global context",
+    "nameZh": "全局上下文"
+  },
+  {
+    "id": "keyword-447028332bc5578a",
+    "nameEn": "global convergence",
+    "nameZh": "全局收敛"
+  },
+  {
+    "id": "keyword-9ae43750421fd50a",
+    "nameEn": "global dynamics",
+    "nameZh": "全局动力学"
+  },
+  {
+    "id": "keyword-4bc529d33e80672d",
+    "nameEn": "GloVe",
+    "nameZh": "GloVe词向量"
+  },
+  {
+    "id": "keyword-3401affc6a643793",
+    "nameEn": "Glycan Machine Learning",
+    "nameZh": "聚糖机器学习"
+  },
+  {
+    "id": "keyword-2622d2f670c77ec5",
+    "nameEn": "goursat",
+    "nameZh": "古尔萨问题"
+  },
+  {
+    "id": "keyword-053ea4804ef1bb33",
+    "nameEn": "GPT",
+    "nameZh": "GPT"
+  },
+  {
+    "id": "keyword-94012f38b64abfb4",
+    "nameEn": "GPU Computing",
+    "nameZh": "GPU计算"
+  },
+  {
+    "id": "keyword-24d3d4703e0735f2",
+    "nameEn": "Gradient Conflicts",
+    "nameZh": "梯度冲突"
+  },
+  {
+    "id": "keyword-55aa329582bd5a94",
+    "nameEn": "gradient inversion",
+    "nameZh": "梯度反演"
+  },
+  {
+    "id": "keyword-434d8e352222f6b4",
+    "nameEn": "gradient leakage",
+    "nameZh": "梯度泄露"
+  },
+  {
+    "id": "keyword-8a2baa76231be205",
+    "nameEn": "gradient-based optimization",
+    "nameZh": "基于梯度的优化"
+  },
+  {
+    "id": "keyword-ef7ca57fdc146085",
+    "nameEn": "Gradient-Based Reasoning",
+    "nameZh": "基于梯度的推理"
+  },
+  {
+    "id": "keyword-e05eb8a4a255743e",
+    "nameEn": "Grammar",
+    "nameZh": "语法"
+  },
+  {
+    "id": "keyword-eef93e1d14482804",
+    "nameEn": "Graphs",
+    "nameZh": "图"
+  },
+  {
+    "id": "keyword-aeb5c21af4466c2f",
+    "nameEn": "Graph Augmentation",
+    "nameZh": "图数据增强"
+  },
+  {
+    "id": "keyword-f793a727af15191d",
+    "nameEn": "graph auto-encoder",
+    "nameZh": "图自编码器"
+  },
+  {
+    "id": "keyword-ab816fd07dc263a1",
+    "nameEn": "Graph Classification",
+    "nameZh": "图分类"
+  },
+  {
+    "id": "keyword-9dc9c8e0a7788384",
+    "nameEn": "Graph Clustering",
+    "nameZh": "图聚类"
+  },
+  {
+    "id": "keyword-b535e0b5be63fe17",
+    "nameEn": "Graph Contrastive Learning",
+    "nameZh": "图对比学习"
+  },
+  {
+    "id": "keyword-47d051f3fba280dc",
+    "nameEn": "Graph convolutional networks",
+    "nameZh": "图卷积网络"
+  },
+  {
+    "id": "keyword-1403d2622e00a7db",
+    "nameEn": "Graph convolutional networks",
+    "nameZh": "图卷积网络"
+  },
+  {
+    "id": "keyword-f791998ca742d423",
+    "nameEn": "Graph Diffusion",
+    "nameZh": "图扩散"
+  },
+  {
+    "id": "keyword-f12aac8f9cbfbdff",
+    "nameEn": "Graph Diffusion Models",
+    "nameZh": "图扩散模型"
+  },
+  {
+    "id": "keyword-6c7b46764c6abea9",
+    "nameEn": "Graph Embeddings",
+    "nameZh": "图嵌入"
+  },
+  {
+    "id": "keyword-ec2f6883e17f7e94",
+    "nameEn": "Graph Ensemble Data",
+    "nameZh": "图集合数据"
+  },
+  {
+    "id": "keyword-3717479ce77580da",
+    "nameEn": "Graph Generation",
+    "nameZh": "图生成"
+  },
+  {
+    "id": "keyword-46148c9de69be10d",
+    "nameEn": "graph generative models",
+    "nameZh": "图生成模型"
+  },
+  {
+    "id": "keyword-9b7034fbe37a52b8",
+    "nameEn": "Graph Laplacian",
+    "nameZh": "图拉普拉斯算子"
+  },
+  {
+    "id": "keyword-fda870a573afa335",
+    "nameEn": "Graph Learning",
+    "nameZh": "图学习"
+  },
+  {
+    "id": "keyword-9742ca7ddfb6029a",
+    "nameEn": "Graph Machine Learning",
+    "nameZh": "图机器学习"
+  },
+  {
+    "id": "keyword-a87acd6091630b9f",
+    "nameEn": "Graph Matching",
+    "nameZh": "图匹配"
+  },
+  {
+    "id": "keyword-9a442ab37acf56c5",
+    "nameEn": "Graph modeling",
+    "nameZh": "图建模"
+  },
+  {
+    "id": "keyword-1772f8f160814b12",
+    "nameEn": "Graph networks",
+    "nameZh": "图网络"
+  },
+  {
+    "id": "keyword-4d321d31243ba3d3",
+    "nameEn": "Graph Network Simulators",
+    "nameZh": "图网络模拟器"
+  },
+  {
+    "id": "keyword-2572d04cd7795ade",
+    "nameEn": "Graph networks",
+    "nameZh": "图网络"
+  },
+  {
+    "id": "graph-neural-networks",
+    "nameEn": "Graph neural networks",
+    "nameZh": "图神经网络"
+  },
+  {
+    "id": "keyword-6ae257e369193572",
+    "nameEn": "Graph neural networks",
+    "nameZh": "图神经网络"
+  },
+  {
+    "id": "keyword-d5d28d3e9337cea7",
+    "nameEn": "Graph Neural ODE",
+    "nameZh": "图神经常微分方程"
+  },
+  {
+    "id": "keyword-69a94e1f8b2da988",
+    "nameEn": "Graph Neural Operators",
+    "nameZh": "图神经算子"
+  },
+  {
+    "id": "keyword-b0e0c64d58d87492",
+    "nameEn": "Graph Pattern",
+    "nameZh": "图模式"
+  },
+  {
+    "id": "keyword-51aee619639398f1",
+    "nameEn": "graph pooling",
+    "nameZh": "图池化"
+  },
+  {
+    "id": "keyword-75466bb809e7e58f",
+    "nameEn": "graph prompt",
+    "nameZh": "图提示"
+  },
+  {
+    "id": "keyword-133c365087fc63d6",
+    "nameEn": "Graph Property Learning",
+    "nameZh": "图属性学习"
+  },
+  {
+    "id": "keyword-48de5d8053ff4848",
+    "nameEn": "Graph representation",
+    "nameZh": "图表示"
+  },
+  {
+    "id": "keyword-39b6e33cb78e6e39",
+    "nameEn": "Graph Representation Learning",
+    "nameZh": "图表示学习"
+  },
+  {
+    "id": "keyword-636ada3ba29f083d",
+    "nameEn": "Graph Retrieval",
+    "nameZh": "图检索"
+  },
+  {
+    "id": "keyword-60bdf367843368bb",
+    "nameEn": "Graph Sparsification",
+    "nameZh": "图稀疏化"
+  },
+  {
+    "id": "keyword-11e5423d10993ebd",
+    "nameEn": "graph structure learning",
+    "nameZh": "图结构学习"
+  },
+  {
+    "id": "keyword-140a5d8353af837a",
+    "nameEn": "Graph Theory",
+    "nameZh": "图论"
+  },
+  {
+    "id": "keyword-dc655f7660efcbb1",
+    "nameEn": "Graph transformers",
+    "nameZh": "图Transformer"
+  },
+  {
+    "id": "keyword-68363ea1d2b4b3a7",
+    "nameEn": "Graph transformers",
+    "nameZh": "图Transformer"
+  },
+  {
+    "id": "keyword-6bf895918d85eafc",
+    "nameEn": "Graph Visualization",
+    "nameZh": "图可视化"
+  },
+  {
+    "id": "keyword-1e283c1321146ec4",
+    "nameEn": "Graph-based Machine Learning",
+    "nameZh": "基于图的机器学习"
+  },
+  {
+    "id": "keyword-ad284f020beaea65",
+    "nameEn": "Graph-level Tasks",
+    "nameZh": "图级任务"
+  },
+  {
+    "id": "keyword-929ff27137a7692d",
+    "nameEn": "Graph-of-Net",
+    "nameZh": "Graph-of-Net"
+  },
+  {
+    "id": "keyword-1c32551ff10529ca",
+    "nameEn": "GraphGPT",
+    "nameZh": "GraphGPT"
+  },
+  {
+    "id": "keyword-1ddbb9549b24089f",
+    "nameEn": "graphical model selection",
+    "nameZh": "图模型选择"
+  },
+  {
+    "id": "keyword-949bb79bd28e3127",
+    "nameEn": "graphical models",
+    "nameZh": "图模型"
+  },
+  {
+    "id": "keyword-410bee22a1795922",
+    "nameEn": "GraphODE",
+    "nameZh": "GraphODE"
+  },
+  {
+    "id": "keyword-1c8949fa334cb745",
+    "nameEn": "Graphs",
+    "nameZh": "图"
+  },
+  {
+    "id": "keyword-8f7bf8c2c9d40cd5",
+    "nameEn": "Green Kernel",
+    "nameZh": "格林核"
+  },
+  {
+    "id": "keyword-0f2a693e93e2ed70",
+    "nameEn": "Grid",
+    "nameZh": "网格"
+  },
+  {
+    "id": "keyword-0e99e29443fd4965",
+    "nameEn": "Grid cells",
+    "nameZh": "网格细胞"
+  },
+  {
+    "id": "keyword-9790f424e78df5ff",
+    "nameEn": "Grid cells",
+    "nameZh": "网格细胞"
+  },
+  {
+    "id": "keyword-414fdc98e2469b80",
+    "nameEn": "Grid-like code",
+    "nameZh": "类网格编码"
+  },
+  {
+    "id": "keyword-91e2b5a5e55b785b",
+    "nameEn": "gridded data",
+    "nameZh": "网格化数据"
+  },
+  {
+    "id": "keyword-edb8ea204b967002",
+    "nameEn": "grokking",
+    "nameZh": "顿悟现象"
+  },
+  {
+    "id": "keyword-b0f1e9d6e526927f",
+    "nameEn": "ground state property estimation",
+    "nameZh": "基态性质估计"
+  },
+  {
+    "id": "keyword-7ed4e1141fe7e77b",
+    "nameEn": "Group Convolution",
+    "nameZh": "群卷积"
+  },
+  {
+    "id": "keyword-2466fd99f12c6f80",
+    "nameEn": "Group Theory",
+    "nameZh": "群论"
+  },
+  {
+    "id": "keyword-847ef53b810f1c45",
+    "nameEn": "group-specific variables",
+    "nameZh": "组特异性变量"
+  },
+  {
+    "id": "keyword-f8aac527f9c928fc",
+    "nameEn": "Guidance",
+    "nameZh": "引导"
+  },
+  {
+    "id": "keyword-f2d3fd8dbcf61683",
+    "nameEn": "guided diffusion",
+    "nameZh": "引导扩散"
+  },
+  {
+    "id": "keyword-7aa96361ceb56726",
+    "nameEn": "guided generation",
+    "nameZh": "引导生成"
+  },
+  {
+    "id": "keyword-185745fcf816e97f",
+    "nameEn": "GWAS",
+    "nameZh": "全基因组关联研究"
+  },
+  {
+    "id": "keyword-3adaa879dad7f31a",
+    "nameEn": "GWL",
+    "nameZh": "GWL"
+  },
+  {
+    "id": "keyword-880d842313a3a930",
+    "nameEn": "Gyrokinetics",
+    "nameZh": "回旋动理学"
+  }
+]
