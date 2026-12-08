@@ -2,6 +2,17 @@
   "schemaVersion": 1,
   "articles": [
     {
+      "id": "aaai-2027-htn-carebench",
+      "title": "论文录用 ｜ BUPT Reasoning Lab 与北京安贞医院合作开展的大模型高血压管理评测研究获 AAAI 2027 录用",
+      "titleEn": "Paper Accepted | BUPT Reasoning Lab and Beijing Anzhen Hospital’s HTN-CareBench Study at AAAI 2027",
+      "summary": "HTN-CareBench 面向长期、多次就诊的高血压管理，评测大语言模型的跨就诊推理与决策更新能力。",
+      "summaryEn": "HTN-CareBench evaluates how large language models reason across visits and update decisions in long-term hypertension management.",
+      "source": "BUPT Reasoning · 论文录用",
+      "sourceEn": "BUPT Reasoning · Paper acceptance",
+      "date": "2026-12-07",
+      "cover": "data/news/assets/aaai-2027-htn-carebench/cover.png"
+    },
+    {
       "id": "lecture-preview-cheng-yang",
       "title": "专家报告预告｜杨成：图学习赋能科学智能：从蛋白质建模到分子生成",
       "titleEn": "Expert Talk Preview | Cheng Yang: Graph Learning for AI for Science, from Protein Modeling to Molecule Generation",

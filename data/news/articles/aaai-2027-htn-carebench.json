@@ -1,0 +1,88 @@
+{
+  "id": "aaai-2027-htn-carebench",
+  "title": "论文录用 ｜ BUPT Reasoning Lab 与北京安贞医院合作开展的大模型高血压管理评测研究获 AAAI 2027 录用",
+  "source": "BUPT Reasoning",
+  "subtitle": "团队动态 · 论文录用",
+  "date": "2026-12-07",
+  "sourceSha256": "a98670edd014a6491ac22331df697c942857bce7478dbcd5a7461161bd0e6e35",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "data/news/assets/aaai-2027-htn-carebench/aaai2027-official-banner.png",
+      "alt": "AAAI 2027 官方横幅",
+      "caption": ""
+    },
+    {
+      "type": "paragraph",
+      "text": "撰稿：罗琦琛、郝卓迪"
+    },
+    {
+      "type": "paragraph",
+      "text": "近日，AAAI 人工智能会议（AAAI Conference on Artificial Intelligence，AAAI 2027）公布了论文接收结果。本届会议主技术方向共收到 42,024 篇投稿，整体录用率为 13.2%。BUPT Reasoning Lab 与首都医科大学附属北京安贞医院高血压中心共同完成的论文《Can LLMs Manage Chronic Disease Over Time? HTN-CareBench for Long-Term, Multi-Visit Hypertension Management》获得录用。该研究提出 HTN-CareBench，用于评测大语言模型在长期、多次随访的高血压管理中的表现。AAAI 是人工智能领域的重要国际学术会议，旨在促进人工智能的理论与应用研究，以及研究人员和实践者之间的学术交流。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文题目：Can LLMs Manage Chronic Disease Over Time? HTN-CareBench for Long-Term, Multi-Visit Hypertension Management"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Zhuodi Hao（郝卓迪）¹, Zhongjun Yang（杨忠军）¹, Qianhui Ling（凌千惠）², Yue Jiang（姜越）¹, Yiling Huang（黄怡玲）¹, Wanting Wang（王婉婷）¹, Tzu-Yen Ma（麻紫嫣）¹, Keyao Chen（陈可瑶）¹, Zhengyu Wang（王正宇）¹, Xinfei Fan（范欣菲）¹, Zemin Kuang（匡泽民）², Haihong E（鄂海红）¹；其中 Zhuodi Hao, Zhongjun Yang 为共同第一作者，Zemin Kuang, Haihong E 为共同通讯作者。"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：北京邮电大学¹、首都医科大学附属北京安贞医院高血压中心²。"
+    },
+    {
+      "type": "paragraph",
+      "text": "基金资助：国家自然科学基金面上项目（62473271）、北京邮电大学 AI4S 探索计划项目（2025AI4S03）。"
+    },
+    {
+      "type": "heading",
+      "id": "abstract",
+      "text": "摘要"
+    },
+    {
+      "type": "paragraph",
+      "text": "长期慢性病管理仍是全球面临的重要挑战。在全球非疫情相关死亡中，约 75% 由非传染性疾病导致，高血压则影响着约 14 亿成年人。此类管理跨越多次时间间隔较长的就诊，需要医生持续追踪患者状态的变化，并随时间调整决策。然而，医疗大语言模型在长期、多次就诊管理中的能力尚未得到充分研究。"
+    },
+    {
+      "type": "paragraph",
+      "text": "本研究提出面向长期、多次就诊高血压管理的评测基准 HTN-CareBench，包含三项核心设计。第一，基于真实病例的长期、多次就诊轨迹：通过对去标识化高血压病例进行受控的纵向扩展，构建了 261 条患者轨迹，每条轨迹平均包含 7.67 次就诊，时间跨度平均为 6.6 个月。第二，多因素驱动的患者状态演变：轨迹刻画疾病进展、临床干预、治疗反应、患者依从性及现实条件约束共同作用下的状态变化，要求模型结合既往管理及其结果更新决策。第三，分层能力评估：结合细粒度评分标准与基于大语言模型的评估，从安全性和精准性两个维度评价单次就诊决策，从状态推理、决策更新和依从性支持三个维度评价纵向管理能力。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文报告，对 17 个开源及闭源模型进行评测，表现最好的模型得分为 72.25 分（满分 100 分），所有模型的平均得分为 49.83 分。在针对 4 个代表性模型、400 次就诊开展的受控历史信息消融实验中，相比仅提供当前就诊信息，提供完整历史记录使平均总体得分提升 9.06 分，纵向管理能力得分提升 11.73 分。"
+    },
+    {
+      "type": "paragraph",
+      "text": "这些结果揭示了当前模型在跨就诊推理和长期可靠性方面仍存在明显不足。HTN-CareBench 为系统识别这些不足、推动更可靠的慢性病管理医疗大语言模型研究提供了评测平台。图 1 概括了该基准的三项核心设计。"
+    },
+    {
+      "type": "image",
+      "src": "data/news/assets/aaai-2027-htn-carebench/fig-01.png",
+      "alt": "图 1｜HTN-CareBench 总览：基于真实病例的长期、多次就诊轨迹，多因素驱动的患者状态演变，以及分层能力评估",
+      "caption": "图 1｜HTN-CareBench 总览：基于真实病例的长期、多次就诊轨迹，多因素驱动的患者状态演变，以及分层能力评估。图源：论文原文图 1。"
+    },
+    {
+      "type": "heading",
+      "id": "collaboration",
+      "text": "AI4S 科研与教学合作"
+    },
+    {
+      "type": "paragraph",
+      "text": "欢迎感兴趣的同学、科研团队以及业界伙伴联系鄂海红教授，交流合作。"
+    },
+    {
+      "type": "paragraph",
+      "text": "科研合作：科学数据治理、科学基础模型、科学发现智能体、干湿闭环自主实验室等 AI4S 方向。"
+    },
+    {
+      "type": "paragraph",
+      "text": "教学合作：共建 AI4S 开放课程、实践教材与开源社区，推动科研成果向教学资源转化。"
+    },
+    {
+      "type": "paragraph",
+      "text": "联系邮箱：ehaihong@bupt.edu.cn"
+    }
+  ]
+}
