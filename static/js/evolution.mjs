@@ -330,7 +330,9 @@ function pLoop(sec) {
 function pSpectrum(sec) {
   const ol = node('ol', null, 'pm-spectrum');
   (sec.items || []).forEach((it, k) => { const [name, desc] = splitHead(it.text); const li = node('li'); li.append(node('span', String(k + 1), 'pm-dot'), node('strong', name), node('p', desc), chipRow(it.papers)); ol.append(li); });
-  const scale = node('div', null, 'pm-scale'); scale.append(node('span', tr('人参与多', 'More human')), node('span', tr('自主程度 →', 'Autonomy →')), node('span', tr('机器自主多', 'More machine')));
+  // The ends of the axis differ by field, so the section may name them itself.
+  const [lo, mid, hi] = sec.scale || [tr('人参与多', 'More human'), tr('自主程度 →', 'Autonomy →'), tr('机器自主多', 'More machine')];
+  const scale = node('div', null, 'pm-scale'); scale.append(node('span', lo), node('span', mid), node('span', hi));
   return pSection(sec, 'wide', scale, ol);
 }
 function pMatrix() {
