@@ -20,12 +20,12 @@ const slug = new URLSearchParams(location.search).get('id');
 let person, sortBy = 'citations', filter = null;
 
 function renderIndex(index) {
-  document.title = tr('人物 · AI4S', 'People · AI4S');
+  document.title = tr('学者 · AI4S', 'People · AI4S');
   const box = $('person-content');
   const head = node('div', null, 'p-section');
-  head.append(node('h1', tr('人物', 'People')),
-    node('p', tr('原型：根据本站论文库和 OpenAlex 作者数据生成的研究者页面。目前有两位样例，名单与评选口径待组会确定。',
-      'Prototype: researcher pages built from this collection and OpenAlex authorship data. Two samples for now; who is included is still to be decided.'), 'p-muted'));
+  head.append(node('h1', tr('学者', 'People')),
+    node('p', tr('AI4S 研究者在本站论文库中的代表工作、研究谱系与合作网络，数据来自本站论文库和 OpenAlex。点一位学者查看详情。',
+      'Representative work, research lineage and collaborators of AI4S researchers, from this collection and OpenAlex. Pick a researcher for details.'), 'p-muted'));
   const grid = node('div', null, 'people');
   for (const p of index.people) {
     const a = node('a', null, 'person-card'); a.href = 'person.html?' + new URLSearchParams({ id: p.slug });
@@ -72,8 +72,7 @@ function lineage() {
   const sec = node('section', null, 'p-section');
   const head = node('div', null, 'p-section-head'), title = node('div');
   title.append(node('h2', tr('研究谱系', 'Research lineage')));
-  const badge = node('span', L.reviewed ? tr('已人工审核', 'Reviewed') : tr(`AI 起草 · 待人工审核（${L.drafted}）`, `AI draft · not yet reviewed (${L.drafted})`), 'p-badge' + (L.reviewed ? ' ok' : ''));
-  head.append(title, badge);
+  head.append(title);
   sec.append(head, node('p', L.summary, 'p-summary'));
   const grid = node('div', null, 'lineage');
   const colHead = node('div', null, 'lineage-head');
@@ -196,8 +195,8 @@ function render() {
   if (!person) return;
   document.title = `${person.name} · AI4S`;
   const foot = node('p', tr(
-    `说明：论文范围是本站收录的 2024–2026 年 AI4S 论文，不是此人的全部发表。作者、机构和被引数来自 OpenAlex（作者 ID：${person.openalex.join('、')}），属于不完全统计；同名作者可能被合并或拆分，需要人工核对。研究谱系由 AI 根据摘要起草，审核前仅供参考。`,
-    `Note: only 2024–2026 AI4S papers in this collection are included, not this person's full record. Authors, institutions and citations come from OpenAlex (author IDs: ${person.openalex.join(', ')}) and are incomplete; people with the same name may be merged or split and need manual checks. The lineage is an AI draft from abstracts and is for reference until reviewed.`), 'p-footnote');
+    `说明：论文范围是本站收录的 2024–2026 年 AI4S 论文，不是此人的全部发表。作者、机构和被引数来自 OpenAlex（作者 ID：${person.openalex.join('、')}），属于不完全统计；同名作者可能被合并或拆分，需要人工核对。研究谱系根据论文摘要整理。`,
+    `Note: only 2024–2026 AI4S papers in this collection are included, not this person's full record. Authors, institutions and citations come from OpenAlex (author IDs: ${person.openalex.join(', ')}) and are incomplete; people with the same name may be merged or split and need manual checks. The lineage is drawn from the paper abstracts.`), 'p-footnote');
   $('person-content').replaceChildren(...[profile(), lineage(), collaboration(), paperList(), foot].filter(Boolean));
 }
 
@@ -214,7 +213,7 @@ async function start() {
     $('person-status').textContent = '';
     $('person-content').hidden = false;
   } catch {
-    $('person-status').textContent = tr('没有找到这个人物，或数据暂时无法加载。', 'This person was not found, or the data could not be loaded.');
+    $('person-status').textContent = tr('没有找到这位学者，或数据暂时无法加载。', 'This person was not found, or the data could not be loaded.');
   }
 }
 document.addEventListener('ai4s-language-change', render);

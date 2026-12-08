@@ -1,17 +1,24 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light" data-title-zh="AI4S 研究领域 · AI4S" data-title-en="AI4S research fields · AI4S" data-desc-zh="AI for Science 的主要研究领域及其演化图。" data-desc-en="The main research fields of AI for Science and their evolution maps.">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI4S 研究领域 · AI4S</title><meta name="description" content="AI for Science 的主要研究领域及其演化图。"><link rel="icon" href="static/images/favicon.svg"><link rel="stylesheet" href="static/css/index.css?v=20261008-nav"><link rel="stylesheet" href="static/css/catalog.css?v=20261031-topics"><link rel="stylesheet" href="static/css/topics.css?v=20261204-primer">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI4S 研究领域 · AI4S</title><meta name="description" content="AI for Science 的主要研究领域及其演化图。"><link rel="icon" href="static/images/favicon.svg"><link rel="stylesheet" href="static/css/index.css?v=20261008-nav"><link rel="stylesheet" href="static/css/catalog.css?v=20261207-tabs"><link rel="stylesheet" href="static/css/topics.css?v=20261204-primer">
 <script>try { const t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('ai4s-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch {}</script>
 </head>
 <body class="catalog-page topic-page" data-page="topics"><a class="skip-link" href="#t-main"><span class="lang-zh">跳到正文</span><span class="lang-en">Skip to content</span></a>
 <header class="catalog-header nav"><div class="catalog-header-inner">
-<a class="catalog-brand" href="index.html" aria-label="AI4S 课程主页"><img src="static/images/favicon.svg" alt=""><span><strong><span class="lang-zh">AI4S <span class="catalog-brand-section">分主题</span></span><span class="lang-en">AI4S <span class="catalog-brand-section">Topics</span></span></strong></span></a>
-<div class="catalog-header-actions"><a class="catalog-home-link" href="papers.html?tab=hot"><span aria-hidden="true">← </span><span class="lang-zh">热点论文</span><span class="lang-en">Top cited</span></a><a href="topics.html"><span class="lang-zh">分主题</span><span class="lang-en">Topics</span></a><a href="teams.html"><span class="lang-zh">团队排名</span><span class="lang-en">Teams</span></a><button class="theme-toggle" type="button" aria-label="切换到夜间模式"><svg class="theme-to-dark" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg><svg class="theme-to-light" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="lang-toggle" type="button" aria-label="切换到英文">EN</button></div>
+<a class="catalog-brand" href="index.html" aria-label="AI4S 课程主页"><img src="static/images/favicon.svg" alt=""><span><strong><span class="lang-zh">AI4S <span class="catalog-brand-section">前沿速递</span></span><span class="lang-en">AI4S <span class="catalog-brand-section">Research frontier</span></span></strong></span></a>
+<div class="catalog-search" id="catalog-search" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><label class="sr-only" for="paper-search">搜索文献 / Search papers</label><input id="paper-search" type="search" autocomplete="off" placeholder="搜索标题、作者、摘要、论文 ID… 支持 &quot;精确短语&quot;，按 / 聚焦"><label class="sr-only" for="search-field">搜索字段 / Search field</label><select id="search-field"><option value="all">全部字段</option><option value="title">标题</option><option value="venue">会议 / 刊源</option><option value="authors">作者</option><option value="abstract">摘要</option><option value="id">论文 ID</option></select></div>
+<div class="catalog-header-actions"><a class="catalog-home-link" href="index.html"><span aria-hidden="true">← </span><span class="lang-zh">返回课程主页</span><span class="lang-en">Course home</span></a><a href="blog.html"><span class="lang-zh">博客</span><span class="lang-en">Blog</span></a><button class="theme-toggle" type="button" aria-label="切换到夜间模式"><svg class="theme-to-dark" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg><svg class="theme-to-light" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="lang-toggle" type="button" aria-label="切换到英文">EN</button></div>
 </div></header>
+<nav class="paper-mode" aria-label="论文浏览 / Browse papers">
+<a href="papers.html?tab=hot"><span class="lang-zh">热点论文</span><span class="lang-en">Top cited</span></a>
+<a href="papers.html?tab=all"><span class="lang-zh">全部论文</span><span class="lang-en">All papers</span></a>
+<a href="topics.html" aria-current="page"><span class="lang-zh">研究领域</span><span class="lang-en">Fields</span></a>
+<a href="teams.html"><span class="lang-zh">团队排名</span><span class="lang-en">Teams</span></a><a href="person.html"><span class="lang-zh">学者</span><span class="lang-en">People</span></a>
+</nav>
 <main class="t-shell" id="t-main">
 <p id="t-status" role="status"></p>
 <div id="t-content" class="t-shell-inner" hidden></div>
 </main>
 <noscript><p>请启用 JavaScript 查看本页。 / Enable JavaScript to view this page.</p></noscript>
-<script src="static/js/index.js"></script><script type="module" src="static/js/topics.mjs?v=20261204-nobadge"></script>
+<script src="static/js/index.js"></script><script type="module" src="static/js/topics.mjs?v=20261207-fields2"></script>
 </body></html>

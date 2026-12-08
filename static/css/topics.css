@@ -420,3 +420,4 @@ button.pm-cell:focus-visible { outline:2px solid var(--lane); outline-offset:2px
 .ev-panel.ev-overview { max-width:none; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:12px 32px; align-items:start; }
 .ev-overview > div { display:grid; gap:8px; }
 @media (max-width: 900px) { .ev-panel.ev-overview { grid-template-columns:1fr; } }
+.t-table td .who .t-badge { margin-left:8px; vertical-align:1px; font-weight:600; }

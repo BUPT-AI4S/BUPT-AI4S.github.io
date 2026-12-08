@@ -116,7 +116,7 @@ async function openRankings(years) {
         if (profile) {
           const a = node('a',paper.lead.name,'hot-lead-link');
           a.href = 'person.html?' + new URLSearchParams({ id: profile });
-          a.title = tr('查看人物页','Open profile');
+          a.title = tr('查看学者页','Open profile');
           lead.append(a);
         } else lead.append(paper.lead.name);
         if (paper.lead.inst) lead.append(' · ' + paper.lead.inst);
