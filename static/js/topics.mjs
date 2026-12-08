@@ -96,7 +96,8 @@ async function overview() {
       'The main research fields of AI for Science. Open a field\'s evolution map to see its research lines and key papers from 2024 to 2026.')));
     head.append(h, link(tr('团队排名 →', 'Team ranking →'), 'teams.html', 't-link'));
     const list = node('div', null, 'f-list');
-    index.topics.forEach((t, i) => list.append(fieldCard(t, maps[t.id], i)));
+    // Only fields whose evolution map is built are shown.
+    index.topics.filter(t => maps[t.id]).forEach((t, i) => list.append(fieldCard(t, maps[t.id], i)));
     $('t-content').replaceChildren(crumbs([tr('热点论文', 'Top cited'), 'papers.html?tab=hot'], tr('研究领域', 'Fields')), head, list,
       node('p', tr('说明：现状和技术路线由 Claude 根据本站收录的热点论文整理；论文数为每年经判别确认的热点候选论文。', 'Note: summaries and research lines were written by Claude from the top papers in this collection; counts are screened top papers per year.'), 't-foot'));
   };
@@ -175,7 +176,7 @@ async function hotWork() {
     right.append(rh, node('p', tr(`统计 ${data.zh} 全部细分方向在 ${year} 年的热点论文，按篇数、再按被引排序。`, `Across all ${data.en} subtopics in ${year}, by number of top papers, then citations.`), 't-note'),
       teamList(data.teams[year][mode], mode), link(tr('完整团队排名 →', 'Full team ranking →'), 'teams.html?' + new URLSearchParams({ topic: data.id, year }), 't-link'));
     const split = node('div', null, 't-split'); split.append(left, right);
-    $('t-content').replaceChildren(crumbs([tr('分主题', 'Topics'), 'topics.html'], data.zh), head,
+    $('t-content').replaceChildren(crumbs([tr('研究领域', 'Fields'), 'topics.html'], data.zh), head,
       bubbleMap(data, year, sub, v => { sub = v; sync(); render(); }), legend, split, dataNote(data));
   };
   render();
@@ -197,7 +198,7 @@ async function detail() {
     const head = node('header', null, 't-head'), h = node('div');
     h.append(node('h1', tr(`${s.zh}：领域现状与演进`, `${s.en}: state of the field`)), node('p', s.definition));
     head.append(h);
-    const parts = [crumbs([tr('分主题', 'Topics'), 'topics.html'], [data.zh, 'topic.html?' + new URLSearchParams({ id: data.id, sub: s.id })], tr('现状与演进', 'State of the field')), head];
+    const parts = [crumbs([tr('研究领域', 'Fields'), 'topics.html'], [data.zh, 'topic.html?' + new URLSearchParams({ id: data.id, sub: s.id })], tr('现状与演进', 'State of the field')), head];
     if (note) {
       const status = node('section', null, 't-status'); status.append(node('span', tr('现状', 'Where it stands'), 't-label'), node('p', note.status));
       parts.push(status);

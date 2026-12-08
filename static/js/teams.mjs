@@ -18,6 +18,9 @@ function seg(values, current, onPick, label) {
 async function start() {
   const r = await fetch('data/team-rankings.json'); if (!r.ok) throw new Error('team rankings');
   const data = await r.json();
+  // Leads who have a profile page link to it (matched by OpenAlex author id).
+  const profiles = new Map();
+  try { const pr = await fetch('data/people/index.json'); if (pr.ok) for (const p of (await pr.json()).people) for (const oid of p.openalex || []) profiles.set(oid, p.slug); } catch {}
   let period = PERIODS.includes(params.get('year')) ? params.get('year') : '2026';
   let scope = data.scopes[params.get('topic')] ? params.get('topic') : 'all';
   let mode = params.get('by') === 'inst' ? 'inst' : 'lead', limit = 50;
@@ -56,7 +59,10 @@ async function start() {
     const tbody = node('tbody');
     rows.slice(0, limit).forEach((t, i) => {
       const tr_ = node('tr');
-      const who = node('td'); who.append(node('div', t.name, 'who'), node('div', mode === 'lead' ? (t.inst || '') : tr(`${t.people} 位负责人，如 ${t.lead}`, `${t.people} leads, e.g. ${t.lead}`), 'sub'));
+      const who = node('td'), slug = mode === 'lead' && profiles.get(t.id), name = node('div', null, 'who');
+      if (slug) { const a = node('a', t.name); a.href = 'person.html?' + new URLSearchParams({ id: slug }); name.append(a, node('span', tr('学者页', 'Profile'), 't-badge ok')); }
+      else name.textContent = t.name;
+      who.append(name, node('div', mode === 'lead' ? (t.inst || '') : tr(`${t.people} 位负责人，如 ${t.lead}`, `${t.people} leads, e.g. ${t.lead}`), 'sub'));
       const top = node('td'); const a = node('a', t.top.title); a.href = 'paper.html?' + new URLSearchParams({ id: t.top.id }); top.append(a, node('div', tr(`${fmt(t.top.citations)} 次被引`, `${fmt(t.top.citations)} citations`), 'sub'));
       tr_.append(node('td', String(i + 1), 'num'), who, node('td', fmt(t.hot), 'num'), node('td', fmt(t.citations), 'num'), node('td', fmt(t.papers), 'num'), top);
       tbody.append(tr_);
