@@ -68,7 +68,7 @@ jobs:
         run: python tools/build_paper_index.py --site
       - name: Test catalog and collector
         run: |
-          node --test tests/review-monitor-live.test.mjs tests/papers.test.mjs tests/paper-rankings.test.mjs tests/people.test.mjs tests/pdf-reader.test.mjs tests/replay.test.mjs tests/replay-metrics.test.mjs tests/blog.test.mjs tests/blog-chapters.test.mjs tests/blog-search.test.mjs tests/news.test.mjs
+          node --test tests/review-monitor-live.test.mjs tests/papers.test.mjs tests/paper-rankings.test.mjs tests/people.test.mjs tests/topics.test.mjs tests/evolution.test.mjs tests/pdf-reader.test.mjs tests/replay.test.mjs tests/replay-metrics.test.mjs tests/blog.test.mjs tests/blog-chapters.test.mjs tests/blog-search.test.mjs tests/news.test.mjs
           python -m unittest discover -s tests -p test_review_monitor.py
           python -m unittest discover -s tests -p test_review_owner_activity.py
           python -m unittest discover -s tests -p test_blog_import.py

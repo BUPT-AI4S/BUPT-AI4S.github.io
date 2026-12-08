@@ -1,0 +1,326 @@
+{
+ "topics": [
+  {
+   "id": "self-driving-labs",
+   "zh": "自驱动实验室",
+   "en": "Self-driving labs",
+   "definition": "由机器人、自动化仪器和算法组成「设计—执行—分析」闭环，自主或半自主开展科学实验的系统及其关键组件。",
+   "subtopics": [
+    {
+     "id": "sdl-closed-loop-platforms",
+     "zh": "自主实验平台与闭环系统",
+     "hasNote": true
+    },
+    {
+     "id": "sdl-experiment-design",
+     "zh": "实验设计与贝叶斯优化",
+     "hasNote": false
+    },
+    {
+     "id": "sdl-llm-agents",
+     "zh": "LLM 科研智能体与实验规划",
+     "hasNote": true
+    },
+    {
+     "id": "sdl-robotics-hardware",
+     "zh": "实验机器人与自动化硬件",
+     "hasNote": false
+    }
+   ],
+   "byYear": {
+    "2024": 24,
+    "2025": 26,
+    "2026": 26
+   },
+   "top": {
+    "2024": {
+     "id": "import-2024-nature-ceac4e731e83",
+     "title": "Autonomous mobile robots for exploratory synthetic chemistry",
+     "venue": "Nature",
+     "year": "2024",
+     "citations": 397,
+     "author": "Dai, Tianwei",
+     "lead": {
+      "id": "A5060033823",
+      "name": "Andrew Ian Cooper",
+      "inst": "University of Liverpool",
+      "role": "corresponding"
+     }
+    },
+    "2025": {
+     "id": "import-2025-emnlp-805a449c3bf2",
+     "title": "Agent Laboratory: Using LLM Agents as Research Assistants",
+     "venue": "EMNLP",
+     "year": "2025",
+     "citations": 346,
+     "author": "Samuel Schmidgall",
+     "lead": {
+      "id": "A5027115167",
+      "name": "Emad Barsoum",
+      "role": "last"
+     }
+    },
+    "2026": {
+     "id": "import-2026-nature-42c6ea046a26",
+     "title": "Accelerating scientific discovery with Co-Scientist",
+     "venue": "Nature",
+     "year": "2026",
+     "citations": 1310,
+     "author": "Juraj Gottweis",
+     "lead": {
+      "id": "A5103234563",
+      "name": "Vivek Natarajan",
+      "inst": "Google (United States)",
+      "role": "corresponding"
+     }
+    }
+   }
+  },
+  {
+   "id": "virtual-cell",
+   "zh": "虚拟细胞",
+   "en": "Virtual cell",
+   "definition": "用 AI 模型表示、模拟和预测细胞状态及其对扰动的响应，目标是可计算的「虚拟细胞」。",
+   "subtopics": [
+    {
+     "id": "vc-single-cell-foundation-models",
+     "zh": "单细胞基础模型",
+     "hasNote": true
+    },
+    {
+     "id": "vc-perturbation-prediction",
+     "zh": "扰动响应预测",
+     "hasNote": true
+    },
+    {
+     "id": "vc-spatial-omics",
+     "zh": "空间转录组与组织建模",
+     "hasNote": false
+    },
+    {
+     "id": "vc-cell-state-grn",
+     "zh": "细胞状态、轨迹与调控网络",
+     "hasNote": false
+    },
+    {
+     "id": "vc-multiomics-atlas",
+     "zh": "多组学整合与细胞图谱",
+     "hasNote": false
+    }
+   ],
+   "byYear": {
+    "2024": 42,
+    "2025": 38,
+    "2026": 43
+   },
+   "top": {
+    "2024": {
+     "id": "import-2024-nmeth-b23fed80c166",
+     "title": "scGPT: toward building a foundation model for single-cell multi-omics using generative AI",
+     "venue": "Nature Methods",
+     "year": "2024",
+     "citations": 2180,
+     "author": "Haotian Cui",
+     "lead": {
+      "id": "A5100408160",
+      "name": "Bo Wang",
+      "inst": "University Health Network",
+      "role": "corresponding"
+     }
+    },
+    "2025": {
+     "id": "import-2025-nmeth-f789317990aa",
+     "title": "Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines",
+     "venue": "Nature Methods",
+     "year": "2025",
+     "citations": 486,
+     "author": "Constantin Ahlmann-Eltze",
+     "lead": {
+      "id": "A5009406757",
+      "name": "Constantin Ahlmann-Eltze",
+      "inst": "Heidelberg University",
+      "role": "corresponding"
+     }
+    },
+    "2026": {
+     "id": "import-2026-nature-16be4d552711",
+     "title": "Universal cell embedding provides a foundation model for cell biology",
+     "venue": "Nature",
+     "year": "2026",
+     "citations": 288,
+     "author": "Yanay Rosen",
+     "lead": {
+      "id": "A5091272738",
+      "name": "Jure Leskovec",
+      "inst": "Stanford University",
+      "role": "corresponding"
+     }
+    }
+   }
+  },
+  {
+   "id": "synthesis-optimization",
+   "zh": "合成优化",
+   "en": "Synthesis optimization",
+   "definition": "用 AI 规划、预测和优化化学与材料合成，从路线到反应条件。",
+   "subtopics": [
+    {
+     "id": "so-retrosynthesis",
+     "zh": "逆合成规划",
+     "hasNote": true
+    },
+    {
+     "id": "so-reaction-prediction",
+     "zh": "反应结果与产率预测",
+     "hasNote": true
+    },
+    {
+     "id": "so-synthesizability",
+     "zh": "可合成性评估与材料合成",
+     "hasNote": false
+    }
+   ],
+   "byYear": {
+    "2024": 31,
+    "2025": 19,
+    "2026": 19
+   },
+   "top": {
+    "2024": {
+     "id": "import-2024-ncomms-88dd5242ad9a",
+     "title": "An automatic end-to-end chemical synthesis development platform powered by large language models",
+     "venue": "Nature Communications",
+     "year": "2024",
+     "citations": 264,
+     "author": "Yixiang Ruan",
+     "lead": {
+      "id": "A5031948547",
+      "name": "Yiming Mo",
+      "inst": "Zhejiang University",
+      "role": "corresponding"
+     }
+    },
+    "2025": {
+     "id": "import-2025-natmachintell-c44c680b53f0",
+     "title": "Large language models to accelerate organic chemistry synthesis",
+     "venue": "Nature Machine Intelligence",
+     "year": "2025",
+     "citations": 106,
+     "author": "Yu Zhang",
+     "lead": {
+      "id": "A5100704962",
+      "name": "Yanyan Xu",
+      "inst": "Shanghai Jiao Tong University",
+      "role": "corresponding"
+     }
+    },
+    "2026": {
+     "id": "import-2026-j-0a94e1dd0b-6abf71d2737a",
+     "title": "Chemical reasoning in LLMs unlocks strategy-aware synthesis planning and reaction mechanism elucidation",
+     "venue": "Matter",
+     "year": "2026",
+     "citations": 57,
+     "author": "Andres M. Bran",
+     "lead": {
+      "id": "A5028051805",
+      "name": "Philippe Schwaller",
+      "inst": "NCCR Catalysis",
+      "role": "corresponding"
+     }
+    }
+   }
+  },
+  {
+   "id": "drug-discovery",
+   "zh": "药物发现",
+   "en": "Drug discovery",
+   "definition": "AI 用于药物研发全流程：靶点、结构、苗头发现、分子设计、优化与生物药。",
+   "subtopics": [
+    {
+     "id": "dd-structure-prediction",
+     "zh": "生物分子结构与复合物预测",
+     "hasNote": true
+    },
+    {
+     "id": "dd-docking-affinity",
+     "zh": "分子对接与结合亲和力",
+     "hasNote": false
+    },
+    {
+     "id": "dd-molecule-generation",
+     "zh": "分子生成与从头设计",
+     "hasNote": false
+    },
+    {
+     "id": "dd-lead-optimization",
+     "zh": "先导优化",
+     "hasNote": true
+    },
+    {
+     "id": "dd-admet",
+     "zh": "ADMET 与毒性预测",
+     "hasNote": false
+    },
+    {
+     "id": "dd-antibody-design",
+     "zh": "抗体设计",
+     "hasNote": false
+    }
+   ],
+   "byYear": {
+    "2024": 47,
+    "2025": 44,
+    "2026": 45
+   },
+   "top": {
+    "2024": {
+     "id": "import-2024-nature-387c7d1b7e7c",
+     "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+     "venue": "Nature",
+     "year": "2024",
+     "citations": 19998,
+     "author": "Abramson, Josh",
+     "lead": {
+      "id": "A5059179935",
+      "name": "John Jumper",
+      "inst": "Google DeepMind (United Kingdom)",
+      "role": "corresponding"
+     }
+    },
+    "2025": {
+     "id": "import-2025-nature-22e844bab98e",
+     "title": "The Virtual Lab of AI agents designs new SARS-CoV-2 nanobodies",
+     "venue": "Nature",
+     "year": "2025",
+     "citations": 600,
+     "author": "Kyle Swanson",
+     "lead": {
+      "id": "A5005779176",
+      "name": "James Zou",
+      "inst": "Chan Zuckerberg Biohub San Francisco",
+      "role": "corresponding"
+     }
+    },
+    "2026": {
+     "id": "import-2026-nsmb-87bc58e01bb1",
+     "title": "Evaluating generalization in protein–ligand cofolding methods",
+     "venue": "Nature Structural & Molecular Biology",
+     "year": "2026",
+     "citations": 171,
+     "author": "Peter Škrinjar",
+     "lead": {
+      "id": "A5040003101",
+      "name": "Janani Durairaj",
+      "inst": "SIB Swiss Institute of Bioinformatics",
+      "role": "corresponding"
+     }
+    }
+   }
+  }
+ ],
+ "retrievedAt": {
+  "2024": "2026-12-02",
+  "2025": "2026-12-02",
+  "2026": "2026-12-02"
+ }
+}

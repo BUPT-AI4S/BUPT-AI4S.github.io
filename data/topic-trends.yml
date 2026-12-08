@@ -1,0 +1,467 @@
+# 四个领域的研究动向：由 Claude 阅读热点论文后归纳，未经人工审核。审核后把 reviewed 改为 true。
+schemaVersion: 1
+reviewed: false
+drafted: '2026-12-02'
+method: 由 Claude 阅读各领域判别确认的热点论文后归纳，未经人工审核。
+topics:
+  self-driving-labs:
+    headline: 闭环实验平台仍是主体，但重心正从「把平台搭起来」转向「让大模型智能体做规划」，并开始系统评测它们的可靠性与安全。
+    insights:
+    - title: 大模型智能体进入实验规划
+      cells:
+      - - llm
+        - '2024'
+      - - llm
+        - '2025'
+      - - llm
+        - '2026'
+      papers:
+      - import-2024-ncomms-88dd5242ad9a
+      - import-2025-natbiomedeng-2374d7a42c22
+      - import-2025-emnlp-805a449c3bf2
+      - import-2026-nature-42c6ea046a26
+      body: 2024 年只有 2 篇热点论文用大模型驱动实验，2025 年升到 6 篇（23%）。智能体开始直接设计基因编辑、扰动筛选等湿实验，并自动验证假设；2026 年出现被大量引用的「合作科学家」系统，以及多智能体与机器人协同的平台。
+    - title: 闭环平台从单体走向分布式、低成本、可复现
+      cells:
+      - - loop
+        - '2024'
+      - - loop
+        - '2025'
+      - - loop
+        - '2026'
+      papers:
+      - import-2024-nature-ceac4e731e83
+      - import-2024-j-d2d0663714-db5be3f97729
+      - import-2024-ncomms-b48b17ac981c
+      - import-2026-natsynth-60a17fbd0c2f
+      - import-2026-nature-e6fe960c0188
+      body: 2024 年闭环平台占热点论文的 87%，代表是移动机器人化学家和跨地点的异步闭环发现。到 2026 年占比回落到约一半，新平台更强调低成本、易搭建和结果可复现。
+    - title: 安全与评测成为新焦点
+      cells:
+      - - evaluate
+        - '2025'
+      - - evaluate
+        - '2026'
+      - - review
+        - '2025'
+      papers:
+      - import-2025-natrevchem-1ace2f60deb8
+      - import-2025-emnlp-23f6db4b5f1f
+      - import-2026-icml-f1d376ddd0fe
+      - import-2026-icml-7e71650c276e
+      body: 2024 年热点论文里没有评测类工作；2025–2026 年每年都有 4 篇，涵盖大模型做贝叶斯优化的能力、科研工具使用和具身实验安全，同时出现讨论自驱动实验室安全的综述。
+    cells:
+      llm:
+        '2025':
+          note: 智能体开始直接设计湿实验：基因编辑、遗传扰动筛选，以及用顺序证伪自动检验假设。
+          papers:
+          - import-2025-natbiomedeng-2374d7a42c22
+          - import-2025-iclr-25fbe7a129e2
+          - import-2025-icml-9773c8ec5cb8
+        '2026':
+          note: 「合作科学家」系统，以及多智能体加机器人的自主材料研究和仪器操作。
+          papers:
+          - import-2026-nature-42c6ea046a26
+          - import-2026-j-0a94e1dd0b-c4dcb7115e9d
+          - import-2026-npjcompumats-ee02faa3a5ce
+      loop:
+        '2024':
+          note: 移动机器人做探索性合成、分布式异步闭环、统一的实验编排架构。
+          papers:
+          - import-2024-nature-ceac4e731e83
+          - import-2024-j-d2d0663714-db5be3f97729
+          - import-2024-j-0a94e1dd0b-9ae950d3484d
+        '2025':
+          note: 人机协作的催化研究、全电池电解液自动实验、流动化学加速无机材料发现。
+          papers:
+          - import-2025-natcatal-38abe0fd45d8
+          - import-2025-j-b55e43c0c4-465c9f5cf45d
+          - import-2025-natchemeng-ce73a0edf82b
+        '2026':
+          note: 低成本反应优化平台、可复现的钙钛矿闭环、量子比特全自主调谐。
+          papers:
+          - import-2026-natsynth-60a17fbd0c2f
+          - import-2026-nature-e6fe960c0188
+          - import-2026-natelectron-8a9ca10a2cf9
+      evaluate:
+        '2025':
+          note: 评测大模型做贝叶斯优化的能力，以及自动化实验室异常检测的数据集。
+          papers:
+          - import-2025-emnlp-23f6db4b5f1f
+          - import-2025-sdata-b3dbc2684323
+        '2026':
+          note: 科学规律发现、多步科研工具使用和具身实验安全的评测基准。
+          papers:
+          - import-2026-iclr-71c4fa2d466b
+          - import-2026-icml-f1d376ddd0fe
+          - import-2026-icml-7e71650c276e
+  virtual-cell:
+    headline: 基础模型稳定占约五分之一的热点论文，2025 年起评测反思快速上升；建模对象正从静态细胞走向动态过程和扰动响应。
+    insights:
+    - title: 基础模型成为底座，并扩展到更多模态
+      cells:
+      - - foundation
+        - '2024'
+      - - foundation
+        - '2025'
+      - - foundation
+        - '2026'
+      papers:
+      - import-2024-nmeth-b23fed80c166
+      - import-2025-nmeth-894c18a8ce70
+      - import-2025-nmeth-c216ffd13b56
+      - import-2026-nature-16be4d552711
+      - import-2026-ncomms-1c6d040554fb
+      body: 三年里基础模型都占约 20%。2024 年以单细胞转录组为主，2025 年扩展到空间组学、表观组和病理图像，2026 年出现通用细胞嵌入、跨物种模型，以及对预训练数据规模与多样性的系统研究。
+    - title: 评测反思：模型真的比简单方法强吗
+      cells:
+      - - evaluate
+        - '2024'
+      - - evaluate
+        - '2025'
+      - - evaluate
+        - '2026'
+      papers:
+      - import-2025-nmeth-f789317990aa
+      - import-2025-nbt-4e51be386a12
+      - import-2025-icml-0a43d88583a5
+      - import-2026-nmeth-52c6c55f47b6
+      - import-2026-nbt-12c60b8027ba
+      body: 评测类论文从 2024 年的 7% 升到 2026 年的 18%。2025 年的一篇高被引研究指出扰动预测尚未稳定超过线性基线，随后出现多套新的评测框架；2026 年又有研究报告在校准指标下深度模型可以胜出。
+    - title: 动态与扰动建模转向生成式方法
+      cells:
+      - - generate
+        - '2025'
+      - - generate
+        - '2026'
+      papers:
+      - import-2025-nmeth-9adfe07e5d07
+      - import-2025-iclr-d68c13663ca9
+      - import-2026-iclr-2e436ceda4b0
+      - import-2026-iclr-304f1bf3c6a3
+      - import-2026-iclr-801bc535099a
+      body: 细胞发育、轨迹和扰动响应越来越多地用扩散模型、最优传输、流匹配和薛定谔桥来建模，2026 年还出现面向虚拟细胞模拟的「世界模型」。
+    - title: 大模型用于细胞注释
+      cells:
+      - - llm
+        - '2025'
+      papers:
+      - import-2024-nmeth-5a7f3ea65c24
+      - import-2025-j-b5cbe6c7c8-3562a7ff06dd
+      - import-2025-acl-83b990e15691
+      - import-2025-neurips-9a19bfee33f6
+      body: 2025 年大模型相关论文占 13%，主要用于细胞类型注释、检索增强注释和自动化单细胞分析；2026 年的热点里这类工作减少。
+    cells:
+      foundation:
+        '2024':
+          note: scGPT、大规模转录组基础模型、跨物种的 GeneCompass，以及细胞图谱级检索。
+          papers:
+          - import-2024-nmeth-b23fed80c166
+          - import-2024-nmeth-62484297795e
+          - import-2024-nature-cr-d89e9380ba6c
+          - import-2024-nature-24417e90c8a2
+        '2025':
+          note: Nicheformer 面向空间组学，EpiAgent 面向表观组，视觉—组学模型连接病理与空间转录组。
+          papers:
+          - import-2025-nmeth-894c18a8ce70
+          - import-2025-nmeth-c216ffd13b56
+          - import-2025-nmeth-cbaba4bb0cc2
+        '2026':
+          note: 通用细胞嵌入、跨物种的生成式细胞图谱，以及预训练数据规模和多样性的系统研究。
+          papers:
+          - import-2026-nature-16be4d552711
+          - import-2026-j-d2d0663714-b84c15ac91e3
+          - import-2026-nmeth-52c6c55f47b6
+      evaluate:
+        '2025':
+          note: 扰动预测未超过线性基线、排除系统性差异的评测框架、单细胞基础模型扰动基准。
+          papers:
+          - import-2025-nmeth-f789317990aa
+          - import-2025-nbt-4e51be386a12
+          - import-2025-nmeth-f2391f03d8cd
+          - import-2025-icml-0a43d88583a5
+        '2026':
+          note: 扰动模型系统比较、校准指标下的重新评估、可扩展的评测框架和多组学整合基准。
+          papers:
+          - import-2026-j-5b29afb433-78378a91e894
+          - import-2026-nbt-12c60b8027ba
+          - import-2026-j-b5cbe6c7c8-853ef6135384
+          - import-2026-ncomms-d02b1bb0f149
+      generate:
+        '2025':
+          note: 扩散模型预测细胞发育与扰动、正则化非平衡最优传输、神经微分方程学习细胞动力学。
+          papers:
+          - import-2025-nmeth-9adfe07e5d07
+          - import-2025-iclr-d68c13663ca9
+          - import-2025-natmachintell-c4e093413be0
+        '2026':
+          note: 流匹配和薛定谔桥成为主流，扰动预测和细胞动态都在用，另有虚拟细胞世界模型。
+          papers:
+          - import-2026-iclr-2e436ceda4b0
+          - import-2026-iclr-304f1bf3c6a3
+          - import-2026-iclr-801bc535099a
+          - import-2026-iclr-65952b35e574
+          - import-2026-iclr-eeba64a5e749
+      predict:
+        '2024':
+          note: 空间组学建模最集中：空间域识别、组织超分辨、细胞通讯和多组学整合。
+          papers:
+          - import-2024-nmeth-d61400723753
+          - import-2024-nbt-7503c24d69c6
+          - import-2024-ncomms-dcbf92ea573f
+          - import-2024-nbt-7505c2eed7a3
+      llm:
+        '2025':
+          note: 大模型做细胞类型注释、检索增强注释和自动化单细胞分析。
+          papers:
+          - import-2025-j-b5cbe6c7c8-3562a7ff06dd
+          - import-2025-commsbio-02c26352bbec
+          - import-2025-acl-83b990e15691
+          - import-2025-neurips-9a19bfee33f6
+  synthesis-optimization:
+    headline: 逆合成正从「比拼搜索算法」转向「大模型化学推理与智能体规划」；可合成性约束已成为分子生成的标配，2026 年评测反思明显增多。
+    insights:
+    - title: 大模型与智能体快速进入合成规划
+      cells:
+      - - llm
+        - '2024'
+      - - llm
+        - '2025'
+      - - llm
+        - '2026'
+      papers:
+      - import-2024-ncomms-88dd5242ad9a
+      - import-2025-natmachintell-c44c680b53f0
+      - import-2025-neurips-acf498dce49b
+      - import-2026-j-0a94e1dd0b-6abf71d2737a
+      - import-2026-acl-c785f948c3b2
+      - import-2026-colm-3b668caee2d6
+      body: 大模型相关论文从 2024 年的 3% 升到 2025 年的 21%、2026 年的 26%：从端到端合成开发平台，到智能体式逆合成、策略推理和树搜索结合大模型。
+    - title: 预测与搜索的比重下降
+      cells:
+      - - predict
+        - '2024'
+      - - predict
+        - '2025'
+      - - predict
+        - '2026'
+      papers:
+      - import-2024-j-29c654efbc-8ab57ea528f2
+      - import-2024-commschem-cc64e6e34d0f
+      - import-2024-iclr-4d58433ef146
+      - import-2026-nature-64d5211e6d79
+      body: 2024 年 61% 的热点论文是单步预测和路线搜索算法（A*、蒙特卡洛树搜索、不确定性下的回退规划），2026 年降到 21%，留下来的工作更强调与化学家判断对齐。
+    - title: 可合成性约束成为生成模型的标配
+      cells:
+      - - generate
+        - '2024'
+      - - generate
+        - '2025'
+      - - generate
+        - '2026'
+      papers:
+      - import-2024-neurips-4f05d68970da
+      - import-2024-ncomms-a7aa81910849
+      - import-2025-iclr-1921c7ae01b7
+      - import-2025-icml-160780486882
+      - import-2026-natcomputsci-73cc017b932f
+      - import-2026-iclr-c4d11d5d6587
+      body: 生成模型稳定占 20% 以上，几乎都把可合成性写进生成过程：从基于反应和砌块的生成，到合成路径与三维分子联合生成。
+    - title: 评测与数据在 2026 年增多
+      cells:
+      - - evaluate
+        - '2026'
+      papers:
+      - import-2026-icml-4232bbf490b1
+      - import-2026-natmachintell-5e782b723374
+      - import-2026-sdata-b938069b0d86
+      - import-2026-sdata-5a6e159050eb
+      body: 2026 年评测与数据类论文占 21%：重新审视单步逆合成基准、模型可复用性报告，以及用大模型从文献中挖掘的合成数据集。
+    cells:
+      predict:
+        '2024':
+          note: 开源工具的工业经验，以及双向搜索、改进 A* 和不确定性下的回退规划。
+          papers:
+          - import-2024-j-29c654efbc-8ab57ea528f2
+          - import-2024-neurips-ce627972c48b
+          - import-2024-commschem-cc64e6e34d0f
+          - import-2024-iclr-4d58433ef146
+      llm:
+        '2025':
+          note: 大模型加速有机合成、多模态逆向设计、合成决策程序和智能体式逆合成。
+          papers:
+          - import-2025-natmachintell-c44c680b53f0
+          - import-2025-iclr-7f9ac62b1a87
+          - import-2025-icml-13dbf5a77b70
+          - import-2025-neurips-acf498dce49b
+        '2026':
+          note: 化学策略推理、多智能体条件推理、大模型增强的与或树搜索和带记忆的逆合成智能体。
+          papers:
+          - import-2026-j-0a94e1dd0b-6abf71d2737a
+          - import-2026-iclr-95bf065b448a
+          - import-2026-acl-c785f948c3b2
+          - import-2026-colm-3b668caee2d6
+          - import-2026-icml-2c32e4a1118f
+      generate:
+        '2024':
+          note: GFlowNet 和强化学习在可合成化学空间中生成分子。
+          papers:
+          - import-2024-neurips-4f05d68970da
+          - import-2024-ncomms-a7aa81910849
+          - import-2024-icml-f407baa4f632
+        '2025':
+          note: 沿合成路径生成分子，合成路径与三维分子联合设计。
+          papers:
+          - import-2025-iclr-1921c7ae01b7
+          - import-2025-iclr-4d4b626160d1
+          - import-2025-icml-160780486882
+          - import-2025-neurips-9da7f0d0e51a
+        '2026':
+          note: 直接优化可合成性约束，以及面向材料合成规划的扩散模型。
+          papers:
+          - import-2026-natcomputsci-73cc017b932f
+          - import-2026-natcomputsci-707ffd862df2
+          - import-2026-iclr-c4d11d5d6587
+      evaluate:
+        '2026':
+          note: 单步逆合成基准反思、可复用性报告和新的合成数据集。
+          papers:
+          - import-2026-icml-4232bbf490b1
+          - import-2026-natmachintell-5e782b723374
+          - import-2026-sdata-b938069b0d86
+          - import-2026-sdata-5a6e159050eb
+  drug-discovery:
+    headline: 预测与生成仍各占约三分之一；生成模型正从扩散转向流匹配，大模型与智能体进入分子优化，2026 年「泛化够不够」成为焦点。
+    insights:
+    - title: 生成范式更替：从扩散到流匹配
+      cells:
+      - - generate
+        - '2024'
+      - - generate
+        - '2025'
+      - - generate
+        - '2026'
+      papers:
+      - import-2024-natcomputsci-b1a939313204
+      - import-2024-ncomms-0b626b2159b3
+      - import-2025-eccb-725ed81a242b
+      - import-2025-neurips-1b2841da44d0
+      - import-2026-natcomputsci-60492f1d487a
+      - import-2026-natcomputsci-e3abb5fb21e5
+      body: 2024 年的生成模型以等变扩散为主；2025–2026 年流匹配快速增多，用于配体生成、对接和复合物结构预测。生成类占比从 36% 降到 22%，但方法在快速更新。
+    - title: 大模型与智能体做分子优化
+      cells:
+      - - llm
+        - '2024'
+      - - llm
+        - '2025'
+      - - llm
+        - '2026'
+      papers:
+      - import-2024-natmachintell-d19e1fb25bb0
+      - import-2025-nature-22e844bab98e
+      - import-2025-iclr-c34ad8e7b58d
+      - import-2025-iclr-9aec7e405168
+      - import-2026-acl-0d480cc47bb3
+      - import-2026-kdd-24e3174fedc3
+      body: 大模型相关论文从 2% 升到 13%。2025 年 AI 智能体组成的「虚拟实验室」设计出新纳米抗体，大模型被用于进化搜索和上下文分子优化；2026 年出现多智能体协作和工具规划的先导优化。
+    - title: 评测与泛化反思
+      cells:
+      - - evaluate
+        - '2025'
+      - - evaluate
+        - '2026'
+      papers:
+      - import-2026-nsmb-87bc58e01bb1
+      - import-2026-nature-aps-b04e4a260b40
+      - import-2026-ncomms-bed1b219294a
+      - import-2026-j-29c654efbc-7b1d94a28ce8
+      - import-2026-nbt-3f655e6790a5
+      body: 评测类论文在 2026 年翻倍到 20%：共折叠方法的泛化、共价复合物预测、生成模型从头设计到先导优化的全流程评估、ADMET 的真实可靠性和盲测抗体基准。
+    - title: 结构预测从单一结构走向系综与实验结合
+      cells:
+      - - predict
+        - '2025'
+      - - predict
+        - '2026'
+      papers:
+      - import-2024-nature-387c7d1b7e7c
+      - import-2024-icml-77b7f8c10f4e
+      - import-2025-icml-478db44afc9c
+      - import-2025-neurips-4918b0d77710
+      - import-2026-nmeth-0102072a4f9e
+      - import-2026-ncomms-3dbf06f0cabd
+      body: AlphaFold 3 之后，研究转向构象系综、与冷冻电镜等实验数据结合，以及把结构模型用作实验结构测定的先验。
+    cells:
+      generate:
+        '2024':
+          note: AlphaFold 3、等变扩散的基于结构药物设计、REINVENT 4 和口袋条件的双扩散模型。
+          papers:
+          - import-2024-nature-387c7d1b7e7c
+          - import-2024-natcomputsci-b1a939313204
+          - import-2024-j-29c654efbc-bf88a0d168e9
+          - import-2024-ncomms-0b626b2159b3
+        '2025':
+          note: 离散扩散通用模型、三维扩散结合语言模型、流匹配对接和复合物结构预测。
+          papers:
+          - import-2025-icml-5d6bbf7e81dc
+          - import-2025-iclr-68c0689316bf
+          - import-2025-eccb-725ed81a242b
+          - import-2025-neurips-1b2841da44d0
+        '2026':
+          note: 流匹配成为主流：结构感知的配体生成、性质引导生成和多用途配体基础模型。
+          papers:
+          - import-2026-j-4607bc7c42-26b08a045dcf
+          - import-2026-natcomputsci-60492f1d487a
+          - import-2026-natcomputsci-e3abb5fb21e5
+          - import-2026-ncomms-b162856d461d
+      llm:
+        '2025':
+          note: 虚拟实验室设计纳米抗体、大模型进化搜索、上下文分子优化和多智能体工具推理。
+          papers:
+          - import-2025-nature-22e844bab98e
+          - import-2025-iclr-c34ad8e7b58d
+          - import-2025-iclr-9aec7e405168
+          - import-2025-emnlp-274738b6d452
+        '2026':
+          note: 大模型推理引导的策略优化、记忆增强智能体、工具规划和多智能体多目标优化。
+          papers:
+          - import-2026-iclr-053666b70b72
+          - import-2026-acl-0d480cc47bb3
+          - import-2026-kdd-24e3174fedc3
+          - import-2026-aaai-a4600d5cb73d
+          - import-2026-acl-04ef86b1f9ee
+      evaluate:
+        '2026':
+          note: 共折叠泛化、共价复合物、生成模型全流程、ADMET 可靠性和盲测抗体发现的评估。
+          papers:
+          - import-2026-nsmb-87bc58e01bb1
+          - import-2026-nature-aps-b04e4a260b40
+          - import-2026-ncomms-bed1b219294a
+          - import-2026-j-29c654efbc-7b1d94a28ce8
+          - import-2026-nbt-3f655e6790a5
+      predict:
+        '2024':
+          note: OpenFold 复现、RoseTTAFoldNA、AI 加速的虚拟筛选平台和构象分布预测。
+          papers:
+          - import-2024-nmeth-b9a070880512
+          - import-2024-nmeth-88cb79546116
+          - import-2024-ncomms-b15b4e13c62e
+          - import-2024-ncomms-5b4f2a0ba304
+        '2026':
+          note: 结构模型作为实验先验、无序蛋白系综、原子级蛋白—配体识别和快速亲和力预测。
+          papers:
+          - import-2026-nmeth-0102072a4f9e
+          - import-2026-ncomms-3dbf06f0cabd
+          - import-2026-nchembio-36ec9ebfbd42
+          - import-2026-icml-a2b2163162fd
+compare:
+- title: 大模型与智能体在 2025 年同时进入四个领域
+  paradigm: llm
+  body: 2024 年四个领域里大模型相关的热点论文都只有 1–2 篇；2025 年同时上升到 11%–23%。2026 年合成优化和药物发现继续上升，自驱动实验室保持在两成左右，虚拟细胞回落。
+- title: 评测与基准是唯一在四个领域同时上升的范式
+  paradigm: evaluate
+  body: 到 2026 年，四个领域的评测类论文都达到 15%–21%。各领域都从「提出新模型」进入「检验模型是否真的泛化」的阶段，这也是写综述时值得强调的共同趋势。
+- title: 生成模型是药物发现与合成优化的主力，方法在更替
+  paradigm: generate
+  body: 生成模型在药物发现和合成优化中占两到三成，2026 年占比回落，但方法从扩散快速转向流匹配；虚拟细胞也开始用流匹配建模细胞动态。

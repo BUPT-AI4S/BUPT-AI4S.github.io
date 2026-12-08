@@ -190,13 +190,17 @@ topics:
   - id: so-reaction-prediction
     nameZh: 反应结果与产率预测
     nameEn: Reaction outcome and yield prediction
-    definitionZh: 正向预测产物、选择性或产率。
+    definitionZh: 正向预测产物、选择性或产率，以及反应条件（溶剂、催化剂、温度）的推荐与优化。
     include: 化学反应层面的预测模型。
-    exclude: 核反应、生化通路、燃烧反应等非合成化学场景。
+    exclude: 核反应、生化通路、燃烧反应等非合成化学场景；作物、发电等「产量」预测。
     launch: true
     recall:
     - reaction (outcome|product) prediction
-    - (reaction )?yield prediction
+    - (reaction|chemical|synthesis|synthetic) yield prediction
+    - yield prediction.{0,40}(reaction|coupling|synthesis)
+    - reaction condition(s)? (recommendation|prediction|optimi[sz]ation)
+    - (catalyst|solvent) (selection|recommendation)
+    - 反应条件
     - forward reaction prediction
     - (regio|stereo|enantio)selectivity prediction
     - 产率预测
@@ -207,7 +211,8 @@ topics:
     definitionZh: 推荐或优化溶剂、催化剂、温度等反应条件。
     include: 条件推荐模型，或面向反应条件的优化与实验验证。
     exclude: 工艺放大、工厂过程控制。
-    launch: true
+    launch: false
+    note: 每年候选只有个位数，已并入「反应结果与产率预测」（2026-12-02）。
     recall:
     - reaction condition(s)? (recommendation|prediction|optimi[sz]ation)
     - (catalyst|solvent) (selection|recommendation)
