@@ -13,6 +13,17 @@
       "cover": "data/news/assets/aaai-2027-htn-carebench/cover.png"
     },
     {
+      "id": "lecture-preview-kun-tian",
+      "title": "课程分享预告｜田坤：玻尔平台科研实践与奇点课堂学习资源分享",
+      "titleEn": "Course Session Preview | Kun Tian: Research Practice with the Bohr Platform and Learning Resources from Qidian Classroom",
+      "summary": "12 月 8 日，北京深势科技股份有限公司产品经理田坤将介绍玻尔平台在文献调研与科研任务中的应用，并分享科研智能体、Skill 和奇点课堂学习资源。",
+      "summaryEn": "On December 8, Kun Tian of DP Technology will discuss literature review and research workflows on the Bohr platform, research agents and skills, and open learning resources from Qidian Classroom.",
+      "source": "BUPT Reasoning · 课程分享",
+      "sourceEn": "BUPT Reasoning · Course sessions",
+      "date": "2026-12-05",
+      "cover": "data/news/assets/lecture-preview-kun-tian/cover-top.jpg"
+    },
+    {
       "id": "lecture-preview-cheng-yang",
       "title": "专家报告预告｜杨成：图学习赋能科学智能：从蛋白质建模到分子生成",
       "titleEn": "Expert Talk Preview | Cheng Yang: Graph Learning for AI for Science, from Protein Modeling to Molecule Generation",

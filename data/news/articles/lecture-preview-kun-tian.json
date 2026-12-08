@@ -1,0 +1,73 @@
+{
+  "id": "lecture-preview-kun-tian",
+  "title": "课程分享预告｜田坤：玻尔平台科研实践与奇点课堂学习资源分享",
+  "source": "BUPT Reasoning",
+  "subtitle": "科学智能原理与实践 · AI4S 课程分享",
+  "date": "2026-12-05",
+  "sourceSha256": "975bf11ed996da5ceaac5cef7f5cf16d2333f1f1b0613eef8336519edfa465f0",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "12 月 8 日，北京深势科技股份有限公司产品经理田坤将介绍玻尔平台在文献调研与科研任务中的应用，并分享科研智能体、Skill 和奇点课堂学习资源。"
+    },
+    {
+      "type": "image",
+      "src": "data/news/assets/lecture-preview-kun-tian/poster.jpg",
+      "caption": "田坤课程分享海报（点击放大）"
+    },
+    {
+      "type": "heading",
+      "id": "section-01",
+      "number": "01",
+      "text": "课程安排"
+    },
+    {
+      "type": "paragraph",
+      "text": "分享主题：玻尔平台科研实践与奇点课堂学习资源分享"
+    },
+    {
+      "type": "paragraph",
+      "text": "主讲嘉宾：田坤，北京深势科技股份有限公司产品经理"
+    },
+    {
+      "type": "paragraph",
+      "text": "时间：2026 年 12 月 8 日，第 10—11 节（北京时间 16:35—18:10）"
+    },
+    {
+      "type": "paragraph",
+      "text": "地点：北京邮电大学西土城路校区，教三 239"
+    },
+    {
+      "type": "heading",
+      "id": "section-02",
+      "number": "02",
+      "text": "主讲嘉宾"
+    },
+    {
+      "type": "paragraph",
+      "text": "田坤从事 AI for Science 教育合作与课程实践，关注科研工具、科学智能体和真实案例在教学中的应用。"
+    },
+    {
+      "type": "heading",
+      "id": "section-03",
+      "number": "03",
+      "text": "分享内容"
+    },
+    {
+      "type": "paragraph",
+      "text": "文献调研：介绍玻尔平台在文献调研与科研问题探索中的应用。"
+    },
+    {
+      "type": "paragraph",
+      "text": "任务实践：结合平台案例，分享科研任务执行与结果核查的基本方法。"
+    },
+    {
+      "type": "paragraph",
+      "text": "智能体应用：交流科研智能体与 Skill 的应用思路。"
+    },
+    {
+      "type": "paragraph",
+      "text": "学习资源：介绍奇点课堂相关公开课与自主学习资源。"
+    }
+  ]
+}
