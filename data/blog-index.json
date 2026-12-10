@@ -1153,6 +1153,126 @@
       "summaryEn": "ScientistTwo plans follow-up research by interpreting experimental results and choosing the next experiment.",
       "collection": "agents",
       "order": 35
+    },
+    {
+      "id": "2026-11-25-mofgen-editorial",
+      "articleId": "2026-11-25-mofgen",
+      "dataUrl": "data/blog/articles/2026-11-25-mofgen.json",
+      "title": "Nat Comput Sci 2026 | MOFGen 如何从近 26 万个候选结构走到四种晶体",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "MOFGen 为锌基材料生成了近 26 万个候选结构。研究者沿着系统提出的配体线索，在数周内合成并验证了四种金属有机框架，其中两种用的是同一套原料。",
+      "categories": [
+        "matter"
+      ],
+      "keywords": [
+        "Nat Comput Sci 2026 | MOFGen 如何从近 26 万个候选结构走到四种晶体"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "MOFGen: From 260,000 Candidates to Four Crystals",
+      "summaryEn": "MOFGen screens a quarter-million candidate structures and narrows them to four synthesizable crystals.",
+      "collection": "matter",
+      "order": 36
+    },
+    {
+      "id": "2026-11-26-mutexagpt-editorial",
+      "articleId": "2026-11-26-mutexagpt",
+      "dataUrl": "data/blog/articles/2026-11-26-mutexagpt.json",
+      "title": "Nat Comput Sci 2026 | 怎样让酶在冰点更快分解淀粉？MutexaGPT 用分子模拟筛选改造方案",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "MutexaGPT 把酶工程师的直觉转成分子模拟任务，在 600 种变体中排出的前十名命中四种，又为低温淀粉酶实验选出了两个候选。",
+      "categories": [
+        "matter"
+      ],
+      "keywords": [
+        "Nat Comput Sci 2026 | 怎样让酶在冰点更快分解淀粉？MutexaGPT 用分子模拟筛选改造方案"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "MutexaGPT: Engineering Enzymes That Break Down Starch at Freezing Point",
+      "summaryEn": "MutexaGPT combines molecular simulation with language-model screening to engineer enzymes active at low temperature.",
+      "collection": "matter",
+      "order": 37
+    },
+    {
+      "id": "2026-11-27-pgxai-editorial",
+      "articleId": "2026-11-27-pgxai",
+      "dataUrl": "data/blog/articles/2026-11-27-pgxai.json",
+      "title": "npj Digit Med 2026 | PGxAI：从文献证据自动生成指南草稿",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "PGxAI 将文献检索、证据抽取、跨研究汇总和推荐生成交给智能体协调，在小规模专家评估中改善了药物基因组学指南草稿的质量，也揭示了走向正式指南前仍需补齐的验证环节。",
+      "categories": [
+        "agents"
+      ],
+      "keywords": [
+        "npj Digit Med 2026 | PGxAI：从文献证据自动生成指南草稿"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "PGxAI: Generating Guideline Drafts from Literature Evidence",
+      "summaryEn": "PGxAI turns pharmacogenomic literature into structured guideline drafts for expert review.",
+      "collection": "agents",
+      "order": 38
+    },
+    {
+      "id": "2026-11-28-oridtp-editorial",
+      "articleId": "2026-11-28-oridtp",
+      "dataUrl": "data/blog/articles/2026-11-28-oridtp.json",
+      "title": "Nature 2026 | ORIDTP：用干湿实验闭环设计高活性双靶点多肽",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "ORIDTP 将靶点引导生成、双目标优化与实测活性反馈连接起来，每轮测试 15 条候选肽，逐步获得高活性双靶点分子，并在动物模型中验证功能。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "Nature 2026 | ORIDTP：用干湿实验闭环设计高活性双靶点多肽"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "ORIDTP: Designing Dual-Target Peptides with a Dry-Wet Loop",
+      "summaryEn": "ORIDTP closes the loop between computational design and wet-lab assays to find potent dual-target peptides.",
+      "collection": "life",
+      "order": 39
+    },
+    {
+      "id": "2026-11-29-programmable-rna-editorial",
+      "articleId": "2026-11-29-programmable-rna",
+      "dataUrl": "data/blog/articles/2026-11-29-programmable-rna.json",
+      "title": "Nat Biotechnol 2026 | 虚拟科学家如何实现可编程功能 RNA 设计",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "RhoAgent 将可控的 RNA 三维结构生成与智能体规划、实验反馈结合，在核酶、荧光适配体及双模块系统中检验了功能保留、优化和组合设计。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "Nat Biotechnol 2026 | 虚拟科学家如何实现可编程功能 RNA 设计"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "A Virtual Scientist for Programmable Functional RNA Design",
+      "summaryEn": "A virtual scientist pipeline designs functional RNA molecules and iterates on experimental feedback.",
+      "collection": "life",
+      "order": 40
     }
   ]
 }
