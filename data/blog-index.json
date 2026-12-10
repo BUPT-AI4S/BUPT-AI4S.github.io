@@ -1033,6 +1033,126 @@
       "summaryEn": "GOLLuM learns experimental decision policies so a language model can choose the next experiment in a closed loop.",
       "collection": "agents",
       "order": 30
+    },
+    {
+      "id": "2026-11-20-raygun-editorial",
+      "articleId": "2026-11-20-raygun",
+      "dataUrl": "data/blog/articles/2026-11-20-raygun.json",
+      "title": "Nature 2026 | Raygun 给蛋白质“瘦身”，AI 怎么知道哪些地方能改？",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "给定一种已知蛋白和目标长度，Raygun 用蛋白质语言模型生成长短不同的候选。一个从 236 个氨基酸缩到 199 个的版本仍能发红光，但另一种酶缩短一半后失去了显著活性。模型究竟学到了什么？",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "Nature 2026 | Raygun 给蛋白质“瘦身”，AI 怎么知道哪些地方能改？"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "Raygun: Where Can a Protein Be Slimmed Down?",
+      "summaryEn": "Raygun predicts which protein regions can be trimmed without losing function, guiding compact protein design.",
+      "collection": "life",
+      "order": 31
+    },
+    {
+      "id": "2026-11-21-openscientist-editorial",
+      "articleId": "2026-11-21-openscientist",
+      "dataUrl": "data/blog/articles/2026-11-21-openscientist.json",
+      "title": "Nat Med 2026 | OpenScientist：开源可审计的临床与生物医学 AI 合作科学家",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "OpenScientist 用编程智能体、科研技能包和迭代循环分析临床与生物医学数据，在五个经专家评估的案例中复现人类结论、提出可检验假设，并能在断网环境下用开源模型运行。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "Nat Med 2026 | OpenScientist：开源可审计的临床与生物医学 AI 合作科学家"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "OpenScientist: An Open, Auditable Clinical and Biomedical AI Collaborator",
+      "summaryEn": "OpenScientist provides an open and auditable AI collaborator for clinical and biomedical research workflows.",
+      "collection": "life",
+      "order": 32
+    },
+    {
+      "id": "2026-11-22-pharmagents-editorial",
+      "articleId": "2026-11-22-pharmagents",
+      "dataUrl": "data/blog/articles/2026-11-22-pharmagents.json",
+      "title": "arXiv 2025 | PharmAgents 用多智能体搭建虚拟制药平台",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "PharmAgents 让多个 LLM 智能体分工协作，连接靶点发现、分子生成、结构优化和候选物评估，在计算实验中提高候选分子的综合达标率，并为选择和修改提供可追溯的理由。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "arXiv 2025 | PharmAgents 用多智能体搭建虚拟制药平台"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "PharmAgents: A Multi-Agent Virtual Pharmaceutical Platform",
+      "summaryEn": "PharmAgents assembles multiple agents into a virtual pharma platform covering discovery, design and evaluation.",
+      "collection": "life",
+      "order": 33
+    },
+    {
+      "id": "2026-11-23-pharmagents2-editorial",
+      "articleId": "2026-11-23-pharmagents2",
+      "dataUrl": "data/blog/articles/2026-11-23-pharmagents2.json",
+      "title": "arXiv 2026 | PharmAgents2：用决策知识和并行探索推进药物发现",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "PharmAgents2 从论文中提炼决策知识，通过共享上下文的智能体扩展探索，并在三项药物发现研究中交付获得实验支持的候选。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "arXiv 2026 | PharmAgents2：用决策知识和并行探索推进药物发现"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "PharmAgents2: Decision Knowledge and Parallel Exploration for Drug Discovery",
+      "summaryEn": "PharmAgents2 adds decision knowledge and parallel exploration to speed up multi-agent drug discovery.",
+      "collection": "life",
+      "order": 34
+    },
+    {
+      "id": "2026-11-24-scientisttwo-editorial",
+      "articleId": "2026-11-24-scientisttwo",
+      "dataUrl": "data/blog/articles/2026-11-24-scientisttwo.json",
+      "title": "arXiv 2026 | 谷歌 ScientistTwo 如何根据实验结果决定下一步研究",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "谷歌 ScientistTwo 让多个智能体接手已有的机器学习研究，提出假设、运行实验，并根据消融结果和模拟审稿意见改进算法，在 107 项任务中的 86 项上超过了参考方法。",
+      "categories": [
+        "agents"
+      ],
+      "keywords": [
+        "arXiv 2026 | 谷歌 ScientistTwo 如何根据实验结果决定下一步研究"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "ScientistTwo: Deciding the Next Research Step from Experimental Results",
+      "summaryEn": "ScientistTwo plans follow-up research by interpreting experimental results and choosing the next experiment.",
+      "collection": "agents",
+      "order": 35
     }
   ]
 }
