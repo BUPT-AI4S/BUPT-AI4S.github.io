@@ -1,0 +1,375 @@
+{
+  "id": "2026-12-06-retrorchestrator",
+  "title": "ICML 2026 | RetrOrchestrator：让逆合成智能体学会逐步选模型",
+  "subtitle": "",
+  "byline": "BUPT Reasoning · AI4S 专栏",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "先看全貌"
+    },
+    {
+      "type": "paragraph",
+      "text": "图 1 对比了固定预测器的逆合成规划与 RetrOrchestrator：从当前搜索树出发，智能体每一步都要决定接下来扩展哪个分子、调用哪个模型。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-12-06-retrorchestrator/image1.webp",
+      "caption": "图 1｜固定预测器规划与动态模型调度的对比。图源：Chang Liao 等，International Conference on Machine Learning（2026），原文图 2。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "本篇论文"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文题目：RetrOrchestrator: A Multi-Step Retrosynthesis Agent Dynamically Orchestrating Single-Step Transition Models"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Chang Liao、Luotian Yuan、Yiping Ke、Ying Wei；其中 Chang Liao 为第一作者，Ying Wei 为通讯作者。"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：南洋理工大学计算与数据科学学院、浙江大学计算机科学与技术学院。"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：ICML 2026，12854–12888。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://proceedings.mlr.press/v306/chang26g.html"
+    },
+    {
+      "type": "paragraph",
+      "text": "仓库地址：https://github.com/ScottLiao920/verl-retro-agent"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "研究要点"
+    },
+    {
+      "type": "paragraph",
+      "text": "RetrOrchestrator 将单步逆合成预测器变成可动态选择的工具，联合学习扩展哪个分子、调用哪个模型、索取多少个候选。作者用骨架相似性组织步骤级回报比较，并配合由易到难的训练，让小型 LLM 学习多步规划中的工具协作。"
+    },
+    {
+      "type": "paragraph",
+      "text": "一条逆合成路线，要不要从头到尾都交给同一个预测器？不同模型擅长的分子结构并不相同，而搜索过程中遇到的中间体又会不断变化。一个总体表现很强的预测器，仍可能在某个关键分子上把后续搜索带入难以完成的分支。"
+    },
+    {
+      "type": "paragraph",
+      "text": "传统多步规划通常先确定单步预测器，再优化搜索过程。ICML 2026 论文 RetrOrchestrator 把预测器选择也放进每一步决策：智能体观察当前状态，选择中间体和工具，接收返回结果，再决定下一步。论文进一步用路线成功率、消融实验和具体切换案例，检验这种联合规划是否有价值。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "01把“用哪个模型”纳入每一步规划"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "1.1同时选择中间体、预测器与候选数量"
+    },
+    {
+      "type": "paragraph",
+      "text": "逆合成从目标分子出发，逐步向后寻找前体，直到一条路线上的末端分子都落入可购买的原料库。单步逆合成模型负责提出“这个分子可以由哪些前体得到”，多步规划器负责在不断长大的搜索树中决定下一步探索哪里。"
+    },
+    {
+      "type": "paragraph",
+      "text": "RetrOrchestrator 保留了这种分工，并把单步模型也变成可选择的工具。工具库有七种预测器：基于模板的 LocalRetro、RetroKNN，基于序列生成的 Chemformer、Root Aligned，以及基于编辑的 MEGAN、Graph2Edits、EditRetro。不同预测器在不同分子区域的表现存在差异，整体排名最高的模型也未必适合每一个中间体。"
+    },
+    {
+      "type": "paragraph",
+      "text": "智能体的一次行动同时包含三个决定：扩展哪个中间体、调用哪个预测器、要求返回多少个候选反应。它还需要在找到有效路线后发出终止动作。因此，学习对象覆盖了搜索方向、工具选择和分支宽度，不能简单理解成给七个模型排一个固定优先级。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "1.2用搜索反馈更新对工具的判断"
+    },
+    {
+      "type": "paragraph",
+      "text": "图 1 上半部分展示了固定单步模型的规划方式：规划器评估当前叶节点，选中一个分子，再由预先确定的预测器生成前体。下半部分则把工具信息、规则、历史和当前观察一起交给智能体；输出动作除了分子，还包含要调用的模型。树中不同纹理的反应节点，对应不同预测器参与的扩展。"
+    },
+    {
+      "type": "paragraph",
+      "text": "问题在于，规划器无法预先知道哪个模型最适合当前中间体，也不能直接观察尚未展开的后续路径。作者将其表述为部分可观测马尔可夫决策过程（POMDP）：LLM 根据上下文和新反馈更新对“模型—分子适配关系”的判断，再选择行动。这里的“信念状态”是由上下文承载的隐式表示，并不是额外维护了一张精确的概率表。"
+    },
+    {
+      "type": "paragraph",
+      "text": "控制器采用 Qwen2.5-1.5B-Instruct。预测化学转化的工作仍由专业单步模型承担；LLM 通过训练学习怎样组织这些模型。推理时模型参数保持不变，随搜索进展更新的是上下文中的信息。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "02用相似骨架，把终局奖励分配到中间步骤"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2.1只知道路线成败，很难判断哪一步选对了"
+    },
+    {
+      "type": "paragraph",
+      "text": "一条路线找到后，究竟是哪次模型选择起了作用？如果只给整段轨迹一个成功或失败的信号，就很难区分中间步骤的贡献。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文的环境奖励很稀疏：找到有效路线并正确终止，获得 +1；无法执行的动作获得 −0.1；其余有效动作获得 0。无法执行包括输出不可解析、选择不可扩展分子、非法工具或候选数量，以及过早终止等情况。一次普通的工具调用本身不会立即拿到“这一步化学判断很好”的标签。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2.2同时比较整条轨迹和相似状态下的动作"
+    },
+    {
+      "type": "paragraph",
+      "text": "作者提出骨架感知的组相对策略优化 SA-GRPO。它首先像 GRPO 一样，从同一初始目标采样多条搜索轨迹，比较整条轨迹的回报；再把不同轨迹中的中间观察，按照所含分子的 Bemis–Murcko 骨架集合相似度分组。这种骨架表示提取分子的核心结构框架，减少外围取代基差异的影响。"
+    },
+    {
+      "type": "paragraph",
+      "text": "图 2 把两层比较画在同一张图里：右侧比较完整轨迹，底部则把具有相似骨架的中间状态放在一起，比较相应动作的后续折扣回报。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-12-06-retrorchestrator/image2.webp",
+      "caption": "图 2｜两阶段训练与骨架感知的优势估计。图源：Chang Liao 等，International Conference on Machine Learning（2026），原文图 3。"
+    },
+    {
+      "type": "paragraph",
+      "text": "顺着图中的箭头看，同一个目标产生多条轨迹，轨迹整体的成败提供一层学习信号；相似骨架状态下的不同工具行动，又提供更细的比较。训练时，两种优势等权相加。这样，智能体既保留整条路线的目标，也能学习哪些局部选择更有帮助。"
+    },
+    {
+      "type": "paragraph",
+      "text": "为什么不直接要求中间分子完全相同？论文报告，精确匹配时约五分之一的观察成为无法与其他样本比较的单例。骨架分组在最终配置下将单例比例降到约 6%，让更多中间步骤能共享比较对象。这个设计利用的是化学结构相似性，并不需要人工逐步标注“正确预测器”。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2.3从遵守规则，到规划复杂路线"
+    },
+    {
+      "type": "paragraph",
+      "text": "训练分成两阶段。第一阶段使用 1,080 个 SCScore 小于 4 的目标，重点学习遵守环境规则；第二阶段使用 480 个 SCScore 大于 4 的目标，学习更复杂的规划。SCScore 是合成复杂度评分，作者用它划分训练难度。两组目标均来自 Retro* 训练集。"
+    },
+    {
+      "type": "paragraph",
+      "text": "这种课程安排也区分了两种能力：正确调用工具只是起点，能否把若干合法调用组织成一条完整路线，需要进一步训练。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "03实验：更高的成功率，来自怎样的模型协作"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "3.1先读清 94.21% 的统计口径"
+    },
+    {
+      "type": "paragraph",
+      "text": "Retro*-190 包含 190 个目标分子。七种单步模型均在 USPTO-50K 上训练，规划使用同一套约 2,310 万种可购买分子的原料库。主实验对每次规划设置 10 分钟、最多 100 次扩展的限制，每次模型调用最多返回 10 个候选反应。"
+    },
+    {
+      "type": "paragraph",
+      "text": "每个设置使用 10 个随机种子尝试，报告的是 pass@10：一个目标在 10 次尝试中至少找到一条有效路线，就计为成功。因此，94.21% 对应 190 个目标中的 179 个，并非单次尝试的成功率，也不是实验室合成成功率。耗时、扩展次数等其他指标，则是成功尝试上的平均值。"
+    },
+    {
+      "type": "paragraph",
+      "text": "表 1 选取了与“动态调度是否有价值”直接相关的对照。可以同时看原始 LLM、固定预测器、固定集成与非 LLM 动态路由的差别。"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "规划设置",
+          "成功率（pass@10）"
+        ],
+        [
+          "Qwen2.5-1.5B 原始模型",
+          "9.47%"
+        ],
+        [
+          "Retro* + EditRetro",
+          "80.53%"
+        ],
+        [
+          "Retro* + 七模型集成",
+          "77.89%"
+        ],
+        [
+          "非 LLM 动态路由",
+          "82.63%"
+        ],
+        [
+          "RetrOrchestrator",
+          "94.21%"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "表 1｜主测试集上的代表性规划设置。表源：Chang Liao 等，International Conference on Machine Learning（2026），原文表 1。"
+    },
+    {
+      "type": "paragraph",
+      "text": "相对非 LLM 动态路由，RetrOrchestrator 高出 11.58 个百分点；作者报告这组比较的 McNemar 检验 p 值为 0.0003。原始 1.5B 模型只有 9.47%，也说明高成功率依赖任务训练，不能只归结为接入了一个现成 LLM。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "3.2骨架分组是否真的有帮助"
+    },
+    {
+      "type": "paragraph",
+      "text": "表 2 将分组粒度单独拿出来比较。相似度阈值固定为 0.95 时，骨架级分组优于分子级和搜索图级分组。"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "分组粒度",
+          "成功率"
+        ],
+        [
+          "分子级",
+          "74.21%"
+        ],
+        [
+          "搜索图级",
+          "88.42%"
+        ],
+        [
+          "骨架级",
+          "94.21%"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "表 2｜SA-GRPO 的分组粒度消融。表源：Chang Liao 等，International Conference on Machine Learning（2026），原文表 2。"
+    },
+    {
+      "type": "paragraph",
+      "text": "分组也不是越宽泛越好。阈值降到 0.80，成功率为 71.58%；收紧至 0.999，则为 73.68%。过松会混入差异较大的状态，过严又回到比较对象稀少的问题。两阶段课程的消融同样显示，只有第一阶段或只有第二阶段时，成功率分别为 65.43% 和 72.22%，均低于完整训练。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "3.3是否只是更频繁地调用最强模型"
+    },
+    {
+      "type": "paragraph",
+      "text": "图 3 对比了两个训练阶段之后的模型调用分布。每一组柱对应一个分子簇，颜色代表预测器，实心柱和斜线柱分别对应第一、第二阶段。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-12-06-retrorchestrator/image3.webp",
+      "caption": "图 3｜两阶段训练后各分子簇的预测器调用分布。图源：Chang Liao 等，International Conference on Machine Learning（2026），原文图 4。"
+    },
+    {
+      "type": "paragraph",
+      "text": "第二阶段后，橙色的 EditRetro 份额普遍增加，说明策略确实更倾向于表现稳健的模型。但不同簇的分配仍有区别，例如第 5 簇对 Chemformer 的偏好。整体偏向一个强模型，与在具体步骤切换到其他模型，可以同时发生。"
+    },
+    {
+      "type": "paragraph",
+      "text": "再把统计单位从“调用次数”换成“成功路线”，图 4 回答了更直接的问题：一条成功路线究竟用了几种预测器？"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-12-06-retrorchestrator/image4.webp",
+      "caption": "图 4｜成功路线所调用的不同预测器数量。图源：Chang Liao 等，International Conference on Machine Learning（2026），原文图 A.2。"
+    },
+    {
+      "type": "paragraph",
+      "text": "图中只调用一种预测器的路线占 7.51%，其余 92.49% 的成功路线调用了至少两种预测器。这支持“策略没有退化成始终使用单一专家”的判断。比例本身还不能证明每次切换都不可替代，具体的互补作用要结合路线案例来读。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "3.4一次模型切换，怎样改变后续搜索"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文附录提供了一组与 Retro* + EditRetro 的逐步对照。两种方法先得到相同的前三步反应，随后在同一个中间体处分叉。图 5 截取了 RetrOrchestrator 成功路线中的关键局部，可以看到 Graph2Edits 与 Chemformer 先后参与。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-12-06-retrorchestrator/image5.webp",
+      "caption": "图 5｜成功路线中 Graph2Edits 与 Chemformer 的连续调用。图源：Chang Liao 等，International Conference on Machine Learning（2026），原文图 A.7 局部。"
+    },
+    {
+      "type": "paragraph",
+      "text": "从上向下看，Graph2Edits 先给出新的前体，智能体随后调用 Chemformer，得到一支绿色的可购买分子和一支仍需扩展的红色分子。完整路线在后续继续使用 Chemformer，最终找到原料可得的路径。固定 EditRetro 的对照则产生了其他复杂候选，在预算耗尽前未能找到路线。"
+    },
+    {
+      "type": "paragraph",
+      "text": "这个案例把互补落到了一个具体中间体上：不同预测器提供了不同的后续搜索入口，动态选择让规划器走到了固定模型未能完成的路径。它与前面的总体成功率、路线用模统计一起，构成了论文对模型协作价值的证据。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "3.5分布外表现与调用成本"
+    },
+    {
+      "type": "paragraph",
+      "text": "在更大的分布外集合 PDB-600 上，RetrOrchestrator 的成功率为 68.83%，高于固定 EditRetro 的 Retro* 规划器（59.67%）和固定集成（47.33%）。优势在这组 600 个目标上仍然存在，但绝对成功率低于主测试集，说明跨化学分布的困难仍然明显。"
+    },
+    {
+      "type": "paragraph",
+      "text": "成本也不能只按“扩展次数”理解：固定七模型集成的一次扩展，会调用全部七个预测器。图 6 将模型调用次数与真实耗时分别画出，让两种开销可以独立比较。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-12-06-retrorchestrator/image6.webp",
+      "caption": "图 6｜路线发现成功率与模型调用、耗时的权衡。图源：Chang Liao 等，International Conference on Machine Learning（2026），原文图 6。"
+    },
+    {
+      "type": "paragraph",
+      "text": "圆点对应下方横轴的模型调用次数，三角形对应上方横轴的耗时，两类标记不能按同一横轴读数。作者的系统处于所展示比较的帕累托前沿，即没有另一种展示的方法同时获得更高成功率和更低成本；这并不意味着它耗时最短。主表中，它找到首条路线的平均耗时约为 118.92 秒，非 LLM 动态路由约为 78.77 秒，后者更快但成功率更低。"
+    },
+    {
+      "type": "paragraph",
+      "text": "这些结果共同支持了一个更具体的结论：在本文的工具库、原料库和搜索预算下，把中间体选择、预测器选择与候选数量联合学习，能够比固定模型或仅做动态路由找到更多目标的路线。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "04局限性"
+    },
+    {
+      "type": "paragraph",
+      "text": "搜索预算有限： 部分失败案例可通过增加搜索扩展次数解决，说明有限的计算预算仍会影响规划成功率。"
+    },
+    {
+      "type": "paragraph",
+      "text": "分布外泛化能力不足： 对于结构复杂、含有罕见基团且缺乏训练数据支持的分子，现有单步逆合成模型仍难以提供有效预测。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "05对多步逆合成规划的启发"
+    },
+    {
+      "type": "paragraph",
+      "text": "应根据不同分子结构动态选择合适的模型，充分发挥多个模型的互补优势。"
+    },
+    {
+      "type": "paragraph",
+      "text": "将领域知识融入强化学习，利用分子骨架相似性缓解稀疏奖励问题。"
+    },
+    {
+      "type": "paragraph",
+      "text": "结合课程学习与全局、局部奖励机制，提升 LLM 在复杂任务中的多步骤决策能力。"
+    },
+    {
+      "type": "paragraph",
+      "text": "本文依据相关研究进行解读与整理，图表版权归原作者所有，如需引用请以原论文为准。"
+    }
+  ],
+  "column": "科学智能体"
+}

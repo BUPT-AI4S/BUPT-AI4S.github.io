@@ -1393,6 +1393,78 @@
       "summaryEn": "ConfSeq injects molecular conformation into sequence models for structure-aware prediction.",
       "collection": "matter",
       "order": 45
+    },
+    {
+      "id": "2026-12-05-egmof-editorial",
+      "articleId": "2026-12-05-egmof",
+      "dataUrl": "data/blog/articles/2026-12-05-egmof.json",
+      "title": "Nat Commun 2026 | EGMOF：用描述符连接目标性能与 MOF 结构",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "EGMOF 将目标性能到 MOF 结构的生成拆为两个模块，以化学描述符连接扩散模型与 Transformer，降低新性能任务的标注数据需求和重复训练成本。",
+      "categories": [
+        "matter"
+      ],
+      "keywords": [
+        "Nat Commun 2026 | EGMOF：用描述符连接目标性能与 MOF 结构"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "EGMOF: Linking Target Performance and MOF Structure with Descriptors",
+      "summaryEn": "EGMOF uses descriptors as an intermediate layer to generate MOFs with targeted performance.",
+      "collection": "matter",
+      "order": 46
+    },
+    {
+      "id": "2026-12-06-retrorchestrator-editorial",
+      "articleId": "2026-12-06-retrorchestrator",
+      "dataUrl": "data/blog/articles/2026-12-06-retrorchestrator.json",
+      "title": "ICML 2026 | RetrOrchestrator：让逆合成智能体学会逐步选模型",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "RetrOrchestrator 联合选择中间体、单步预测器与候选数量，在 Retro*-190 上取得 94.21% 的 pass@10；成功路线中的模型切换，展示了专业工具协作的价值。",
+      "categories": [
+        "agents"
+      ],
+      "keywords": [
+        "ICML 2026 | RetrOrchestrator：让逆合成智能体学会逐步选模型"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "RetrOrchestrator: Step-by-Step Model Selection for Retrosynthesis",
+      "summaryEn": "RetrOrchestrator learns to pick the intermediate, the retrosynthesis model and the candidate count at every search step.",
+      "collection": "agents",
+      "order": 47
+    },
+    {
+      "id": "2026-12-08-retrochimera-editorial",
+      "articleId": "2026-12-08-retrochimera",
+      "dataUrl": "data/blog/articles/2026-12-08-retrochimera.json",
+      "title": "Nature 2026 | RetroChimera：让逆合成预测更符合化学家判断",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "RetroChimera 将模板编辑模型与 Transformer 生成模型组合，通过学习候选反应的投票权重改善逆合成预测，并以药企数据迁移、化学家盲评和多步路线分析检验可靠性。",
+      "categories": [
+        "agents"
+      ],
+      "keywords": [
+        "Nature 2026 | RetroChimera：让逆合成预测更符合化学家判断"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "RetroChimera: Making Retrosynthesis Predictions Match Chemist Judgement",
+      "summaryEn": "RetroChimera aligns retrosynthesis predictions with how chemists judge plausible reactions.",
+      "collection": "agents",
+      "order": 48
     }
   ]
 }
