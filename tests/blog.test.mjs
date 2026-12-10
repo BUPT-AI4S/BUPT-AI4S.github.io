@@ -10,7 +10,7 @@ test('editorials retain reading order and all body text and images resolve',()=>
     'scientific-agent-data','agentic-science','scientific-foundation-models',
     'scientific-knowledge-modeling','s1-omni','biomatrix','logos',
     'scientific-foundation-pretraining','scientific-data-ai4s',
-    'virtual-biotech-clinical-data','virtual-biotech-treatment-hypotheses','scientific-agent-harness','hle','autonomous-labs-1','autonomous-labs-2a','autonomous-labs-3','autonomous-labs-4','autonomous-labs-5','2026-11-06-autodna','2026-11-07-evo','2026-11-08-structrfm','2026-11-09-nise','2026-11-12-pinal','2026-11-13-marg','2026-11-15-spu','2026-11-17-ai-rewriting','2026-11-18-resp-agent','2026-11-19-gollum','2026-11-20-raygun','2026-11-21-openscientist','2026-11-22-pharmagents','2026-11-23-pharmagents2','2026-11-24-scientisttwo','2026-11-25-mofgen','2026-11-26-mutexagpt','2026-11-27-pgxai','2026-11-28-oridtp','2026-11-29-programmable-rna'
+    'virtual-biotech-clinical-data','virtual-biotech-treatment-hypotheses','scientific-agent-harness','hle','autonomous-labs-1','autonomous-labs-2a','autonomous-labs-3','autonomous-labs-4','autonomous-labs-5','2026-11-06-autodna','2026-11-07-evo','2026-11-08-structrfm','2026-11-09-nise','2026-11-12-pinal','2026-11-13-marg','2026-11-15-spu','2026-11-17-ai-rewriting','2026-11-18-resp-agent','2026-11-19-gollum','2026-11-20-raygun','2026-11-21-openscientist','2026-11-22-pharmagents','2026-11-23-pharmagents2','2026-11-24-scientisttwo','2026-11-25-mofgen','2026-11-26-mutexagpt','2026-11-27-pgxai','2026-11-28-oridtp','2026-11-29-programmable-rna','2026-11-30-unipert-g2cp','2026-12-01-mira','2026-12-02-rfdiffusion3','2026-12-03-litmof','2026-12-04-confseq'
   ]);
   assert.deepEqual(Object.keys(catalog),['articles']);
   for(const entry of catalog.articles){
@@ -45,15 +45,15 @@ test('new editorials join their topics while empty collections remain ready for 
   assert.deepEqual(filterCollection(catalog.articles,'agents').map(entry=>entry.articleId),['agentic-science','virtual-biotech-clinical-data','virtual-biotech-treatment-hypotheses','scientific-agent-harness','2026-11-15-spu','2026-11-17-ai-rewriting','2026-11-19-gollum','2026-11-24-scientisttwo','2026-11-27-pgxai']);
   assert.deepEqual(filterCollection(catalog.articles,'foundation').map(entry=>entry.articleId),['scientific-foundation-models','s1-omni','biomatrix','logos','scientific-foundation-pretraining']);
   assert.deepEqual(filterCollection(catalog.articles,'knowledge').map(entry=>entry.articleId),['scientific-knowledge-modeling']);
-  assert.equal(filterCollection(catalog.articles,'all').length,41);
-  assert.equal(catalog.articles.length,41);
+  assert.equal(filterCollection(catalog.articles,'all').length,46);
+  assert.equal(catalog.articles.length,46);
   assert.equal(seriesLabel(catalog.articles[2],'zh'),'精读（三）');
   assert.equal(seriesLabel(catalog.articles[2],'en'),'Part III');
   assert.deepEqual(filterCollection(catalog.articles,'data').map(entry=>entry.articleId),['scientific-data-ai4s']);
   assert.deepEqual(filterCollection(catalog.articles,'evaluation').map(entry=>entry.articleId),['hle']);
   assert.deepEqual(filterCollection(catalog.articles,'labs').map(entry=>entry.articleId),['autonomous-labs-1','autonomous-labs-2a','autonomous-labs-3','autonomous-labs-4','autonomous-labs-5']);
-  assert.deepEqual(filterCollection(catalog.articles,'life').map(entry=>entry.articleId),['2026-11-06-autodna', '2026-11-07-evo', '2026-11-08-structrfm', '2026-11-09-nise', '2026-11-12-pinal','2026-11-13-marg','2026-11-18-resp-agent','2026-11-20-raygun','2026-11-21-openscientist','2026-11-22-pharmagents','2026-11-23-pharmagents2','2026-11-28-oridtp','2026-11-29-programmable-rna']);
-  assert.deepEqual(filterCollection(catalog.articles,'matter').map(entry=>entry.articleId),['2026-11-25-mofgen', '2026-11-26-mutexagpt']);
+  assert.deepEqual(filterCollection(catalog.articles,'life').map(entry=>entry.articleId),['2026-11-06-autodna', '2026-11-07-evo', '2026-11-08-structrfm', '2026-11-09-nise', '2026-11-12-pinal','2026-11-13-marg','2026-11-18-resp-agent','2026-11-20-raygun','2026-11-21-openscientist','2026-11-22-pharmagents','2026-11-23-pharmagents2','2026-11-28-oridtp','2026-11-29-programmable-rna','2026-11-30-unipert-g2cp','2026-12-01-mira','2026-12-02-rfdiffusion3']);
+  assert.deepEqual(filterCollection(catalog.articles,'matter').map(entry=>entry.articleId),['2026-11-25-mofgen', '2026-11-26-mutexagpt','2026-12-03-litmof','2026-12-04-confseq']);
   for(const id of ['math-physics','earth','information','social']){
     assert.deepEqual(filterCollection(catalog.articles,id),[]);
     assert.equal(readCollection('?category='+id),id);

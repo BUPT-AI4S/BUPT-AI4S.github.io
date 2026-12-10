@@ -1273,6 +1273,126 @@
       "summaryEn": "A virtual scientist pipeline designs functional RNA molecules and iterates on experimental feedback.",
       "collection": "life",
       "order": 40
+    },
+    {
+      "id": "2026-11-30-unipert-g2cp-editorial",
+      "articleId": "2026-11-30-unipert-g2cp",
+      "dataUrl": "data/blog/articles/2026-11-30-unipert-g2cp.json",
+      "title": "Cell 2026 | UniPert-G2CP：让基因筛选知识迁移到药物响应预测",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "先把蛋白质与小分子映射到统一空间，再用基因扰动预训练、药物扰动微调，UniPert-G2CP 探索面向虚拟细胞的跨域知识迁移。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "Cell 2026 | UniPert-G2CP：让基因筛选知识迁移到药物响应预测"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "UniPert-G2CP: Transferring Gene-Screening Knowledge to Drug Response Prediction",
+      "summaryEn": "UniPert-G2CP transfers perturbation knowledge from gene screens to predict drug responses more reliably.",
+      "collection": "life",
+      "order": 41
+    },
+    {
+      "id": "2026-12-01-mira-editorial",
+      "articleId": "2026-12-01-mira",
+      "dataUrl": "data/blog/articles/2026-12-01-mira.json",
+      "title": "Nature 2026 | 从问诊到医嘱，MIRA 如何在模拟急诊中作决定？",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "MIRA 在模拟急诊中自主问诊、开检查和拟医嘱，在 311 例配对比较中诊断准确率达 87.8%，但逐项复核仍发现处方字段错误和额外的住院建议。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "Nature 2026 | 从问诊到医嘱，MIRA 如何在模拟急诊中作决定？"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "MIRA: From Triage to Orders in a Simulated Emergency Department",
+      "summaryEn": "MIRA makes sequential clinical decisions in simulated emergency care, from triage to medical orders.",
+      "collection": "life",
+      "order": 42
+    },
+    {
+      "id": "2026-12-02-rfdiffusion3-editorial",
+      "articleId": "2026-12-02-rfdiffusion3",
+      "dataUrl": "data/blog/articles/2026-12-02-rfdiffusion3.json",
+      "title": "Science 2026 | RFdiffusion3：从原子位点设计功能蛋白",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "RFdiffusion3 将功能需求写成原子级约束，围绕关键位点生成蛋白质结构，并通过磷酸三酯酶和特定肽段切割实验，检验设计能否转化为催化功能。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "Science 2026 | RFdiffusion3：从原子位点设计功能蛋白"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "RFdiffusion3: Designing Functional Proteins from Atomic Sites",
+      "summaryEn": "RFdiffusion3 conditions protein design on atomic interaction sites to build functional binders and enzymes.",
+      "collection": "life",
+      "order": 43
+    },
+    {
+      "id": "2026-12-03-litmof-editorial",
+      "articleId": "2026-12-03-litmof",
+      "dataUrl": "data/blog/articles/2026-12-03-litmof.json",
+      "title": "Nat Commun 2026 | LitMOF：让科学智能体查文献、修复材料数据库",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "LitMOF 将多智能体规划、文献读取和化学结构校验结合，修复 MOF 数据库中的错误，并用直接空气捕集计算筛选检验这些修复对候选选择的影响。",
+      "categories": [
+        "matter"
+      ],
+      "keywords": [
+        "Nat Commun 2026 | LitMOF：让科学智能体查文献、修复材料数据库"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "LitMOF: An Agent That Reads Literature and Repairs Materials Databases",
+      "summaryEn": "LitMOF reads papers, extracts MOF data and repairs inconsistencies in materials databases.",
+      "collection": "matter",
+      "order": 44
+    },
+    {
+      "id": "2026-12-04-confseq-editorial",
+      "articleId": "2026-12-04-confseq",
+      "dataUrl": "data/blog/articles/2026-12-04-confseq.json",
+      "title": "Nat Mach Intell 2026 | ConfSeq：让 Transformer 学习三维分子构象",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "ConfSeq 将几何约束融入分子序列表示，用标准 Transformer 完成构象预测、分子生成与相似性检索，并以消融、基准评测和活性实验检验表示设计的价值。",
+      "categories": [
+        "matter"
+      ],
+      "keywords": [
+        "Nat Mach Intell 2026 | ConfSeq：让 Transformer 学习三维分子构象"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "ConfSeq: Teaching Transformers 3D Molecular Conformation",
+      "summaryEn": "ConfSeq injects molecular conformation into sequence models for structure-aware prediction.",
+      "collection": "matter",
+      "order": 45
     }
   ]
 }
