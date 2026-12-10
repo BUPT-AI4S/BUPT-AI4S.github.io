@@ -913,6 +913,126 @@
       "summaryEn": "Pinal turns natural-language requirements into protein sequences and validates the designs experimentally.",
       "collection": "life",
       "order": 25
+    },
+    {
+      "id": "2026-11-13-marg-editorial",
+      "articleId": "2026-11-13-marg",
+      "dataUrl": "data/blog/articles/2026-11-13-marg.json",
+      "title": "Commun Med 2026 | MARG 如何为肝病指南起草推荐意见",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "MARG 让七个智能体独立查证，再围绕分歧讨论。在 137 个肝病临床问题上，按多数票得出的推荐方向有 77.4% 与现行指南一致。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "Commun Med 2026 | MARG 如何为肝病指南起草推荐意见"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "MARG: Drafting Liver Disease Guideline Recommendations",
+      "summaryEn": "MARG combines retrieval and multi-agent reasoning to draft evidence-grounded recommendations for liver disease guidelines.",
+      "collection": "life",
+      "order": 26
+    },
+    {
+      "id": "2026-11-15-spu-editorial",
+      "articleId": "2026-11-15-spu",
+      "dataUrl": "data/blog/articles/2026-11-15-spu.json",
+      "title": "arXiv 2026 | SPU：用真实实验结果检验科学智能体的预测能力",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "SPU 将真实实验转化为结果隐藏的排序任务，结合独立评分、随机对照和未公开实验，检验科学智能体能否把检索与计算转化为可靠预测。",
+      "categories": [
+        "agents"
+      ],
+      "keywords": [
+        "arXiv 2026 | SPU：用真实实验结果检验科学智能体的预测能力"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "SPU: Testing Scientific Agents Against Real Experimental Results",
+      "summaryEn": "SPU evaluates scientific agents by checking their predictions against real wet-lab outcomes rather than benchmarks alone.",
+      "collection": "agents",
+      "order": 27
+    },
+    {
+      "id": "2026-11-17-ai-rewriting-editorial",
+      "articleId": "2026-11-17-ai-rewriting",
+      "dataUrl": "data/blog/articles/2026-11-17-ai-rewriting.json",
+      "title": "Nat Hum Behav 2025 | 从112万篇论文估算AI改写比例",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "斯坦福团队通过词频分布估计学术写作中的AI改写比例，分析112万余篇文献，并用跨时间验证和不同改写程度的对照实验检验结果的含义。",
+      "categories": [
+        "agents"
+      ],
+      "keywords": [
+        "Nat Hum Behav 2025 | 从112万篇论文估算AI改写比例"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "Estimating the Share of AI-Rewritten Text from 1.12 Million Papers",
+      "summaryEn": "A large-scale analysis of 1.12 million papers estimates how much text shows signs of AI rewriting.",
+      "collection": "agents",
+      "order": 28
+    },
+    {
+      "id": "2026-11-18-resp-agent-editorial",
+      "articleId": "2026-11-18-resp-agent",
+      "dataUrl": "data/blog/articles/2026-11-18-resp-agent.json",
+      "title": "ICLR 2026 | Resp-Agent 如何用分类错误指导呼吸音合成",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "当呼吸音分类器频繁判错某些少见类别，下一批训练录音该怎么补？Resp-Agent 将分类反馈接入可控声音合成，并在未参与训练的数据源上检验收益。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "ICLR 2026 | Resp-Agent 如何用分类错误指导呼吸音合成"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "Resp-Agent: Using Classification Errors to Guide Respiratory Sound Synthesis",
+      "summaryEn": "Resp-Agent feeds classifier errors back into respiratory sound synthesis to target clinically meaningful acoustic features.",
+      "collection": "life",
+      "order": 29
+    },
+    {
+      "id": "2026-11-19-gollum-editorial",
+      "articleId": "2026-11-19-gollum",
+      "dataUrl": "data/blog/articles/2026-11-19-gollum.json",
+      "title": "Nat Mach Intell 2026 | GOLLuM：让大模型学会选择下一次实验",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "GOLLuM 用高斯过程的概率目标适配语言模型，让预训练知识随实验反馈更新，在有限预算下寻找更多高性能候选。",
+      "categories": [
+        "agents"
+      ],
+      "keywords": [
+        "Nat Mach Intell 2026 | GOLLuM：让大模型学会选择下一次实验"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "GOLLuM: Teaching LLMs to Choose the Next Experiment",
+      "summaryEn": "GOLLuM learns experimental decision policies so a language model can choose the next experiment in a closed loop.",
+      "collection": "agents",
+      "order": 30
     }
   ]
 }
