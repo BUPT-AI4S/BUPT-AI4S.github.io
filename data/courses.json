@@ -58,5 +58,11 @@
     "title": "专家报告4 AI赋能安全协议分析：从设计到实现-李晖",
     "date": "2026-11-24",
     "data": "data/expert-04.json"
+  },
+  {
+    "id": "expert-05",
+    "title": "专家报告5 图学习赋能药物分子设计-杨成",
+    "date": "2026-12-01",
+    "data": "data/expert-05.json"
   }
 ]
