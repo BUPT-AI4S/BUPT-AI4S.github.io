@@ -1,20 +1,15 @@
 {
   "id": "aaai-2027-htn-carebench",
   "title": "论文录用 ｜ BUPT Reasoning Lab 与北京安贞医院合作开展的大模型高血压管理评测研究获 AAAI 2027 录用",
-  "source": "BUPT Reasoning",
+  "source": "罗琦琛、郝卓迪 · BUPT Reasoning",
   "subtitle": "团队动态 · 论文录用",
   "date": "2026-12-07",
-  "sourceSha256": "a98670edd014a6491ac22331df697c942857bce7478dbcd5a7461161bd0e6e35",
+  "sourceSha256": "4ef3089aea4adfe67f568c0686b11e4a231358ffea320020fe1bcc5f8a501581",
   "blocks": [
     {
       "type": "image",
-      "src": "data/news/assets/aaai-2027-htn-carebench/aaai2027-official-banner.png",
-      "alt": "AAAI 2027 官方横幅",
-      "caption": ""
-    },
-    {
-      "type": "paragraph",
-      "text": "撰稿：罗琦琛、郝卓迪"
+      "src": "data/news/assets/aaai-2027-htn-carebench/aaai2027-official-banner.webp",
+      "caption": "AAAI 2027 官方会议横幅"
     },
     {
       "type": "paragraph",
@@ -38,8 +33,9 @@
     },
     {
       "type": "heading",
-      "id": "abstract",
-      "text": "摘要"
+      "level": 2,
+      "text": "摘要",
+      "id": "abstract"
     },
     {
       "type": "paragraph",
@@ -59,14 +55,14 @@
     },
     {
       "type": "image",
-      "src": "data/news/assets/aaai-2027-htn-carebench/fig-01.png",
-      "alt": "图 1｜HTN-CareBench 总览：基于真实病例的长期、多次就诊轨迹，多因素驱动的患者状态演变，以及分层能力评估",
+      "src": "data/news/assets/aaai-2027-htn-carebench/fig-01.webp",
       "caption": "图 1｜HTN-CareBench 总览：基于真实病例的长期、多次就诊轨迹，多因素驱动的患者状态演变，以及分层能力评估。图源：论文原文图 1。"
     },
     {
       "type": "heading",
-      "id": "collaboration",
-      "text": "AI4S 科研与教学合作"
+      "text": "AI4S 科研与教学合作",
+      "level": 2,
+      "id": "collaboration"
     },
     {
       "type": "paragraph",
@@ -82,7 +78,11 @@
     },
     {
       "type": "paragraph",
-      "text": "联系邮箱：ehaihong@bupt.edu.cn"
+      "text": "联系邮箱"
+    },
+    {
+      "type": "paragraph",
+      "text": "ehaihong@bupt.edu.cn"
     }
   ]
 }

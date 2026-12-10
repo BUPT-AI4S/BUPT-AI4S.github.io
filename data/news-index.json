@@ -4,13 +4,13 @@
     {
       "id": "aaai-2027-htn-carebench",
       "title": "论文录用 ｜ BUPT Reasoning Lab 与北京安贞医院合作开展的大模型高血压管理评测研究获 AAAI 2027 录用",
-      "titleEn": "Paper Accepted | BUPT Reasoning Lab and Beijing Anzhen Hospital’s HTN-CareBench Study at AAAI 2027",
+      "titleEn": "Paper Accepted | HTN-CareBench: Evaluating LLMs on Long-Term, Multi-Visit Hypertension Management at AAAI 2027",
       "summary": "HTN-CareBench 面向长期、多次就诊的高血压管理，评测大语言模型的跨就诊推理与决策更新能力。",
-      "summaryEn": "HTN-CareBench evaluates how large language models reason across visits and update decisions in long-term hypertension management.",
-      "source": "BUPT Reasoning · 论文录用",
-      "sourceEn": "BUPT Reasoning · Paper acceptance",
+      "summaryEn": "HTN-CareBench benchmarks large language models on long-term, multi-visit hypertension management, focusing on cross-visit reasoning and decision updating.",
+      "source": "罗琦琛、郝卓迪 · BUPT Reasoning",
+      "sourceEn": "Qichen Luo, Zhuodi Hao · BUPT Reasoning",
       "date": "2026-12-07",
-      "cover": "data/news/assets/aaai-2027-htn-carebench/cover.png"
+      "cover": "data/news/assets/aaai-2027-htn-carebench/cover.webp"
     },
     {
       "id": "lecture-preview-kun-tian",
