@@ -5,9 +5,9 @@ let opener;
 
 function updateLabels() {
   const english = document.documentElement.lang === 'en';
-  dialog.setAttribute('aria-label', english ? 'Full poster for the course session by Kun Tian' : '田坤课程分享完整海报');
+  dialog.setAttribute('aria-label', english ? 'Full poster for the expert talk by Heruge Qu' : '屈贺如歌专家报告完整海报');
   closeButton.setAttribute('aria-label', english ? 'Close poster' : '关闭海报');
-  thumbnail.setAttribute('aria-label', english ? 'View full poster for the course session by Kun Tian' : '查看田坤课程分享完整海报');
+  thumbnail.setAttribute('aria-label', english ? 'View full poster for the expert talk by Heruge Qu' : '查看屈贺如歌专家报告完整海报');
 }
 
 for (const button of [thumbnail, document.querySelector('.lecture-poster-open')]) {
