@@ -2,6 +2,17 @@
   "schemaVersion": 1,
   "articles": [
     {
+      "id": "lecture-preview-qu-heruge",
+      "title": "专家报告预告｜屈贺如歌：AI for Materials 的历史发展与未来趋势",
+      "titleEn": "Expert Talk Preview | Heruge Qu: AI for Materials, Past Developments and Future Trends",
+      "summary": "12 月 15 日，北京邮电大学屈贺如歌教授将围绕 AI for Materials 的研究范式、研究框架、方法概览与案例分析展开报告。",
+      "summaryEn": "On December 15, Professor Heruge Qu of BUPT will discuss AI for Materials, covering research paradigms, frameworks, methods and case studies such as GNoME and A-Lab.",
+      "source": "BUPT Reasoning · 专家报告",
+      "sourceEn": "BUPT Reasoning · Expert talks",
+      "date": "2026-12-09",
+      "cover": "data/news/assets/lecture-preview-qu-heruge/cover-top.jpg"
+    },
+    {
       "id": "aaai-2027-htn-carebench",
       "title": "论文录用 ｜ BUPT Reasoning Lab 与北京安贞医院合作开展的大模型高血压管理评测研究获 AAAI 2027 录用",
       "titleEn": "Paper Accepted | HTN-CareBench: Evaluating LLMs on Long-Term, Multi-Visit Hypertension Management at AAAI 2027",

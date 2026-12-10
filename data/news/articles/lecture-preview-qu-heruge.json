@@ -1,0 +1,80 @@
+{
+  "id": "lecture-preview-qu-heruge",
+  "title": "专家报告预告｜屈贺如歌：AI for Materials 的历史发展与未来趋势",
+  "source": "BUPT Reasoning · 专家报告",
+  "subtitle": "AI4S 专家报告 · 第 10—11 节",
+  "date": "2026-12-09",
+  "sourceSha256": "e1f79ce44cd2c75448bf4819a5e9ef5e5bfd8a3736aec52e9e704f0cd1890abf",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "12 月 15 日，《科学智能原理与实践》课程邀请北京邮电大学屈贺如歌教授作“AI for Materials：历史发展与未来趋势”专题报告。报告将从研究范式、研究框架、方法概览与案例分析四个层面，讨论 AI 如何改变材料发现的方式。"
+    },
+    {
+      "type": "image",
+      "src": "data/news/assets/lecture-preview-qu-heruge/poster.webp",
+      "caption": "屈贺如歌专家报告预告海报（点击放大）"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "课程安排",
+      "id": "section-01",
+      "number": "01"
+    },
+    {
+      "type": "paragraph",
+      "text": "报告主题：AI for Materials：历史发展与未来趋势"
+    },
+    {
+      "type": "paragraph",
+      "text": "主讲嘉宾：屈贺如歌，北京邮电大学物理科学与技术学院 / 未来学院教授"
+    },
+    {
+      "type": "paragraph",
+      "text": "时间：2026 年 12 月 15 日（周二），第 10—11 节（北京时间 16:35—18:10）"
+    },
+    {
+      "type": "paragraph",
+      "text": "地点：北京邮电大学西土城路校区，教三 239"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "主讲嘉宾",
+      "id": "section-02",
+      "number": "02"
+    },
+    {
+      "type": "paragraph",
+      "text": "北京邮电大学物理科学与技术学院教授、博士生导师，现任未来学院副院长。主要从事后摩尔材料与器件设计、第一性原理计算等方面的研究，在相关领域发表 SCI 论文 50 余篇。入选国家高层次青年人才计划，获得省部级奖励多项。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "报告内容",
+      "id": "section-03",
+      "number": "03"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究范式：说明材料发现如何从试错循环转向数据驱动。"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究框架：介绍“输入、模型、评估、部署”四个环节的基本问题。"
+    },
+    {
+      "type": "paragraph",
+      "text": "方法概览：讲解图神经网络、原子间势与生成模型的主要思路。"
+    },
+    {
+      "type": "paragraph",
+      "text": "案例分析：结合 GNoME、A-Lab 等案例，讨论其结论与后续争议。"
+    },
+    {
+      "type": "paragraph",
+      "text": "欢迎对 AI 与材料研究感兴趣的同学参加。"
+    }
+  ]
+}
