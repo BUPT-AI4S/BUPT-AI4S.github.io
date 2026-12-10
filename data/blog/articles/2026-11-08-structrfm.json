@@ -1,0 +1,332 @@
+{
+  "id": "2026-11-08-structrfm",
+  "title": "Nature 2026 | structRFM：让 RNA 基础模型在预训练中学习结构",
+  "subtitle": "",
+  "byline": "BUPT Reasoning · AI4S 专栏",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "先看全貌"
+    },
+    {
+      "type": "paragraph",
+      "text": "一段 RNA 的功能既取决于碱基顺序，也取决于它如何折叠。图 1 从中间的三类表征出发，展示 structRFM 如何把预训练得到的知识用于两侧的结构预测、功能推断和零样本评估。理解这篇论文，可以抓住一个问题：怎样让模型在学习序列时，同时学到碱基之间的配对关系？"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-11-08-structrfm/image1.webp",
+      "caption": "图 1｜structRFM 的表征层次和下游任务。图源：Zhu 等，Nature（2026），原文图 1a。"
+    },
+    {
+      "type": "paragraph",
+      "text": "图中央依次给出整条序列的表征、每个核苷酸的表征，以及核苷酸两两关系的表征。它们对应不同尺度的预测需求：序列分类需要整体信息，剪接位点预测需要逐位置判断，结构预测还需要描述远处碱基之间的联系。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "本篇论文"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文题目：An open structure-guided RNA foundation model for generalizable prediction"
+    },
+    {
+      "type": "paragraph",
+      "text": "主要作者：Heqin Zhu、Ruifeng Li、Ao Chang、Haobin Chen、Feng Zhang 等；其中 Heqin Zhu 为第一作者，Peng Xiong、S. Kevin Zhou 为共同通讯作者。"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究团队：中国科学技术大学生命科学与医学部生物医学工程学院、苏州高等研究院 MIRACLE 实验室，浙江大学计算机科学与技术学院，以及江苏省生物医学基础研究中心、江苏省多模态数字孪生技术重点实验室、精准智能化学全国重点实验室。"
+    },
+    {
+      "type": "paragraph",
+      "text": "发表信息：Nature，2026 年 11 月 4 日在线发表。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文链接：https://doi.org/10.1038/s41586-026-11210-2"
+    },
+    {
+      "type": "paragraph",
+      "text": "仓库地址：https://github.com/heqin-zhu/structRFM 模型权重与下游任务检查点：https://github.com/heqin-zhu/structRFM/releases 预训练序列–结构数据集：https://doi.org/10.5281/zenodo.18272040 论文代码归档：https://doi.org/10.5281/zenodo.18274292"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "研究要点"
+    },
+    {
+      "type": "paragraph",
+      "text": "structRFM 将碱基配对关系融入“遮住碱基、再恢复序列”的预训练过程。基于约 2100 万组序列–结构数据，模型学到的表征能够迁移到 RNA 结构预测和多类功能任务。"
+    },
+    {
+      "type": "paragraph",
+      "text": "只给模型大量 RNA 序列，让它恢复被遮住的碱基，就足以学会 RNA 的折叠规律吗？序列数据丰富，但 RNA 的作用往往由茎、环以及更复杂的空间构象共同决定。把结构信息引入训练，又面临另一个问题：大规模结构标注主要依赖计算预测，单一预测器的偏差也可能被模型学进去。"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026 年 11 月 4 日，Nature 在线发表的 structRFM 研究，为这一问题提出了结构引导的掩码语言建模（SGMLM）方案[1]。研究者先融合多种二级结构预测，再用配对关系安排遮蔽位置，在恢复碱基的统一目标下学习序列和结构信息。论文随后从零样本评估、结构预测、功能推断和新数据泛化四个方面检验这些表征的作用。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "01训练数据：为 RNA 序列补上结构信息"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "1.1约 2100 万组序列–结构配对数据"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究者从 RNAcentral v24.0 的活跃记录中筛选出 21,477,078 条长度不超过 512 个核苷酸的 RNA 序列，再为它们生成二级结构标注。这里的“序列–结构对”由数据库序列和计算预测的二级结构组成。数据按固定随机种子划分为约 2040 万组训练样本和约 107 万组测试样本。"
+    },
+    {
+      "type": "paragraph",
+      "text": "数据覆盖多类非编码 RNA，但组成并不均衡：核糖体 RNA（rRNA）占 66.3%，转运 RNA（tRNA）占 16.7%，长非编码 RNA 占 5.4%。图 2 将这些序列、结构标注和预训练过程串在一起，可以沿着从左到右的路径理解结构知识如何参与模型学习。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-11-08-structrfm/image2.webp",
+      "caption": "图 2｜从序列–结构库到结构引导预训练。图源：Zhu 等，Nature（2026），原文图 1b。"
+    },
+    {
+      "type": "paragraph",
+      "text": "图左侧的数据和结构预测结果进入序列–结构库，中间的 SGMLM 模块据此生成遮蔽模式，右侧 Transformer 恢复被遮蔽的碱基。结构信息在训练阶段影响模型“看不到哪些位置”，使恢复序列的过程包含对配对关系的学习。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "1.2MUSES：融合三种结构预测来源"
+    },
+    {
+      "type": "paragraph",
+      "text": "RNA 可以形成多种构象，折叠还受到环境条件影响。依赖一个预测器给出的单一结构，容易把该方法的偏差带入预训练。论文提出多来源二级结构集成方法 MUSES，将三类方法的预测加权融合："
+    },
+    {
+      "type": "paragraph",
+      "text": "ViennaRNA RNAfold：利用热力学模型描述 RNA 折叠。"
+    },
+    {
+      "type": "paragraph",
+      "text": "CONTRAfold：通过统计学习估计碱基配对关系。"
+    },
+    {
+      "type": "paragraph",
+      "text": "BPfold：结合深度学习和物理先验预测二级结构。"
+    },
+    {
+      "type": "paragraph",
+      "text": "三种方法的输出统一为碱基配对矩阵，经加权整合后，再在 RNA 配对约束下解码得到共识结构。构建预训练数据时，三者按上述顺序采用 4∶1∶7 的权重。MUSES 的作用是利用不同方法的互补性，减轻单一来源的标注偏差，为结构引导训练提供更稳健的配对信息。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "02预训练方法：让遮蔽位置反映配对关系"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2.1PairMatch：把配对碱基一起纳入恢复任务"
+    },
+    {
+      "type": "paragraph",
+      "text": "常规掩码语言建模随机遮住一部分碱基，让模型根据上下文恢复它们。SGMLM 在这一过程里加入二级结构：如果随机选中的碱基参与配对，PairMatch 就依据配对矩阵，将对应的另一端也纳入结构引导遮蔽。未配对位置仍可通过随机遮蔽参与训练。"
+    },
+    {
+      "type": "paragraph",
+      "text": "图 3 逐行对比原始序列、配对关系、随机遮蔽和最终遮蔽结果。重点看底部连线：它们说明新增的遮蔽位置如何由碱基配对关系确定。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-11-08-structrfm/image3.webp",
+      "caption": "图 3｜配对匹配和动态遮蔽比例。图源：Zhu 等，Nature（2026），原文图 1c。"
+    },
+    {
+      "type": "paragraph",
+      "text": "图中的蓝色位置来自随机遮蔽，绿色位置体现结构引导带来的补充。当一对碱基同时被遮住，模型需要结合周围仍可见的序列和局部结构上下文恢复它们。这让训练过程更关注成对相互作用，而训练目标始终是恢复原始核苷酸身份。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2.2逐步增加结构引导的比重"
+    },
+    {
+      "type": "paragraph",
+      "text": "结构引导遮蔽并非从训练开始就占据固定比例。研究采用动态调度：前 15% 的训练步使用常规遮蔽，此后逐步提高结构引导部分的比例，到总训练进度的 85% 时达到 0.5，并保持到结束。图 3 右下角呈现了这一变化。这个比例描述两种遮蔽方式的平衡，模型由序列学习逐步过渡到同时学习序列和配对关系。"
+    },
+    {
+      "type": "paragraph",
+      "text": "structRFM 使用 12 层、隐藏维度为 768 的 BERT 架构，通过交叉熵损失恢复被遮蔽的碱基。结构知识主要通过遮蔽策略进入单个编码器。在下游提取表征时，输入 RNA 序列即可获得图 1 所示的三类特征，其中成对特征由最后一层 12 个注意力头的注意力图取平均得到，用于描述核苷酸之间的关联。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2.3三类表征如何接入结构预测"
+    },
+    {
+      "type": "paragraph",
+      "text": "预训练得到的特征，还需要与具体任务的预测模块衔接。图 4 展示了二级结构和三级结构的两条适配路径，分别使用核苷酸级特征和成对特征。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-11-08-structrfm/image4.webp",
+      "caption": "图 4｜二级结构预测和 Zfold 的适配方式。图源：Zhu 等，Nature（2026），原文图 3a、b。"
+    },
+    {
+      "type": "paragraph",
+      "text": "图左侧将逐核苷酸特征与序列的独热编码拼接，送入 MXfold2 结构模块，由它预测局部结构模式，再通过动态规划得到二级结构。图右侧对应三级结构方法 Zfold：研究者在 trRosettaRNA 框架中，用 structRFM 的成对特征替换原来的预测接触图，并保留多序列比对输入，随后预测空间约束并完成三维折叠。"
+    },
+    {
+      "type": "paragraph",
+      "text": "这两条路径表明，基础模型提供可迁移的表征，任务模块将其转化为具体结构。Zfold 的表现因此体现了结构引导表征在既有折叠框架中的作用。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "03实验结果：结构知识能否迁移到下游任务"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "3.1零样本表征具有区分能力"
+    },
+    {
+      "type": "paragraph",
+      "text": "在零样本同源分类中，研究比较了 17 个生物语言模型。structRFM 在 Rfam 和 ArchiveII600 上都位列前四，同源与非同源序列相似度分布的重叠率分别为 0.10 和 0.45。重叠率越低，两类序列越容易区分。"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究还把注意力图作为候选接触图，评估未经任务微调时恢复二级结构的能力。在 116 条 RNA 上扫描注意力头和阈值后，最佳组合的平均 INF 为 0.462。该结果说明部分注意力头含有配对信息，但预测对阈值选择敏感，零样本结构恢复仍有明显提升空间。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "3.2二级结构预测：消融对照显示预训练收益"
+    },
+    {
+      "type": "paragraph",
+      "text": "二级结构实验分别在 RNAStrAlign 和 bpRNA-1m 上微调，并在 ArchiveII600 和 bpRNA-TS0 上测试。图 5 对比各模型的 INF，即用于衡量相互作用网络一致性的指标，数值越高表示预测配对关系越接近参考结构。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-11-08-structrfm/image5.webp",
+      "caption": "图 5｜二级结构预测的 INF 对比。图源：Zhu 等，Nature（2026），原文图 3d、e。"
+    },
+    {
+      "type": "paragraph",
+      "text": "图左侧，structRFM 在 ArchiveII600 上的平均 INF 为 0.890，RiNALMo-Mega 为 0.858。图右侧，对应 bpRNA-TS0 测试集，二者分别为 0.669 和 0.638。两个测试集分别包含 3911 条和 1305 条 RNA。"
+    },
+    {
+      "type": "paragraph",
+      "text": "更直接的证据来自消融模型 structRFM⁻：它不使用二级结构和 SGMLM 预训练。完整模型相对该对照的 INF 分别提高 4.46% 和 6.19%，支持结构引导预训练对下游结构预测的贡献。按 RNA 家族分析时，完整模型在 ArchiveII 的八个主要家族上更优，但在较长的 23S rRNA 上没有延续这一优势。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "3.3三级结构预测：优势随数据集和指标变化"
+    },
+    {
+      "type": "paragraph",
+      "text": "Zfold 使用截至 2022 年 1 月的 3633 条 PDB RNA 链进行微调，未使用自蒸馏数据。图 6 展示了三个测试集的结果：CASP15 天然 RNA 子集包含 8 个目标，CASP16 包含 13 个，RNA-Puzzles 包含 20 个。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-11-08-structrfm/image6.webp",
+      "caption": "图 6｜三级结构预测的多指标比较。图源：Zhu 等，Nature（2026），原文图 3i。"
+    },
+    {
+      "type": "paragraph",
+      "text": "读图时，第一列 εRMSD 越低越好，其余三列 TM-score、GDT-TS 和 INF 越高越好。Zfold 在三个数据集上的平均 TM-score 分别为 0.45、0.33 和 0.58，均优于图中比较的 trRosettaRNA、RiNALMo-Mega 适配模型和 structRFM⁻。从三维模型中提取的二级结构也呈现改善。"
+    },
+    {
+      "type": "paragraph",
+      "text": "与 AlphaFold3 比较时，Zfold 在 CASP15 天然 RNA 和 RNA-Puzzles 上的平均 TM-score、GDT-TS 更高；AlphaFold3 在 CASP16 上更强，并在三个数据集的 εRMSD 和 INF 上占优。论文给出的图景是不同数据集、不同评价维度上的互有优势。合成 RNA、长程相互作用以及短局部茎的恢复仍是难点，预测结构也常见键角和平面性误差。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "3.4功能预测：收益覆盖不同输出尺度"
+    },
+    {
+      "type": "paragraph",
+      "text": "结构引导预训练能否帮助功能推断，是检验表征可迁移性的另一个关键。论文评估了剪接位点预测、内部核糖体进入位点（IRES）识别和非编码 RNA 分类。图 7 展示后两项任务的多指标结果。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-11-08-structrfm/image7.webp",
+      "caption": "图 7｜非编码 RNA 分类和 IRES 识别结果。图源：Zhu 等，Nature（2026），原文图 5e、f。"
+    },
+    {
+      "type": "paragraph",
+      "text": "图左侧，structRFM 在 nRC 数据集上的分类 F1 为 0.979，在比较方法中取得最强的总体表现，RNA-FM 的分类能力也较为接近。图右侧，IRES 识别的 F1 为 0.701，AUPRC 为 0.694，高于消融模型的 0.642，也优于论文比较的 IRESfinder 和 DeepIRES。"
+    },
+    {
+      "type": "paragraph",
+      "text": "在逐核苷酸的剪接位点预测中，structRFM 的 top-k accuracy 为 0.416，超过 RNA-MSM、UTR-LM 和 RNA-FM，但低于面向该任务的 SpliceBERT。整体结果支持结构引导表征在多类功能任务中的迁移价值，同时保留了专用模型在特定任务上的优势。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "04泛化和局限：新家族、长序列与结构完整性"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "4.1新家族测试和长 RNA 分类"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文进一步使用预训练期间尚未出现的 RNA 家族，以及超出模型输入长度的序列进行评估。图 8 左侧是新家族的二级结构结果，右侧是人和小鼠长非编码 RNA 的分类结果，可以分别观察跨家族迁移和长序列处理的效果。"
+    },
+    {
+      "type": "image",
+      "src": "data/blog/assets/2026-11-08-structrfm/image8.webp",
+      "caption": "图 8｜新 RNA 家族和长序列分类的泛化评估。图源：Zhu 等，Nature（2026），原文图 4e、f。"
+    },
+    {
+      "type": "paragraph",
+      "text": "图左侧对应从 Rfam v15.0 新发布家族中整理的 436 条序列。采用两套微调数据的模型分别取得 0.648 和 0.698 的 INF，显示模型在时间上分离的新家族上仍具有结构预测能力。"
+    },
+    {
+      "type": "paragraph",
+      "text": "图右侧比较三种长序列处理方式：仅截取前 512 个核苷酸、使用不重叠窗口，以及使用 50% 重叠的 512 核苷酸窗口。在研究保留的最长 3000 核苷酸序列范围内，重叠窗口表现最好，人和小鼠数据集的 F1 分别为 0.959 和 0.9455。滑动窗口保留了更多局部上下文，有利于序列分类。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "4.2长程相互作用和结构标注仍待完善"
+    },
+    {
+      "type": "paragraph",
+      "text": "长序列分类的改善，并未消除跨窗口建模的限制。论文明确指出，窗口方法无法捕获整条 RNA 的全局关系和长距离碱基相互作用，这会限制结构相关应用。直接在更长序列上训练是一个后续方向，但需要更高的计算成本。"
+    },
+    {
+      "type": "paragraph",
+      "text": "MUSES 当前主要围绕经典碱基配对构建标注，非经典配对、堆积作用和更丰富的结构基序尚待纳入。SGMLM 的预训练效率及其随规模扩展的表现，也未经过系统评估。论文提出利用更好的模型预测开展自蒸馏、采用更高效的长上下文架构，并探索显式的序列–结构对齐，这些属于后续研究方向。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "05对科学基础模型的启示"
+    },
+    {
+      "type": "paragraph",
+      "text": "structRFM 展示了一种将领域知识融入预训练的具体方式：让学习任务反映科学对象内部的关系。 RNA 的碱基配对既影响结构，也参与决定功能。把这类关系放进遮蔽策略，可以在统一的序列恢复目标下引导模型形成更适合结构和功能任务的表征。"
+    },
+    {
+      "type": "paragraph",
+      "text": "这项工作也把结构数据构建放在方法设计的核心位置。MUSES 通过整合热力学、统计学习和深度学习的预测，为大规模预训练补充结构信息。其收益和局限共同提示，科学基础模型的能力取决于训练目标，也取决于用于引导学习的科学信息是否可靠、覆盖了哪些相互作用。"
+    },
+    {
+      "type": "paragraph",
+      "text": "论文围绕同一套预训练表征组织了零样本、结构、功能和新家族评估，并通过消融模型检验结构引导的贡献。开放的序列–结构数据、模型检查点和代码，为后续研究进一步检验长程建模、结构标注和多模态预训练提供了具体起点。"
+    },
+    {
+      "type": "paragraph",
+      "text": "本文依据相关研究进行解读与整理，图表版权归原作者所有，如需引用请以原论文为准。"
+    }
+  ],
+  "column": "科学基础模型"
+}

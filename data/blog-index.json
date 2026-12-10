@@ -793,6 +793,126 @@
       "titleEn": "Autonomous Laboratories (V): Dry–Wet Loops in Drug Research and Development",
       "summaryEn": "Explore how experimental measurements guide the next round of drug research through phenotypic screening, lipid carrier selection and nanoparticle formulation.",
       "collection": "labs"
+    },
+    {
+      "id": "2026-11-06-autodna-editorial",
+      "articleId": "2026-11-06-autodna",
+      "dataUrl": "data/blog/articles/2026-11-06-autodna.json",
+      "title": "Nature 2026 | AutoDNA：自主实验室如何决定下一轮 DNA 实验？",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "从一次漏写的移液，到一轮得不偿失的清洗调整，上海交通大学团队的 AutoDNA 展示了核酸自主实验室如何根据仪器状态和实验结果决定下一步。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "Nature 2026 | AutoDNA：自主实验室如何决定下一轮 DNA 实验？"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "AutoDNA: How an Autonomous Lab Decides the Next DNA Experiment",
+      "summaryEn": "AutoDNA uses an autonomous laboratory to plan and run DNA experiments, deciding the next round from measured results.",
+      "collection": "life",
+      "order": 21
+    },
+    {
+      "id": "2026-11-07-evo-editorial",
+      "articleId": "2026-11-07-evo",
+      "dataUrl": "data/blog/articles/2026-11-07-evo.json",
+      "title": "Nature 2026 | Evo 2：跨生命域基因组建模与序列设计的基础模型",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "Evo 2 如何从跨生命域的 DNA 序列中学习功能规律？从数据、训练与混合架构出发，理解变异预测、生物学表征和可控序列设计的证据。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "Nature 2026 | Evo 2：跨生命域基因组建模与序列设计的基础模型"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "Evo 2: A Foundation Model for Cross-Domain Genome Modeling and Sequence Design",
+      "summaryEn": "Evo 2 trains a genomic foundation model across domains of life and applies it to sequence design and variant effect prediction.",
+      "collection": "life",
+      "order": 22
+    },
+    {
+      "id": "2026-11-08-structrfm-editorial",
+      "articleId": "2026-11-08-structrfm",
+      "dataUrl": "data/blog/articles/2026-11-08-structrfm.json",
+      "title": "Nature 2026 | structRFM：让 RNA 基础模型在预训练中学习结构",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "structRFM 将碱基配对关系融入 RNA 序列预训练，基于约 2100 万组序列–结构数据，改善结构预测和功能推断。本文拆解数据构建、遮蔽策略、迁移结果及其局限。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "Nature 2026 | structRFM：让 RNA 基础模型在预训练中学习结构"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "structRFM: Learning RNA Structure During Pretraining",
+      "summaryEn": "structRFM adds structural supervision to RNA foundation model pretraining for structure-aware representations.",
+      "collection": "life",
+      "order": 23
+    },
+    {
+      "id": "2026-11-09-nise-editorial",
+      "articleId": "2026-11-09-nise",
+      "dataUrl": "data/blog/articles/2026-11-09-nise.json",
+      "title": "Nature 2026 | NISE 如何从头设计小分子药物结合蛋白",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "NISE 交替设计蛋白质序列、预测药物结合姿态。两组实验展示了它怎样为依喜替康构造保护内酯环的口袋，并找到对阿哌沙班具有皮摩尔级亲和力的结合蛋白。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "Nature 2026 | NISE 如何从头设计小分子药物结合蛋白"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "NISE: De Novo Design of Small-Molecule Binding Proteins",
+      "summaryEn": "NISE designs proteins that bind small molecules from scratch, extending de novo design beyond peptides and nucleic acids.",
+      "collection": "life",
+      "order": 24
+    },
+    {
+      "id": "2026-11-12-pinal-editorial",
+      "articleId": "2026-11-12-pinal",
+      "dataUrl": "data/blog/articles/2026-11-12-pinal.json",
+      "title": "Nature 2026 | Pinal：从自然语言出发，设计有功能的蛋白质",
+      "subtitle": "",
+      "kind": "公众号解读",
+      "authors": [
+        "BUPT Reasoning"
+      ],
+      "summary": "Pinal 将功能描述转化为蛋白质候选，在荧光、酶催化和多酶体系中获得实验验证，为蛋白质设计提供了从自然语言出发的新入口。",
+      "categories": [
+        "life"
+      ],
+      "keywords": [
+        "Nature 2026 | Pinal：从自然语言出发，设计有功能的蛋白质"
+      ],
+      "publicationYear": 2026,
+      "links": [],
+      "titleEn": "Pinal: Designing Functional Proteins from Natural Language",
+      "summaryEn": "Pinal turns natural-language requirements into protein sequences and validates the designs experimentally.",
+      "collection": "life",
+      "order": 25
     }
   ]
 }
