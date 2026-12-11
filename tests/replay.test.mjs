@@ -50,3 +50,22 @@ test('formats long courses and invalid times', () => {
   assert.equal(formatTime(3661000),'1:01:01');
   assert.equal(formatTime(null),'—');
 });
+
+test('course sharing sorts last and has independent numbering', () => {
+  const courses = [
+    {id:'share-10',title:'学习资源分享'},
+    {id:'expert-02',title:'专家报告2'},
+    {id:'share-02',title:'课程分享2'},
+    {id:'lecture-01',title:'第一讲'},
+    {id:'chairs-01',title:'大师讲堂1'}
+  ];
+  const sorted = sortCourses(courses);
+  assert.deepEqual(sorted.map(course => course.id), [
+    'lecture-01', 'chairs-01', 'expert-02', 'share-02', 'share-10'
+  ]);
+  assert.deepEqual(courseLabels(sorted), [
+    {label:'课程',number:'01'}, {label:'大师讲堂',number:'01'},
+    {label:'专家报告',number:'01'}, {label:'课程分享',number:'01'},
+    {label:'课程分享',number:'02'}
+  ]);
+});
