@@ -98,6 +98,17 @@ test('catalog sorts by publication date and title without changing input order',
   assert.deepEqual(entries.map(p=>p.id),['a','b','c']);
 });
 
+test('newest-first falls back to the normalised source date', async () => {
+  const {sortPapers,sortDate}=await import('../static/js/papers-core.mjs');
+  assert.equal(sortDate({dateRaw:'2025/9'}),'2025-09');
+  assert.equal(sortDate({dateRaw:'2025-1-5'}),'2025-01-05');
+  assert.equal(sortDate({published:'2024-03-25',dateRaw:'2026'}),'2024-03-25');
+  assert.equal(sortDate({dateRaw:'unknown'}),'');
+  const entries=[{id:'a',dateRaw:'2025/9'},{id:'b',published:'2026-01-02'},{id:'c'},{id:'d',dateRaw:'2025-12'},{id:'e',dateRaw:'2025'}];
+  assert.deepEqual(sortPapers(entries,'newest').map(p=>p.id),['b','d','a','e','c']);
+  assert.deepEqual(sortPapers(entries,'oldest').map(p=>p.id),['e','a','d','b','c']);
+});
+
 test('date browsing uses calendar periods and excludes papers without a publication date', async () => {
   const { filterPapers } = await import('../static/js/papers-core.mjs');
   const papers = [

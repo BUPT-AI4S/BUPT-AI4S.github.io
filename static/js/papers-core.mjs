@@ -67,15 +67,28 @@ export function detailReturnUrl(search = '') {
   return 'papers.html'+(context.size?'?'+context.toString():'');
 }
 
+// Date used for sorting: the publication date, else the source date normalised
+// to YYYY, YYYY-MM or YYYY-MM-DD (e.g. "2025/9" → "2025-09"). Most imported papers
+// only carry a source date.
+export function sortDate(p) {
+  if (p.published) return p.published;
+  const m = String(p.dateRaw || '').trim().match(/^(\d{4})(?:[-/](\d{1,2})(?:[-/](\d{1,2}))?)?$/);
+  if (!m) return '';
+  return [m[1], m[2] && m[2].padStart(2, '0'), m[3] && m[3].padStart(2, '0')].filter(Boolean).join('-');
+}
 export function sortPapers(papers, sort = 'default', citations = new Map()) {
   const entries=[...papers];
   if(sort==='citations') entries.sort((a,b)=>(citations.get(b.id) ?? -1) - (citations.get(a.id) ?? -1));
   if(sort==='title') entries.sort((a,b)=>a.title.localeCompare(b.title));
-  if(sort==='newest'||sort==='oldest') entries.sort((a,b)=>{
-    if(!a.published)return b.published?1:0;
-    if(!b.published)return -1;
-    return sort==='oldest'?a.published.localeCompare(b.published):b.published.localeCompare(a.published);
-  });
+  if(sort==='newest'||sort==='oldest') {
+    const date=new Map(entries.map(p=>[p,sortDate(p)]));
+    entries.sort((a,b)=>{
+      const x=date.get(a),y=date.get(b);
+      if(!x)return y?1:0;
+      if(!y)return -1;
+      return sort==='oldest'?x.localeCompare(y):y.localeCompare(x);
+    });
+  }
   return entries;
 }
 export function paginatePapers(papers,page=1,size=48) {

@@ -1,4 +1,4 @@
-import { DISCIPLINES, readingUrl } from './papers-core.mjs?v=20261201-years';
+import { DISCIPLINES, readingUrl } from './papers-core.mjs?v=20261215-newest';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -21,7 +21,7 @@ async function openCatalog() {
   $('catalog-search').hidden = false;
   $('paper-skip').href = '#paper-list';
   $('papers-all-tab').setAttribute('aria-current','page');
-  await import('./papers.mjs?v=20261202-authors');
+  await import('./papers.mjs?v=20261215-newest');
 }
 
 async function openRankings(years) {
