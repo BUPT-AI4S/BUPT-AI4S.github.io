@@ -440,6 +440,13 @@ def write_index(root=ROOT,schema_path=None):
     data['papers']=papers
     return data
 
+def sort_date(paper):
+    """Same as sortDate() in papers-core.mjs: publication date, else the normalised source date."""
+    if paper.get('published'):return paper['published']
+    m=re.fullmatch(r'(\d{4})(?:[-/](\d{1,2})(?:[-/](\d{1,2}))?)?',str(paper.get('dateRaw') or '').strip())
+    if not m:return ''
+    return '-'.join(part.zfill(2) if i else part for i,part in enumerate(m.groups()) if part)
+
 def write_catalog_preview(root,data):
     """Keep the first screen independent of the full catalog download."""
     papers=data['papers']
@@ -452,7 +459,11 @@ def write_catalog_preview(root,data):
         disciplines=Counter(d for _,p in rows for d in set(p.get('disciplines',[])))
         topics=Counter(t for _,p in rows for t in set(p.get('tags',[])+p.get('topics',[])))
         ranked=sorted(topics.items(),key=lambda entry:(-entry[1],entry[0]))[:60]
-        first=[{**p,'catalogNumber':number} for number,p in rows[:48]]
+        # The catalog opens newest first, so the preview holds the newest papers
+        # (same order as sortPapers(..., 'newest'): dated papers by date, undated last).
+        dated=sorted((r for r in rows if sort_date(r[1])),key=lambda r:sort_date(r[1]),reverse=True)
+        newest=dated+[r for r in rows if not sort_date(r[1])]
+        first=[{**p,'catalogNumber':number} for number,p in newest[:48]]
         label_ids.update(t for t,_ in ranked)
         label_ids.update(t for p in first for t in p.get('tags',[])+p.get('topics',[]))
         views[year]={'total':len(rows),'papers':first,'disciplines':dict(disciplines),
