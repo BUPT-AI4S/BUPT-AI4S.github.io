@@ -59,8 +59,19 @@ def norm_title(value):
     return re.sub(r'[\W_]+', '', value)
 
 
+def crawler_candidates(crawler, year):
+    """metadata/<year>/ai4s.json, or the per-source files under metadata/<year>/ai4s/."""
+    year_dir = crawler / 'metadata' / str(year)
+    single = year_dir / 'ai4s.json'
+    paths = [single] if single.exists() else sorted((year_dir / 'ai4s').glob('*.json'))
+    rows = []
+    for path in paths:
+        rows.extend(json.loads(path.read_text(encoding='utf-8-sig')))
+    return rows
+
+
 def crawler_index(crawler, year):
-    rows = json.loads((crawler / 'metadata' / year / 'ai4s.json').read_text(encoding='utf-8'))
+    rows = crawler_candidates(crawler, year)
     by_url, by_title = {}, {}
     for row in rows:
         doi = norm_doi(row.get('doi')) or doi_from_urls(row.get('url'), row.get('pdf_url'))

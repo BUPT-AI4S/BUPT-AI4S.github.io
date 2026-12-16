@@ -5,6 +5,7 @@ on:
     paths:
       - 'metadata/**/snapshot.json'
       - 'metadata/**/ai4s.json'
+      - 'metadata/*/ai4s/*.json'
       - 'reviews/**'
       - '!reviews/**/actions/**'
       - '!reviews/monitor-data.json'
@@ -27,6 +28,7 @@ jobs:
           sparse-checkout: |
             /metadata/*/snapshot.json
             /metadata/*/ai4s.json
+            /metadata/*/ai4s/*.json
             /reviews/venue-review.csv
             /reviews/monitor-data.json
             /reviews/source-assignments-*.json
