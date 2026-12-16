@@ -1,4 +1,9 @@
-"""Restore abstracts that a rewrite of metadata/<year>/ai4s.json dropped.
+"""Restore abstracts that a rewrite of a year's AI4S candidate file dropped.
+
+A year keeps its candidates in metadata/<year>/ai4s.json, or, once that file
+outgrew GitHub's 100 MB limit, in one file per source under metadata/<year>/ai4s/.
+Every current candidate file is processed; the earlier revision is read in both
+layouts, so the commit that splits the file can still recover abstracts.
 
 The AI4S candidate files duplicate the abstract that also lives in the much
 larger papers.json.  When a candidate file is regenerated from papers.json the
@@ -52,9 +57,33 @@ def load_owner_venues(repo: Path, year: int, owner: str) -> set[str]:
     }
 
 
-def load_base(repo: Path, rev: str, path: str) -> dict:
-    records = json.loads(git_show(repo, rev, path).decode('utf-8'))
-    return {row['id']: row for row in records if isinstance(row, dict) and row.get('id')}
+def candidate_paths(repo: Path, year: int) -> list[str]:
+    """Current candidate files of a year, as repo-relative paths."""
+    single = repo / 'metadata' / str(year) / 'ai4s.json'
+    shards = sorted((repo / 'metadata' / str(year) / 'ai4s').glob('*.json'))
+    if single.exists() and shards:
+        raise SystemExit(f'metadata/{year}: both ai4s.json and ai4s/*.json exist; keep one layout')
+    files = [single] if single.exists() else shards
+    return [path.relative_to(repo).as_posix() for path in files]
+
+
+def paths_at(repo: Path, rev: str, year: int) -> list[str]:
+    """Candidate files of a year as they existed at a revision, in either layout."""
+    proc = subprocess.run(
+        ['git', 'ls-tree', '-r', '--name-only', rev, '--', f'metadata/{year}/ai4s.json', f'metadata/{year}/ai4s/'],
+        cwd=repo, capture_output=True, check=False, text=True, encoding='utf-8',
+    )
+    if proc.returncode != 0:
+        raise SystemExit(f'git ls-tree {rev} failed: {proc.stderr}')
+    return [line for line in proc.stdout.splitlines() if line.endswith('.json')]
+
+
+def load_base(repo: Path, rev: str, paths: list[str]) -> dict:
+    base = {}
+    for path in paths:
+        records = json.loads(git_show(repo, rev, path).decode('utf-8'))
+        base.update({row['id']: row for row in records if isinstance(row, dict) and row.get('id')})
+    return base
 
 
 def history_revisions(repo: Path, path: str, limit: int) -> list[str]:
@@ -128,18 +157,33 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     repo = Path(args.repo).resolve()
-    rel = f'metadata/{args.year}/ai4s.json'
-    target = repo / 'metadata' / str(args.year) / 'ai4s.json'
-    if not target.exists():
-        raise SystemExit(f'missing {target}')
+    targets = candidate_paths(repo, args.year)
+    if not targets:
+        raise SystemExit(f'missing metadata/{args.year}/ai4s.json and metadata/{args.year}/ai4s/*.json')
 
     venues = load_owner_venues(repo, args.year, args.owner) if args.owner else None
     if args.from_history:
-        base, scanned = load_history(repo, rel, args.history_limit)
-        print(f'scanned {scanned} revisions of {rel}, {len(base)} ids with a recorded abstract')
+        base, scanned = {}, 0
+        for rel in dict.fromkeys([f'metadata/{args.year}/ai4s.json', *targets]):
+            found, count = load_history(repo, rel, args.history_limit)
+            base.update(found)
+            scanned += count
+        print(f'scanned {scanned} revisions of {len(targets)} candidate file(s), {len(base)} ids with a recorded abstract')
     else:
-        base = load_base(repo, args.base_rev, rel)
+        base = load_base(repo, args.base_rev, paths_at(repo, args.base_rev, args.year))
 
+    changed = 0
+    for rel in targets:
+        changed += restore_file(repo, rel, base, venues, args.dry_run)
+    if not changed:
+        print('no abstracts to restore')
+    elif args.dry_run:
+        print('dry run: nothing written')
+    return 0
+
+
+def restore_file(repo: Path, rel: str, base: dict, venues: set[str] | None, dry_run: bool) -> int:
+    target = repo / rel
     report: list[dict] = []
     out: list[str] = []
     with io.open(target, encoding='utf-8', newline='') as handle:
@@ -166,7 +210,6 @@ def main(argv: list[str] | None = None) -> int:
                            'abstract_chars': len(abstract.strip())})
 
     if not report:
-        print('no abstracts to restore')
         return 0
 
     total_chars = sum(row['abstract_chars'] for row in report)
@@ -175,13 +218,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  {row['id']}  {row['venue']}  {row['abstract_chars']}")
     if len(report) > 10:
         print(f'  ... {len(report) - 10} more')
-    if args.dry_run:
-        print('dry run: nothing written')
-        return 0
-    with io.open(target, 'w', encoding='utf-8', newline='') as handle:
-        handle.writelines(out)
-    print(f'wrote {target}')
-    return 0
+    if not dry_run:
+        with io.open(target, 'w', encoding='utf-8', newline='') as handle:
+            handle.writelines(out)
+        print(f'wrote {target}')
+    return len(report)
 
 
 if __name__ == '__main__':

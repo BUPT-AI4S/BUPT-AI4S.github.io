@@ -25,6 +25,29 @@ def read_json(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
+def candidate_files(year_dir):
+    """AI4S candidates of a year: metadata/<year>/ai4s.json, or one file per source under
+    metadata/<year>/ai4s/ once the single file grew past GitHub's 100 MB limit."""
+    single, shards = year_dir / 'ai4s.json', sorted((year_dir / 'ai4s').glob('*.json'))
+    if single.exists() and shards:
+        raise ValueError(f'{year_dir}: both ai4s.json and ai4s/*.json exist; keep one layout')
+    return [single] if single.exists() else shards
+
+
+def load_candidate_records(year_dir):
+    records = []
+    for path in candidate_files(year_dir):
+        rows = read_json(path)
+        if not isinstance(rows, list): raise ValueError(f'Invalid AI4S candidates: {path}')
+        records.extend(rows)
+    return records
+
+
+def candidate_file_paths(year, code):
+    """Paths an owner may cite as review_scope.candidate_file for a source."""
+    return {f'metadata/{year}/ai4s.json', f'metadata/{year}/ai4s/{code}.json'}
+
+
 def number(value):
     try:
         return int(value) if value is not None and str(value).strip() != '' else None
@@ -476,7 +499,7 @@ def current_review_scopes(root, year, sources, snapshot, candidates):
                     or row.get('owner') != source['owner'] or row.get('snapshot_at') != captured_at
                     or proof.get('status') != 'current_candidates_and_verified_additions'
                     or proof.get('checked_by') != source['owner'] or not proof.get('checked_at')
-                    or proof.get('candidate_file') != f'metadata/{year}/ai4s.json'
+                    or proof.get('candidate_file') not in candidate_file_paths(year, code)
                     or not proof.get('scope_instruction') or not proof.get('audit_file')):
                 continue
             rel = proof.get('review_file')
@@ -532,8 +555,9 @@ def build(root):
     for year_dir in sorted((root / 'metadata').glob('[0-9][0-9][0-9][0-9]')):
         if not year_dir.is_dir(): continue
         snapshot_path = year_dir / 'snapshot.json'
-        candidate_path = year_dir / 'ai4s.json'
-        if not snapshot_path.exists() and not candidate_path.exists(): continue
+        candidate_paths = candidate_files(year_dir)
+        has_candidates = bool(candidate_paths)
+        if not snapshot_path.exists() and not has_candidates: continue
         snapshot = read_json(snapshot_path) if snapshot_path.exists() else {'year': int(year_dir.name), 'sources': []}
         year = snapshot.get('year')
         if not isinstance(year, int) or year != int(year_dir.name) or not isinstance(snapshot.get('sources'), list):
@@ -548,9 +572,8 @@ def build(root):
             if len(assignments) != len(assignment_doc['sources']): raise ValueError('Duplicate source assignments')
         candidate_counts, candidate_missing = Counter(), Counter()
         candidate_records = []
-        if candidate_path.exists():
-            candidate_records = read_json(candidate_path)
-            if not isinstance(candidate_records, list): raise ValueError(f'Invalid AI4S candidates: {candidate_path}')
+        if has_candidates:
+            candidate_records = load_candidate_records(year_dir)
             for record in candidate_records:
                 if not isinstance(record, dict) or record.get('year') != year or not record.get('venue'): continue
                 code = record['venue']; candidate_counts[code] += 1
@@ -572,7 +595,7 @@ def build(root):
             papers_missing = papers - with_abstract if papers is not None and with_abstract is not None and 0 <= with_abstract <= papers else None
             source_map[code] = {'code':code, 'title':assignment.get('title') or info.get('title') or code, 'owner':assignment.get('owner') or ((info.get('owner') or '') if year == 2024 and assignments is None else ''),
                 'venue_decision':('清单保留' if assignments is not None else (info.get('是否建议纳入') or '') if year == 2024 else ''), 'state':item.get('state') or 'unknown',
-                'papers':papers, 'papers_missing_abstract':papers_missing, 'snapshot_candidates':number(item.get('ai4s')), 'candidates':candidate_counts[code] if candidate_path.exists() else number(item.get('ai4s')), 'missing_abstract':candidate_missing[code] if candidate_path.exists() else None,
+                'papers':papers, 'papers_missing_abstract':papers_missing, 'snapshot_candidates':number(item.get('ai4s')), 'candidates':candidate_counts[code] if has_candidates else number(item.get('ai4s')), 'missing_abstract':candidate_missing[code] if has_candidates else None,
                 'official_total':None, 'official_scope':'', 'reference_check':None, 'coverage_note':'', 'evidence_urls':[], 'decisions':None,
                 'not_held':(item.get('state') or 'unknown') == 'not_held',
                 'issues':[], 'actions':[], 'files':[], 'snapshot_at':snapshot.get('captured_at')}
@@ -633,7 +656,7 @@ def build(root):
                     verified = review.get('verified_metadata')
                     verified_abstract = verified.get('abstract') if isinstance(verified, dict) else None
                     entry['has_abstract'] |= any(isinstance(a, str) and bool(a.strip()) for a in (record.get('abstract'), verified_abstract))
-                if (candidate_path.exists() and key not in candidate_keys and snapshot.get('captured_at')
+                if (has_candidates and key not in candidate_keys and snapshot.get('captured_at')
                         and review.get('snapshot_at') == snapshot.get('captured_at')
                         and review.get('owner') == source_map[code]['owner']
                         and decision in ('include','exclude','pending','unreviewed')):
@@ -745,12 +768,12 @@ def build(root):
         for code, source in source_map.items():
             source['final_included'] = final_included[code] if code in final_review_sources else None
             source['final_missing_abstract'] = final_missing[code] if year != 2024 and code in final_review_sources else None
-            source['unsynced_included'] = unsynced_included[code] if candidate_path.exists() else None
-            source['unsynced_missing_abstract'] = unsynced_missing[code] if year != 2024 and candidate_path.exists() else None
-            source['abstract_recovered'] = recovered_abstracts[code] if candidate_path.exists() else None
-            source['abstract_not_required'] = no_abstract_required[code] if candidate_path.exists() else None
-            source['abstract_full_text_reviewed'] = full_text_reviewed[code] if candidate_path.exists() else None
-            source['abstract_closed_by_owner'] = owner_closed[code] if candidate_path.exists() else None
+            source['unsynced_included'] = unsynced_included[code] if has_candidates else None
+            source['unsynced_missing_abstract'] = unsynced_missing[code] if year != 2024 and has_candidates else None
+            source['abstract_recovered'] = recovered_abstracts[code] if has_candidates else None
+            source['abstract_not_required'] = no_abstract_required[code] if has_candidates else None
+            source['abstract_full_text_reviewed'] = full_text_reviewed[code] if has_candidates else None
+            source['abstract_closed_by_owner'] = owner_closed[code] if has_candidates else None
             missing = source['missing_abstract']
             source['abstract_supplement_required'] = max(0, missing - recovered_abstracts[code] - no_abstract_required[code] - full_text_reviewed[code] - owner_closed[code]) if missing is not None else None
         # Explicit coverage adapters: only recognized fields, never guess totals from prose.
@@ -854,7 +877,7 @@ def build(root):
         for row in owner_rows:
             slot = merged.setdefault(row['owner'], {'owner': row['owner'], 'years': {}})
             slot['years'][str(year)] = {k: row[k] for k in ('sources', 'applicable', 'delivered', 'official', 'pending', 'open_issues', 'status')}
-        years.append({'year':year,'captured_at':snapshot.get('captured_at'),'sources':list(source_map.values()),'owners':owner_rows,'snapshot_file':snapshot_path.relative_to(root).as_posix() if snapshot_path.exists() else None,'candidate_file':candidate_path.relative_to(root).as_posix() if candidate_path.exists() else None,'assignments_file':assignments_path.relative_to(root).as_posix() if assignments_path.exists() else None})
+        years.append({'year':year,'captured_at':snapshot.get('captured_at'),'sources':list(source_map.values()),'owners':owner_rows,'snapshot_file':snapshot_path.relative_to(root).as_posix() if snapshot_path.exists() else None,'candidate_file':(candidate_paths[0].relative_to(root).as_posix() if [p.name for p in candidate_paths] == ['ai4s.json'] else (year_dir / 'ai4s').relative_to(root).as_posix() + '/') if has_candidates else None,'assignments_file':assignments_path.relative_to(root).as_posix() if assignments_path.exists() else None})
     owners = []
     for name, slot in merged.items():
         act = activity['owners'].get(name) or {}
